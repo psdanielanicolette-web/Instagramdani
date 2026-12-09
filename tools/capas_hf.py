@@ -20,7 +20,7 @@ def main(src: str, dst: str) -> None:
     src_p, dst_p = Path(src), Path(dst)
     dst_p.mkdir(parents=True, exist_ok=True)
     info: dict = {}
-    for base in sorted(src_p.glob("*_base.png")):
+    for base in sorted(p for p in src_p.glob("*_base.png") if not p.name.startswith("primerplano")):
         fondo = base.name[: -len("_base.png")]
         b = np.asarray(Image.open(base).convert("RGB")).astype(np.int16)
         Image.open(base).convert("RGB").save(dst_p / f"{fondo}_base.png")
@@ -47,9 +47,8 @@ def main(src: str, dst: str) -> None:
             info[fondo]["vivos"].append(
                 {"tipo": tipo, "png": f"{fondo}_{tipo}.png", "x": int(x0), "y": int(y0), "w": int(x1 - x0), "h": int(y1 - y0)}
             )
-    pp = src_p / "primerplano.png"
-    if pp.exists():
-        Image.open(pp).convert("RGBA").save(dst_p / "primerplano.png")
+    for pp in src_p.glob("primerplano*.png"):
+        Image.open(pp).convert("RGBA").save(dst_p / pp.name)
     (dst_p / "capas.json").write_text(json.dumps(info, indent=2))
     print(json.dumps({k: [v["tipo"] for v in i["vivos"]] for k, i in info.items()}))
 

@@ -9,6 +9,8 @@ import {
   FondoDormitorioLado,
   FondoVentanaGrande,
   PrimerPlanoDormitorio,
+  FondoComedorNoche,
+  PrimerPlanoPuerta,
 } from "./reel/LineArt";
 import { H, W } from "./reel/tokens";
 
@@ -22,6 +24,8 @@ const FONDOS: Record<string, React.FC> = {
   amplia: FondoCocinaAmplia,
   ventana: FondoVentanaGrande,
   primerplano: PrimerPlanoDormitorio,
+  comedor: FondoComedorNoche,
+  primerplano_puerta: PrimerPlanoPuerta,
 };
 
 type Props = { fondo: string; modo: ModoCapa };

@@ -57,7 +57,10 @@ def escena_html(e: dict, cfg: dict, capas: dict) -> str:
   </linearGradient><filter id="{sid}-hb"><feGaussianBlur stdDeviation="10"/></filter></defs>
   <polygon id="{sid}-haz" points="{e['haz']['puntos']}" fill="url(#{sid}-hg)" filter="url(#{sid}-hb)"/>
 </svg>"""
-    pp = f'<img class="{sid}-l" src="assets/fondos/primerplano.png" alt="" style="left:0;top:0;width:1080px;height:1920px" />' if e.get("primerplano") else ""
+    pp_src = e.get("primerplano")
+    if pp_src is True:
+        pp_src = "primerplano.png"
+    pp = f'<img class="{sid}-l" src="assets/fondos/{pp_src}" alt="" style="left:0;top:0;width:1080px;height:1920px" />' if pp_src else ""
     vapores = "".join(f'<polyline id="{sid}-vap{i}" fill="none" stroke="url(#{sid}-vg)" stroke-linecap="round" />' for i in range(len(e["vapor"])))
     data = {
         "desde": e["desde"], "hasta": e["hasta"], "entrada": e["entrada"], "salida": e["salida"],

@@ -306,3 +306,108 @@ export const FondoVentanaGrande: React.FC = () => (
     <Planta x={940} y={1520} s={0.9} fase={0.7} />
   </Lienzo>
 );
+
+// ===================== REEL 3 · SOLEDAD (noche, comedor) =====================
+
+// lámpara colgante: la pantalla se mece apenas (viva) y su luz cálida respira
+export const LamparaColgante: React.FC<{ x: number; y: number; largo?: number }> = ({ x, y, largo = 120 }) => {
+  const t = useT();
+  const visible = useVisible("planta"); // se exporta como capa viva (se mece)
+  if (!visible) return null;
+  const r = 1.2 * Math.sin((2 * Math.PI * t) / 7);
+  return (
+    <g transform={`rotate(${r} ${x} ${y})`}>
+      <line x1={x} y1={y} x2={x} y2={y + largo} {...L} />
+      <path d={`M ${x - 70} ${y + largo + 70} Q ${x - 60} ${y + largo} ${x} ${y + largo} Q ${x + 60} ${y + largo} ${x + 70} ${y + largo + 70} Z`} fill={TEXTIL} {...L} />
+      <ellipse cx={x} cy={y + largo + 70} rx={70} ry={10} fill="#FFF6E6" {...L2} />
+    </g>
+  );
+};
+
+// luz de la lámpara: círculo cálido que respira (se exporta en la capa "sol")
+export const LuzLampara: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 520 }) => {
+  const t = useT();
+  if (!useVisible("sol")) return null;
+  const k = 1 + 0.05 * Math.sin((2 * Math.PI * t) / 6.5);
+  const id = `luzl-${x}-${y}`;
+  return (
+    <g opacity={k}>
+      <defs>
+        <radialGradient id={id}>
+          <stop offset="0" stopColor="#FBE3BC" stopOpacity={0.9} />
+          <stop offset="0.6" stopColor="#FBEBCF" stopOpacity={0.35} />
+          <stop offset="1" stopColor="#FBEBCF" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <ellipse cx={x} cy={y} rx={r} ry={r * 0.8} fill={`url(#${id})`} />
+    </g>
+  );
+};
+
+// ventana de noche: marco de madera, vidrio gris azulado muy suave
+const VentanaNoche: React.FC<{ x: number; y: number; w: number; h: number }> = ({ x, y, w, h }) => (
+  <g>
+    <rect x={x} y={y} width={w} height={h} fill={MADERA} {...L} />
+    <rect x={x + 16} y={y + 16} width={w - 32} height={h - 32} fill="#E2E5E8" {...L} />
+    <rect x={x + w / 2 - 5} y={y + 16} width={10} height={h - 32} fill={MADERA} {...L2} />
+    <rect x={x + 16} y={y + h * 0.48 - 5} width={w - 32} height={10} fill={MADERA} {...L2} />
+    <circle cx={x + w * 0.74} cy={y + h * 0.22} r={14} fill="#F5F3EC" {...L2} />
+    <rect x={x - 22} y={y + h} width={w + 44} height={18} fill={MADERA} {...L} />
+  </g>
+);
+
+// aparador con florero (las flores se mecen: capa "planta")
+const Aparador: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g>
+    <rect x={x} y={y} width={300} height={180} fill="#FBFAF7" {...L} />
+    <rect x={x} y={y} width={300} height={22} fill={MADERA} {...L} />
+    <line x1={x + 150} y1={y + 22} x2={x + 150} y2={y + 180} {...L} />
+    <circle cx={x + 135} cy={y + 100} r={5} fill={LT} />
+    <circle cx={x + 165} cy={y + 100} r={5} fill={LT} />
+    <path d={`M ${x + 200} ${y} L ${x + 196} ${y - 60} Q ${x + 214} ${y - 74} ${x + 232} ${y - 60} L ${x + 228} ${y} Z`} fill={ROSA} {...L} />
+    <rect x={x + 40} y={y - 46} width={14} height={46} fill="#FFF" {...L2} />
+    <rect x={x + 64} y={y - 34} width={14} height={34} fill="#FFF" {...L2} />
+  </g>
+);
+const FloresFlorero: React.FC<{ x: number; y: number }> = ({ x, y }) => {
+  const t = useT();
+  if (!useVisible("planta")) return null;
+  return (
+    <g>
+      {[-22, -6, 10, 26].map((a, i) => {
+        const r = a + 2 * Math.sin((2 * Math.PI * t) / 6 + i);
+        return (
+          <g key={i} transform={`rotate(${r} ${x} ${y})`}>
+            <line x1={x} y1={y} x2={x} y2={y - 70 - i * 6} {...L2} />
+            <circle cx={x} cy={y - 76 - i * 6} r={11} fill={i % 2 ? ROSA : TEXTIL} {...L2} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+// Comedor de noche (escenas 1, 2, 3, 5 y 6): la mesa con Dani y sus amigas va encima
+export const FondoComedorNoche: React.FC = () => (
+  <Lienzo>
+    <PisoTablas y={1700} />
+    <LuzLampara x={540} y={1150} r={560} />
+    <Cuadro x={90} y={880} w={190} h={150} />
+    <VentanaNoche x={760} y={850} w={250} h={380} />
+    <Cortina x={700} y={826} w={110} h={460} fase={0.4} />
+    <Aparador x={720} y={1420} />
+    <FloresFlorero x={934} y={1360} />
+    <LamparaColgante x={540} y={780} largo={150} />
+  </Lienzo>
+);
+
+// marco de la puerta en primer plano (escena 4: el comedor visto desde el umbral)
+export const PrimerPlanoPuerta: React.FC = () => (
+  <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+    <path d={`M 0 ${ZONA_ESCENA} L 120 ${ZONA_ESCENA} L 120 ${H} L 0 ${H} Z`} fill={MADERA} {...L} />
+    <path d={`M ${W} ${ZONA_ESCENA} L ${W - 120} ${ZONA_ESCENA} L ${W - 120} ${H} L ${W} ${H} Z`} fill={MADERA} {...L} />
+    <line x1={96} y1={ZONA_ESCENA} x2={96} y2={H} {...L2} />
+    <line x1={W - 96} y1={ZONA_ESCENA} x2={W - 96} y2={H} {...L2} />
+    <rect x={0} y={ZONA_ESCENA - 4} width={W} height={34} fill={MADERA} {...L} />
+  </svg>
+);
