@@ -1,0 +1,76 @@
+{
+  "id": "reel2",
+  "titulo": "Reel 2 · Burnout · funcionar sin estar",
+  "duracion": 45.0,
+  "fundido": 0.8,
+  "velo": {
+    "apagon": [5.9, 6.4, 7.0],
+    "interno": [33.4, 35.4],
+    "cierre": [39.4, 40.8]
+  },
+  "escenas": [
+    {
+      "id": "cama", "fondo": "cama", "desde": 0, "hasta": 13.2, "entrada": 0, "salida": 0.8,
+      "dani": {
+        "imagenes": ["r2_cama-lado_ojos-cerrados.png", "r2_cama-lado_ojos-entreabiertos.png", "r2_cama-lado_ojos-abiertos.png"],
+        "cambios": [{"t": 7.6, "a": 1, "dur": 1.2}, {"t": 9.3, "a": 2, "dur": 1.2}],
+        "k": 0.9, "x": 0, "y": 190, "respira": true
+      },
+      "camara": [{"t": 0, "x": 540, "y": 1500, "z": 1.0}, {"t": 6.4, "x": 560, "y": 1500, "z": 1.04}, {"t": 12.8, "x": 640, "y": 1460, "z": 1.1}],
+      "deriva": 4,
+      "haz": {"puntos": "1000,840 760,840 260,1700 700,1780", "viaje": [0, 6.4, -200], "intensidad": 0.5},
+      "vapor": [],
+      "primerplano": false
+    },
+    {
+      "id": "borde", "fondo": "borde", "desde": 12.4, "hasta": 20.0, "entrada": 0.8, "salida": 0.8,
+      "dani": {
+        "imagenes": ["r2_borde-cama_hombros-arriba.png", "r2_borde-cama_hombros-abajo.png"],
+        "cambios": [{"t": 16.4, "a": 1, "dur": 1.4}],
+        "k": 0.8, "x": 0, "y": 130, "respira": true
+      },
+      "camara": [{"t": 12.4, "x": 520, "y": 1600, "z": 1.02}, {"t": 19.6, "x": 470, "y": 1660, "z": 1.09}],
+      "deriva": 4, "vapor": [], "primerplano": true
+    },
+    {
+      "id": "cocina", "fondo": "cocina", "desde": 19.2, "hasta": 25.2, "entrada": 0.8, "salida": 0.8,
+      "dani": {
+        "imagenes": ["r2_cocina_jarra-arriba.png", "r2_cocina_jarra-inclinada.png"],
+        "cambios": [{"t": 20.2, "a": 1, "dur": 0.9}, {"t": 22.5, "a": 0, "dur": 0.9}],
+        "k": 0.85, "x": 0, "y": 100, "respira": true
+      },
+      "camara": [{"t": 19.2, "x": 540, "y": 1600, "z": 1.0}, {"t": 24.8, "x": 700, "y": 1600, "z": 1.06}],
+      "deriva": 4, "vapor": [{"x": 781, "y": 1388, "escala": 1, "desde": 21.0}], "primerplano": false
+    },
+    {
+      "id": "taza", "fondo": "cocina", "desde": 24.4, "hasta": 28.4, "entrada": 0.8, "salida": 0.8,
+      "dani": {"imagenes": ["r2_cocina_jarra-arriba.png"], "cambios": [], "k": 0.85, "x": 0, "y": 100, "respira": false},
+      "camara": [{"t": 24.4, "x": 781, "y": 1600, "z": 1.1}, {"t": 28.0, "x": 781, "y": 1600, "z": 1.13}],
+      "deriva": 2, "vapor": [{"x": 781, "y": 1388, "escala": 1, "desde": 0}], "primerplano": false
+    },
+    {
+      "id": "amplia", "fondo": "amplia", "desde": 27.6, "hasta": 33.4, "entrada": 0.8, "salida": 0.8,
+      "dani": {"imagenes": ["r2_de-pie-taza_ojos-abiertos.png"], "cambios": [], "k": 0.58, "x": -182, "y": 60, "respira": true},
+      "camara": [{"t": 27.6, "x": 420, "y": 1500, "z": 1.1}, {"t": 33.0, "x": 540, "y": 1500, "z": 1.0}],
+      "deriva": 4, "vapor": [{"x": 455, "y": 1300, "escala": 0.65, "desde": 0}], "primerplano": false
+    },
+    {
+      "id": "ventana", "fondo": "ventana", "desde": 32.6, "hasta": 45.0, "entrada": 0.8, "salida": 0,
+      "dani": {"imagenes": ["r2_de-pie-taza_ojos-abiertos.png"], "cambios": [], "k": 0.66, "x": -142, "y": 200, "respira": true},
+      "camara": [{"t": 32.6, "x": 540, "y": 1500, "z": 1.0}, {"t": 39.4, "x": 470, "y": 1460, "z": 1.08}, {"t": 45.0, "x": 460, "y": 1450, "z": 1.1}],
+      "deriva": 3, "vapor": [{"x": 508, "y": 1348, "escala": 0.75, "desde": 0}], "primerplano": false
+    }
+  ],
+  "frases": [
+    {"texto": "Dormí todo el fin de semana.", "desde": 0.9, "hasta": 6.0},
+    {"texto": "Llegó el lunes", "desde": 6.8, "hasta": 9.3},
+    {"texto": "y amanecí igual de vacía.", "desde": 9.6, "hasta": 12.6},
+    {"texto": "No es sueño atrasado.", "desde": 13.1, "hasta": 16.2},
+    {"texto": "Dormir no lo repone.", "desde": 16.5, "hasta": 19.4},
+    {"texto": "Estoy funcionando —", "desde": 20.0, "hasta": 24.6},
+    {"texto": "pero no estoy.", "desde": 28.3, "hasta": 32.8},
+    {"texto": "Quizá no necesito descansar más.", "desde": 33.3, "hasta": 36.2},
+    {"texto": "Quizá esto que cargo tiene otra forma,", "desde": 36.5, "hasta": 39.2}
+  ],
+  "cierre": {"texto": "y todavía no tiene nombre.", "desde": 40.0}
+}

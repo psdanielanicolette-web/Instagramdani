@@ -1,6 +1,6 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { Cortina, LT, MADERA, OLIVA, ROSA, Sol, TEXTIL } from "./LineArt";
+import { Cortina, LT, useVisible, MADERA, OLIVA, ROSA, Sol, TEXTIL } from "./LineArt";
 import { FPS, H, W } from "./tokens";
 
 // Muestra de estilo (referencia: assets/referencias/fondos/ref_cocina.png, con ~20 % menos):
@@ -19,6 +19,7 @@ const Hoja: React.FC<{ x: number; y: number; r: number; l: number }> = ({ x, y, 
 
 const PlantaMaceta: React.FC<{ x: number; y: number; s?: number; fase?: number }> = ({ x, y, s = 1, fase = 0 }) => {
   const t = useCurrentFrame() / FPS;
+  if (!useVisible("planta")) return null;
   const m = (i: number) => 2 * Math.sin((2 * Math.PI * t) / 6 + i * 0.8 + fase);
   return (
     <g transform={`translate(${x},${y}) scale(${s})`}>
@@ -37,6 +38,7 @@ const PlantaMaceta: React.FC<{ x: number; y: number; s?: number; fase?: number }
 export const FondoCocinaDetalle: React.FC<{ pisoY: number }> = ({ pisoY }) => {
   const t = useCurrentFrame() / FPS;
   const pano = 3 * Math.sin((2 * Math.PI * t) / 5.5);
+  const panoVisible = useVisible("pano");
   return (
     <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
       <rect width={W} height={H} fill="#ECEBE6" />
@@ -57,7 +59,7 @@ export const FondoCocinaDetalle: React.FC<{ pisoY: number }> = ({ pisoY }) => {
       {[220, 300, 380].map((x) => (
         <path key={x} d={`M ${x} 1080 q -6 10 0 20`} {...L2} fill="none" />
       ))}
-      <g transform={`translate(300,1100) rotate(${pano})`}>
+      <g transform={`translate(300,1100) rotate(${pano})`} opacity={panoVisible ? 1 : 0}>
         <path d="M -30 0 L 30 0 L 34 110 L -34 110 Z" {...L} fill={ROSA} />
         {[22, 44, 66, 88].map((y) => (
           <line key={y} x1={-32} y1={y} x2={32} y2={y} {...L2} />

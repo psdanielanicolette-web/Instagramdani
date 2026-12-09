@@ -2,6 +2,37 @@
 *Todo el sistema gráfico de los reels convertido en números, para que HyperFrames lo reproduzca igual que las referencias.*
 *Fuentes: el Documento maestro de Reels, el Sistema visual, el Plan de planos del Reel 2, la hoja de personaje, los 4 pilares y el Significado de las 12 portadas (Teo), el Documento de Marca, la Identidad visual, los guiones reformulados con Teo y las decisiones de Daniela en esta sesión. La trazabilidad completa está en la sección 6.*
 
+
+---
+
+## 0. PROCESO AUTOMATIZADO (vale para todos los reels)
+
+### La pieza se compone de tres capas
+1. **Fondo** (escenario) · 2. **Personaje** (Dani) · 3. **Guion** (frases escritas en la franja superior).
+**Regla de correlación:** cada frase tiene su imagen. El zoom, el cambio de escena o el gesto de Dani **ocurren al mismo tiempo** que la frase que los nombra, y lo que se muestra dice lo mismo que la frase ("Estoy funcionando" → sirve café; "y amanecí igual de vacía" → abre los ojos). Escena y frase **entran y salen juntas**.
+
+### Quién hace qué
+| Paso | Quién | Entrega |
+|---|---|---|
+| 1. Guion | Daniela + Teo | Texto validado (`guiones/`) |
+| 2. Gráfica: gesto de Dani, escenario, cámara, elementos vivos | **Claude propone** a partir de los pilares y del significado de las portadas; **Teo valida el sentido** | `guiones/TABLA_GUION_ESCENA_MES1.md` |
+| 3. Tabla del reel en datos | Claude | `reels/rN-*/reel.json` (escenas, tiempos, frases, Dani, cámara, vivos) |
+| 4. Imágenes de Dani | Flow (Daniela) o Claude cuando sea posible (ver regla de abajo) | `assets/dani/rN/` |
+| 5. Fondos | Claude, en Remotion (estilo del Reel 1) → capas | `tools/capas_hf.py` |
+| 6. Video | Claude, en HyperFrames | `python3 tools/generar_reel_hf.py reels/rN-*/reel.json hyperframes/rN` y render |
+| 7. Ficha | Claude | `fichas/FICHA_REELn_*.md` |
+
+### Dani: generarla solo si es IGUAL a la referencia
+- Claude **puede dibujar o generar a Dani** siempre que el resultado sea **igual a la referencia** (`assets/referencias/dani_ROSTRO_OFICIAL.webp` y la hoja de personaje): mismo rostro, pelo, proporciones, trazo y ropa del reel. Si no es igual, no se usa.
+- **Lo que Claude puede hacer hoy con seguridad:** reutilizar y combinar las imágenes oficiales de Dani (recortes, cambios de pose A/B, trasplantar un detalle como los ojos entre poses alineadas: `tools/parche_ojos.py`) y animarlas (respiración, fundidos, cámara).
+- **Lo que hoy NO puede hacer con calidad suficiente:** dibujar una pose nueva desde cero con el acabado pintado de Dani. Para una pose nueva se usa Flow (prompts en `flow/`) o, si Daniela conecta una clave de la API de Gemini en el entorno, Claude la genera por API con el rostro oficial como referencia y la compara antes de usarla.
+
+### Fondos de los reels: estilo del Reel 1 (decisión del 24-11)
+Pared blanca fría (#ECEBE6), línea fina gris cálida (#6B645D, ≈2 px), muebles blancos, piso de tablas claras (#E4E2DC), **el sol como protagonista** (haz cálido #FBEBCF en diagonal y manchas en el piso). Detalle como `video/src/reel/FondoCocinaDetalle.tsx`. Se exportan desde Remotion (`FondoCapa`, modos base/cortina/planta/sol/pano) y `tools/capas_hf.py` los separa en capas vivas.
+
+### Ritmo
+Zoom máximo de 1,10 con texto, movimientos de cámara de toda la escena (lentos), cambios de pose de 0,9-1,4 s, fundido de 0,8 s entre escenas. Texto: sale 0,2 s antes del cambio y entra 0,3 s después. Ningún dibujo sube de 780 px.
+
 ---
 
 ## 1. Cómo se usa

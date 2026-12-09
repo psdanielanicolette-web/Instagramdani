@@ -37,7 +37,7 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
   - Entra palabra por palabra (0,12 s entre palabras, 0,65 s de entrada, subida de 18 px) y sale con un fundido de 0,5 s.
   - El cierre va en borgoña #7D4F6A en la misma posición (300 px).
 - **Espacio para el texto:** como en el Reel 1, la ilustración no llega hasta arriba; el tercio superior queda en blanco para las letras (no es un marco). Escenas con **planos de profundidad** (primer plano, Dani y fondo) y **cámara siempre en movimiento** (zoom o desplazamiento distinto en cada plano).
-- **Herramienta (decisión del 24-11): Remotion** para todas las escenas y fondos (`video/`). El proyecto HyperFrames (`hyperframes/`) queda como referencia.
+- **Herramienta (decisión del 09-12):** fondos dibujados en Remotion y exportados como capas; **video final en HyperFrames**, generado desde la tabla del reel (`reels/rN-*/reel.json` → `python3 tools/generar_reel_hf.py`). Proceso completo en `hyperframes/PROMPT_MAESTRO_REELS.md` §0. Cada video lleva su ficha en `fichas/`.
 - **Ritmo:** zooms lentos (máx. 1,10 con texto), cambios de pose de 0,9-1,4 s, fundido de 0,8 s entre escenas; cada escena entra y sale junto con su texto. Ningún dibujo sube de 780 px. La acción debe tener sentido con la frase ("Estoy funcionando" → sirve café).
 - **Cámara:** ligada a lo que dice la frase, zoom de 1,3× como máximo, siempre con una deriva leve.
 - **Ambiente vivo:** en cada escena hay un objeto siempre en movimiento y, al cambiar de escena, se incorpora otro. Puede ser Dani o un elemento del fondo (cortina, planta, vapor, luz, vela); pueden moverse dos o tres a la vez. El polvo va solo donde hay un haz de sol.

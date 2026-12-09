@@ -1,0 +1,126 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #taza-wrap { position: absolute; inset: 0; }
+    #taza-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    .taza-l { position: absolute; display: block; }
+    #taza-dani { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 100%; }
+    #taza-dani img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #taza-velo { position: absolute; inset: 0; background: #eadccb; mix-blend-mode: multiply; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="taza" data-width="1080" data-height="1920">
+    <div id="taza-wrap">
+      <div id="taza-cam">
+        <img class="taza-l" src="assets/fondos/cocina_base.png" alt="" style="left:0;top:0;width:1080px;height:1920px" />
+        
+        <img id="taza-v0" class="taza-l" src="assets/fondos/cocina_sol.png" alt="" style="left:317px;top:818px;width:513px;height:919px" />
+<img id="taza-v1" class="taza-l" src="assets/fondos/cocina_cortina.png" alt="" style="left:703px;top:799px;width:164px;height:431px" />
+<img id="taza-v2" class="taza-l" src="assets/fondos/cocina_planta.png" alt="" style="left:954px;top:1062px;width:73px;height:154px" />
+<img id="taza-v3" class="taza-l" src="assets/fondos/cocina_pano.png" alt="" style="left:260px;top:1095px;width:80px;height:120px" />
+        <div id="taza-dani">
+          <img id="taza-d0" src="assets/dani/r2_cocina_jarra-arriba.png" alt="" />
+        </div>
+        
+        <svg class="taza-l" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <defs><linearGradient id="taza-vg" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#2D2825" stop-opacity="0.6"/><stop offset="1" stop-color="#2D2825" stop-opacity="0"/>
+          </linearGradient></defs>
+          <polyline id="taza-vap0" fill="none" stroke="url(#taza-vg)" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div id="taza-velo"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const E = {"desde": 24.4, "hasta": 28.4, "entrada": 0.8, "salida": 0.8, "camara": [{"t": 24.4, "x": 781, "y": 1600, "z": 1.1}, {"t": 28.0, "x": 781, "y": 1600, "z": 1.13}], "deriva": 2, "cambios": [], "k": 0.85, "x": 0, "y": 100, "respira": false, "vivos": ["sol", "cortina", "planta", "pano"], "vapor": [{"x": 781, "y": 1388, "escala": 1, "desde": 0}], "haz": null, "velo": {"apagon": [5.9, 6.4, 7.0], "interno": [33.4, 35.4], "cierre": [39.4, 40.8]}};
+      const $ = (id) => document.getElementById(id);
+      
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const io3 = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const io2 = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+const kk = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+function claves(t, ks) {
+  if (t <= ks[0].t) return ks[0];
+  for (let i = 1; i < ks.length; i++) {
+    if (t <= ks[i].t) {
+      const p = io3(kk(t, ks[i - 1].t, ks[i].t));
+      const a = ks[i - 1], b = ks[i];
+      return { x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p, z: a.z + (b.z - a.z) * p };
+    }
+  }
+  return ks[ks.length - 1];
+}
+
+      function render(tl) {
+        const t = tl + E.desde; // tiempo absoluto del reel
+        // fundidos de entrada y salida, coordinados con el texto
+        let o = 1;
+        if (E.entrada > 0) o = Math.min(o, kk(t, E.desde, E.desde + E.entrada));
+        if (E.salida > 0) o = Math.min(o, 1 - kk(t, E.hasta - E.salida, E.hasta));
+        $("taza-wrap").style.opacity = o;
+        // cámara lenta con deriva leve
+        const c = claves(t, E.camara);
+        const z = Math.min(1.3, c.z);
+        const tx = clamp(540 - c.x * z, 1080 - 1080 * z, 0) + Math.sin(t * 0.7) * E.deriva;
+        const ty = clamp(960 - c.y * z, 1920 - 1920 * z, 0) + Math.cos(t * 0.53) * E.deriva * 0.6;
+        $("taza-cam").style.transform = `translate(${tx}px, ${ty}px) scale(${z * 1.012})`;
+        // Dani: cambios de pose con fundido + respiración
+        let ultima = 0;
+        const ps = E.cambios.map((cb) => kk(t, cb.t, cb.t + (cb.dur || 0.9)));
+        ps.forEach((p, i) => { if (p >= 1) ultima = i + 1; });
+        $("taza-d0").style.opacity = ultima === 0 ? 1 : 0;
+        ps.forEach((p, i) => { $(`taza-d${i + 1}`).style.opacity = i + 1 < ultima ? 0 : p; });
+        const r = E.respira ? 1 + 0.0045 * Math.sin((t / 4.2) * Math.PI * 2) : 1;
+        $("taza-dani").style.transform = `translate(${E.x}px, ${E.y}px) scale(${E.k}) scaleY(${r})`;
+        // elementos vivos del fondo
+        E.vivos.forEach((tipo, i) => {
+          const el = $(`taza-v${i}`);
+          if (tipo === "cortina") {
+            el.style.transformOrigin = "50% 0%";
+            el.style.transform = `skewX(${1.4 * Math.sin((2 * Math.PI * t) / 6.5 + i) + 0.4 * Math.sin((2 * Math.PI * t) / 3.1)}deg)`;
+          } else if (tipo === "planta") {
+            el.style.transformOrigin = "50% 100%";
+            el.style.transform = `skewX(${1.2 * Math.sin((2 * Math.PI * t) / 6 + i)}deg)`;
+          } else if (tipo === "pano") {
+            el.style.transformOrigin = "50% 0%";
+            el.style.transform = `rotate(${3 * Math.sin((2 * Math.PI * t) / 5.5)}deg)`;
+          } else if (tipo === "sol") {
+            el.style.opacity = 0.93 + 0.07 * Math.sin((2 * Math.PI * t) / 6.5);
+          }
+        });
+        if (E.haz) {
+          const v = E.haz.viaje;
+          const dx = v ? v[2] * kk(t, v[0], v[1]) : 0;
+          const h = $("taza-haz");
+          h.setAttribute("transform", `translate(${dx},0)`);
+          h.setAttribute("opacity", (E.haz.intensidad * (1 + 0.05 * Math.sin((2 * Math.PI * t) / 6.5))).toFixed(3));
+        }
+        // vapor: un hilo ondulado que sube
+        E.vapor.forEach((vp, i) => {
+          const el = $(`taza-vap${i}`);
+          if (t < vp.desde) { el.setAttribute("points", ""); return; }
+          const s = vp.escala, alto = 150 * s, pts = [];
+          for (let j = 0; j <= 24; j++) {
+            const q = j / 24;
+            pts.push(`${(vp.x + Math.sin(q * 7 - t * 1.6) * 7 * s * (0.3 + q)).toFixed(1)},${(vp.y - q * alto).toFixed(1)}`);
+          }
+          el.setAttribute("points", pts.join(" "));
+          el.setAttribute("stroke-width", 2 * s);
+          el.setAttribute("opacity", (0.85 + 0.15 * Math.sin(t * 0.9)).toFixed(3));
+        });
+        // veladura cálida: apagón, mundo interno y cierre (nunca gris)
+        const V = E.velo;
+        const ap = t < V.apagon[1] ? kk(t, V.apagon[0], V.apagon[1]) : 1 - kk(t, V.apagon[1], V.apagon[2]);
+        const vi = kk(t, V.interno[0], V.interno[1]);
+        const vc = kk(t, V.cierre[0], V.cierre[1]);
+        $("taza-velo").style.opacity = Math.max(0.3 * ap, 0.2 * vi + 0.12 * vc).toFixed(3);
+      }
+      const tl = gsap.timeline({ paused: true });
+      const reloj = { t: 0 };
+      tl.to(reloj, { t: 4.0, duration: 4.0, ease: "none", onUpdate: () => render(reloj.t) }, 0);
+      render(0);
+      window.__timelines["taza"] = tl;
+    })();
+  </script>
+</template>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { useCurrentFrame } from "remotion";
 import { FPS, H, W } from "./tokens";
 
@@ -18,9 +18,19 @@ const L2 = { ...L, strokeWidth: 1.5 };
 
 const useT = () => useCurrentFrame() / FPS;
 
+// Modo de exportación para HyperFrames: "full" dibuja todo; "base" omite los elementos
+// vivos; "cortina" | "planta" | "sol" | "pano" dibujan solo ese elemento vivo sobre el fondo.
+export type ModoCapa = "full" | "base" | "cortina" | "planta" | "sol" | "pano";
+export const Estatico = createContext<ModoCapa>("full");
+export const useVisible = (tipo: ModoCapa) => {
+  const m = useContext(Estatico);
+  return m === "full" || m === tipo;
+};
+
 // ---------- cortina que ondula, lenta (anclada en la barra) ----------
 export const Cortina: React.FC<{ x: number; y: number; w: number; h: number; fase?: number }> = ({ x, y, w, h, fase = 0 }) => {
   const t = useT();
+  if (!useVisible("cortina")) return null;
   const a = 7 * Math.sin((2 * Math.PI * t) / 6.5 + fase) + 2 * Math.sin((2 * Math.PI * t) / 3.1 + fase);
   const b = a * 0.6;
   const d = `M ${x} ${y}
@@ -52,6 +62,7 @@ export const Planta: React.FC<{ x: number; y: number; s?: number; fase?: number;
   maceta = TEXTIL,
 }) => {
   const t = useT();
+  if (!useVisible("planta")) return null;
   const hojas = [
     { a: -40, l: 72 },
     { a: -14, l: 96 },
@@ -147,6 +158,7 @@ export const Sol: React.FC<{ vx: number; vy: number; vw: number; vh: number; pis
   largo = 520,
 }) => {
   const t = useT();
+  if (!useVisible("sol")) return null;
   const r = 1 + 0.05 * Math.sin((2 * Math.PI * t) / 6.5);
   const dx = -largo; // el haz baja hacia la izquierda
   const id = `sol-${vx}-${vy}`;
