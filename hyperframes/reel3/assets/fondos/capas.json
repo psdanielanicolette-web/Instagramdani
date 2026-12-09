@@ -1,0 +1,176 @@
+{
+  "amplia": {
+    "base": "amplia_base.png",
+    "vivos": [
+      {
+        "tipo": "cortina",
+        "png": "amplia_cortina.png",
+        "x": 523,
+        "y": 815,
+        "w": 178,
+        "h": 451
+      },
+      {
+        "tipo": "planta",
+        "png": "amplia_planta.png",
+        "x": 320,
+        "y": 902,
+        "w": 729,
+        "h": 447
+      },
+      {
+        "tipo": "sol",
+        "png": "amplia_sol.png",
+        "x": 83,
+        "y": 837,
+        "w": 594,
+        "h": 982
+      }
+    ]
+  },
+  "borde": {
+    "base": "borde_base.png",
+    "vivos": [
+      {
+        "tipo": "cortina",
+        "png": "borde_cortina.png",
+        "x": 601,
+        "y": 795,
+        "w": 188,
+        "h": 581
+      },
+      {
+        "tipo": "planta",
+        "png": "borde_planta.png",
+        "x": 888,
+        "y": 1225,
+        "w": 82,
+        "h": 124
+      },
+      {
+        "tipo": "sol",
+        "png": "borde_sol.png",
+        "x": 127,
+        "y": 817,
+        "w": 626,
+        "h": 912
+      }
+    ]
+  },
+  "cama": {
+    "base": "cama_base.png",
+    "vivos": [
+      {
+        "tipo": "cortina",
+        "png": "cama_cortina.png",
+        "x": 673,
+        "y": 831,
+        "w": 128,
+        "h": 231
+      },
+      {
+        "tipo": "planta",
+        "png": "cama_planta.png",
+        "x": 928,
+        "y": 1146,
+        "w": 101,
+        "h": 155
+      }
+    ]
+  },
+  "cocina": {
+    "base": "cocina_base.png",
+    "vivos": [
+      {
+        "tipo": "cortina",
+        "png": "cocina_cortina.png",
+        "x": 703,
+        "y": 799,
+        "w": 164,
+        "h": 431
+      },
+      {
+        "tipo": "pano",
+        "png": "cocina_pano.png",
+        "x": 260,
+        "y": 1095,
+        "w": 80,
+        "h": 120
+      },
+      {
+        "tipo": "planta",
+        "png": "cocina_planta.png",
+        "x": 954,
+        "y": 1062,
+        "w": 73,
+        "h": 154
+      },
+      {
+        "tipo": "sol",
+        "png": "cocina_sol.png",
+        "x": 317,
+        "y": 818,
+        "w": 513,
+        "h": 919
+      }
+    ]
+  },
+  "comedor": {
+    "base": "comedor_base.png",
+    "vivos": [
+      {
+        "tipo": "cortina",
+        "png": "comedor_cortina.png",
+        "x": 661,
+        "y": 815,
+        "w": 178,
+        "h": 481
+      },
+      {
+        "tipo": "planta",
+        "png": "comedor_planta.png",
+        "x": 464,
+        "y": 775,
+        "w": 528,
+        "h": 590
+      },
+      {
+        "tipo": "sol",
+        "png": "comedor_sol.png",
+        "x": 0,
+        "y": 712,
+        "w": 1080,
+        "h": 876
+      }
+    ]
+  },
+  "ventana": {
+    "base": "ventana_base.png",
+    "vivos": [
+      {
+        "tipo": "cortina",
+        "png": "ventana_cortina.png",
+        "x": 521,
+        "y": 785,
+        "w": 198,
+        "h": 841
+      },
+      {
+        "tipo": "planta",
+        "png": "ventana_planta.png",
+        "x": 890,
+        "y": 1430,
+        "w": 97,
+        "h": 148
+      },
+      {
+        "tipo": "sol",
+        "png": "ventana_sol.png",
+        "x": 31,
+        "y": 807,
+        "w": 677,
+        "h": 1113
+      }
+    ]
+  }
+}
