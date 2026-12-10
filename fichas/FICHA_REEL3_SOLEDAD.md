@@ -1,0 +1,43 @@
+# Ficha · Reel 3 · Soledad · *la distancia que nadie ve*
+**Versión:** v1 (HyperFrames) · 42 s · 1080×1920 · 30 fps · sin audio (pendiente la voz de Daniela)
+**Archivo de revisión:** `salida/P07-reel3-soledad/reel3_soledad_hyperframes_v1_720p.mp4`
+**Proyecto:** `hyperframes/reel3/`, generado desde `reels/r3-soledad/reel.json` con `tools/generar_reel_hf.py`
+
+## Sentido
+| | |
+|---|---|
+| **Pilar (Teo)** | La soledad como un modo de habitar el ser-con: estar con otros sin estar ahí. Nunca una mujer sola; no se promete que comprender libera |
+| **Polo visual** | Rodeada: la mesa llena, las amigas hablan y ríen, y la mirada de Dani se va |
+| **Decisión de diseño** | Dani siempre acompañada en el cuadro. La distancia se ve en la mirada y en la cámara (la toma desde el umbral de la puerta), no en el aislamiento |
+
+## Guion (cierre pendiente de Teo)
+- **Gancho:** En la mesa todos hablan. Me río en el momento justo — pero no estoy ahí.
+- **Desarrollo:** Estoy rodeada de gente, pero me siento sola. Vivo una distancia que nadie ve.
+- **Cierre que abre:** Quizá no es que sea extraña. Quizá esta distancia tiene una forma, **y todavía no tiene nombre.**
+
+## Gráfica
+| | |
+|---|---|
+| **Personas** | Generadas en **Canva** (gratis, con el rostro oficial como referencia). De Canva **solo se usan las figuras humanas**: Dani y sus amigas, a todo color |
+| **Objetos** | Mesa, vela, platos, copas y sillas convertidos a **line art blanco con línea gris cálida #6B645D** (estilo del Reel 1), alineados con las personas |
+| **Fondo** | Comedor de noche dibujado en Remotion (`FondoComedorNoche`): pared, ventana con cortina, lámpara colgante, cuadro y aparador con flores |
+| **Cómo se separa** | `python3 tools/figuras_canva.py reels/r3-soledad/recorte.json assets/dani/r3 video/public/dani` (BiRefNet + modelo de personas + SAM con puntos; gratis y local) |
+| **Texto** | Fraunces 600, 76 px, a 300 px, en la franja blanca superior; cierre en borgoña #7D4F6A |
+
+## Escenas
+| Tiempo | Escena | Frase | Imagen | Cámara | Vivo |
+|---|---|---|---|---|---|
+| 0–1,7 | Intro | (la 1.ª frase entra a los 0,9 s) | — | Persiana y obturador | — |
+| 0–6,8 | La mesa | En la mesa todos hablan. | Dani escucha, la amiga gesticula | Se acerca lento | Cortina, luz de la lámpara, respiración |
+| 6,0–10,8 | La risa | Me río en el momento justo — | Dani ríe con sus amigas | Se acerca | Cortina, luz, respiración |
+| 10,0–14,4 | La mirada | pero no estoy ahí. | La mirada se va fuera del grupo | Sube al rostro | Cortina, luz |
+| 13,6–17,6 | Las manos (respiro) | — | Mesa, manos | Cerca, casi quieta | Luz de la lámpara |
+| 16,8–24,4 | Desde el umbral | Estoy rodeada de gente, / pero me siento sola. | La mesa vista desde la puerta | Se aleja | Cortina, lámpara; marco de puerta delante |
+| 23,6–30,8 | El brazo | Vivo una distancia que nadie ve. / Quizá no es que sea extraña. | La amiga le toca el brazo | Se acerca | Cortina, luz, respiración |
+| 30,0–42 | Mundo interno y cierre | Quizá esta distancia tiene una forma, / **y todavía no tiene nombre.** | La mirada lejos | Casi quieta | Veladura cálida; cortina |
+
+## Pendientes
+1. **Voz en off** de Daniela.
+2. **Validación de Teo** del cierre.
+3. Restos mínimos de color en las flores de la mesa (imagen 2); se pueden pasar a line art con más puntos en `recorte.json`.
+4. Opcional: llama de la vela con un leve parpadeo como elemento vivo.
