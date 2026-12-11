@@ -1,6 +1,6 @@
 # Ficha · Reel 3 · Soledad · *la distancia que nadie ve*
-**Versión:** v1 (HyperFrames) · 42 s · 1080×1920 · 30 fps · sin audio (pendiente la voz de Daniela)
-**Archivo de revisión:** `salida/P07-reel3-soledad/reel3_soledad_hyperframes_v1_720p.mp4`
+**Versión:** v2 (HyperFrames) · 42 s · 1080×1920 · 30 fps · sin audio (pendiente la voz de Daniela)
+**Archivo de revisión:** `salida/P07-reel3-soledad/reel3_soledad_hyperframes_v2_720p.mp4`
 **Proyecto:** `hyperframes/reel3/`, generado desde `reels/r3-soledad/reel.json` con `tools/generar_reel_hf.py`
 
 ## Sentido
@@ -23,6 +23,14 @@
 | **Fondo** | Comedor de noche dibujado en Remotion (`FondoComedorNoche`): pared, ventana con cortina, lámpara colgante, cuadro y aparador con flores |
 | **Cómo se separa** | `python3 tools/figuras_canva.py reels/r3-soledad/recorte.json assets/dani/r3 video/public/dani` (BiRefNet + modelo de personas + SAM con puntos; gratis y local) |
 | **Texto** | Fraunces 600, 76 px, a 300 px, en la franja blanca superior; cierre en borgoña #7D4F6A |
+
+## Movimiento (v2)
+| | |
+|---|---|
+| **Zoom** | Marcado: de 1,00 a 1,15 con texto y hasta 1,28 en el respiro, con **ancla en el rostro** (la cabeza no sube a la franja del texto). Las escenas alternan acercarse y alejarse |
+| **Paralaje** | Tres planos: el fondo se mueve menos (0,55), las personas a ritmo normal y el marco de la puerta más (1,35) |
+| **Vida** | Dani **parpadea** cada 3-5 s y respira; la **llama de la vela** tiembla con un halo cálido; cortina y luz de la lámpara |
+| **Encuadre** | Rostro de Dani **centrado**; texto y figuras dentro de la zona segura de las historias de Instagram (250–1580 px) |
 
 ## Escenas
 | Tiempo | Escena | Frase | Imagen | Cámara | Vivo |

@@ -14,6 +14,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from PIL import Image
+
 RAIZ = Path(__file__).resolve().parent.parent
 
 COMUN_JS = r"""
@@ -26,16 +28,53 @@ function claves(t, ks) {
   for (let i = 1; i < ks.length; i++) {
     if (t <= ks[i].t) {
       const p = io3(kk(t, ks[i - 1].t, ks[i].t));
-      const a = ks[i - 1], b = ks[i];
-      return { x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p, z: a.z + (b.z - a.z) * p };
+      const a = ks[i - 1], b = ks[i], r = {};
+      for (const k in a) r[k] = typeof a[k] === "number" && typeof b[k] === "number" ? a[k] + (b[k] - a[k]) * p : a[k];
+      return r;
     }
   }
   return ks[ks.length - 1];
 }
+// cámara: con ancla (ax, ay) el punto anclado queda quieto en pantalla mientras se acerca;
+// px, py desplazan la toma. f escala el efecto (paralaje: fondo < personas < primer plano)
+function camara(c, f, t, deriva) {
+  const z = 1 + (Math.min(1.3, c.z) - 1) * f;
+  let tx, ty;
+  if (c.ax !== undefined) {
+    tx = c.ax * (1 - z) + (c.px || 0) * f;
+    ty = c.ay * (1 - z) + (c.py || 0) * f;
+  } else {
+    tx = 540 - c.x * z;
+    ty = 960 - c.y * z;
+  }
+  const s = z * (1.012 + 0.006 * f);
+  tx = clamp(tx, 1080 - 1080 * s, 0) + Math.sin(t * 0.7) * deriva * f;
+  ty = clamp(ty, 1920 - 1920 * s, 0) + Math.cos(t * 0.53) * deriva * 0.6 * f;
+  return `translate(${tx}px, ${ty}px) scale(${s})`;
+}
+// parpadeo determinista: cierre 0,06 s, quieto 0,04 s, apertura 0,07 s, cada 2,9-5,1 s
+const INTERVALOS = [3.6, 4.4, 2.9, 5.1, 3.8, 0.35, 4.6, 3.2];
+function parpadeo(t, desde) {
+  let b = desde + 1.1;
+  let i = 0;
+  while (b + 0.17 < t) { b += INTERVALOS[i % INTERVALOS.length]; i++; }
+  const d = t - b;
+  if (d < 0) return 0;
+  if (d < 0.06) return d / 0.06;
+  if (d < 0.10) return 1;
+  if (d < 0.17) return 1 - (d - 0.10) / 0.07;
+  return 0;
+}
+// llama: ruido suave hecho con senos
+const ruido = (t, s) => 0.5 * Math.sin(t * 9.1 + s) + 0.3 * Math.sin(t * 15.7 + 2 * s) + 0.2 * Math.sin(t * 23.3 + 3 * s);
 """
 
 
-def escena_html(e: dict, cfg: dict, capas: dict) -> str:
+def tiene_ojos(src: str) -> bool:
+    return (RAIZ / "video" / "public" / "dani" / src.replace(".png", "_ojos.png")).exists()
+
+
+def escena_html(e: dict, cfg: dict, capas: dict, detalles: dict) -> str:
     sid = e["id"]
     fondo = capas[e["fondo"]]
     vivos = sorted(fondo["vivos"], key=lambda v: ["sol", "cortina", "planta", "pano"].index(v["tipo"]))
@@ -46,9 +85,32 @@ def escena_html(e: dict, cfg: dict, capas: dict) -> str:
         f'style="left:{v["x"]}px;top:{v["y"]}px;width:{v["w"]}px;height:{v["h"]}px" />'
         for i, v in enumerate(vivos)
     )
-    imgs_dani = "\n".join(
-        f'<img id="{sid}-d{i}" src="assets/dani/{src}" alt="" />' for i, src in enumerate(capas_dani)
-    )
+    # cada pose: imagen + (si hay) parche de ojos cerrados + (si hay) llama de la vela
+    partes, ojos, velas = [], [], []
+    for i, src in enumerate(capas_dani):
+        partes.append(f'<div id="{sid}-d{i}" class="{sid}-pose">')
+        partes.append(f'<img src="assets/dani/{src}" alt="" />')
+        if tiene_ojos(src):
+            partes.append(f'<img id="{sid}-o{i}" src="assets/dani/{src.replace(".png", "_ojos.png")}" alt="" style="opacity:0" />')
+            ojos.append(i)
+        vela = detalles.get(src.replace(".png", ""), {}).get("vela")
+        if vela:
+            vx, vy, vh = vela
+            w, h = Image.open(RAIZ / "video" / "public" / "dani" / src).size
+            partes.append(
+                f'<svg viewBox="0 0 {w} {h}" width="1080" height="1920" style="position:absolute;left:0;top:0">'
+                f'<defs><radialGradient id="{sid}-hl{i}"><stop offset="0" stop-color="#FFE7B8" stop-opacity="0.9"/>'
+                f'<stop offset="0.35" stop-color="#FBEBCF" stop-opacity="0.45"/><stop offset="1" stop-color="#FBEBCF" stop-opacity="0"/></radialGradient>'
+                f'<radialGradient id="{sid}-fl{i}" cx="0.5" cy="0.7" r="0.6"><stop offset="0" stop-color="#FFFDF4"/>'
+                f'<stop offset="0.55" stop-color="#FFE3A3"/><stop offset="1" stop-color="#F2B866"/></radialGradient></defs>'
+                f'<circle id="{sid}-ha{i}" cx="{vx}" cy="{vy}" r="{vh * 2.6}" fill="url(#{sid}-hl{i})" />'
+                f'<g id="{sid}-ll{i}" transform="translate({vx},{vy + vh / 2})">'
+                f'<path d="M0,0 C{-vh * 0.2},{-vh * 0.25} {-vh * 0.17},{-vh * 0.62} 0,{-vh} C{vh * 0.17},{-vh * 0.62} {vh * 0.2},{-vh * 0.25} 0,0 Z" fill="url(#{sid}-fl{i})" />'
+                f'</g></svg>'
+            )
+            velas.append({"i": i, "h": vh})
+        partes.append("</div>")
+    imgs_dani = "\n".join(partes)
     haz = ""
     if e.get("haz"):
         haz = f"""<svg class="{sid}-l" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
@@ -67,27 +129,33 @@ def escena_html(e: dict, cfg: dict, capas: dict) -> str:
         "camara": e["camara"], "deriva": e.get("deriva", 4), "cambios": d["cambios"],
         "k": d["k"], "x": d["x"], "y": d["y"], "respira": d["respira"],
         "vivos": [v["tipo"] for v in vivos], "vapor": e["vapor"], "haz": e.get("haz"), "velo": cfg["velo"],
+        "ojos": ojos, "velas": velas, "paralaje": e.get("paralaje", [0.55, 1.0, 1.35]),
     }
     dur = round(e["hasta"] - e["desde"], 3)
     return f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; overflow: hidden; }}
     #{sid}-wrap {{ position: absolute; inset: 0; }}
-    #{sid}-cam {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }}
+    .{sid}-cam {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }}
     .{sid}-l {{ position: absolute; display: block; }}
     #{sid}-dani {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 100%; }}
-    #{sid}-dani img {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }}
+    .{sid}-pose {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }}
+    .{sid}-pose img {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }}
     #{sid}-velo {{ position: absolute; inset: 0; background: #eadccb; mix-blend-mode: multiply; opacity: 0; }}
   </style>
   <div id="root" data-composition-id="{sid}" data-width="1080" data-height="1920">
     <div id="{sid}-wrap">
-      <div id="{sid}-cam">
+      <div id="{sid}-camf" class="{sid}-cam">
         <img class="{sid}-l" src="assets/fondos/{fondo['base']}" alt="" style="left:0;top:0;width:1080px;height:1920px" />
         {haz}
         {imgs_vivos}
+      </div>
+      <div id="{sid}-cam" class="{sid}-cam">
         <div id="{sid}-dani">
           {imgs_dani}
         </div>
+      </div>
+      <div id="{sid}-camp" class="{sid}-cam">
         {pp}
         <svg class="{sid}-l" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
           <defs><linearGradient id="{sid}-vg" x1="0" y1="1" x2="0" y2="0">
@@ -111,18 +179,28 @@ def escena_html(e: dict, cfg: dict, capas: dict) -> str:
         if (E.entrada > 0) o = Math.min(o, kk(t, E.desde, E.desde + E.entrada));
         if (E.salida > 0) o = Math.min(o, 1 - kk(t, E.hasta - E.salida, E.hasta));
         $("{sid}-wrap").style.opacity = o;
-        // cámara lenta con deriva leve
+        // cámara en tres planos (paralaje): fondo, personas, primer plano
         const c = claves(t, E.camara);
-        const z = Math.min(1.3, c.z);
-        const tx = clamp(540 - c.x * z, 1080 - 1080 * z, 0) + Math.sin(t * 0.7) * E.deriva;
-        const ty = clamp(960 - c.y * z, 1920 - 1920 * z, 0) + Math.cos(t * 0.53) * E.deriva * 0.6;
-        $("{sid}-cam").style.transform = `translate(${{tx}}px, ${{ty}}px) scale(${{z * 1.012}})`;
+        const [pf, pd, pp] = E.paralaje;
+        $("{sid}-camf").style.transform = camara(c, pf, t, E.deriva);
+        $("{sid}-cam").style.transform = camara(c, pd, t, E.deriva);
+        $("{sid}-camp").style.transform = camara(c, pp, t, E.deriva);
         // Dani: cambios de pose con fundido + respiración
         let ultima = 0;
         const ps = E.cambios.map((cb) => kk(t, cb.t, cb.t + (cb.dur || 0.9)));
         ps.forEach((p, i) => {{ if (p >= 1) ultima = i + 1; }});
         $("{sid}-d0").style.opacity = ultima === 0 ? 1 : 0;
         ps.forEach((p, i) => {{ $(`{sid}-d${{i + 1}}`).style.opacity = i + 1 < ultima ? 0 : p; }});
+        // parpadeo
+        const b = parpadeo(t, E.desde);
+        E.ojos.forEach((i) => {{ $(`{sid}-o${{i}}`).style.opacity = b.toFixed(3); }});
+        // llama de la vela y su halo
+        E.velas.forEach((v) => {{
+          const n1 = ruido(t, v.i * 1.7), n2 = ruido(t * 0.8, v.i + 4.1);
+          $(`{sid}-ll${{v.i}}`).setAttribute("transform",
+            $(`{sid}-ll${{v.i}}`).getAttribute("transform").split(")")[0] + `) skewX(${{(n2 * 6).toFixed(2)}}) scale(${{(1 + n1 * 0.05).toFixed(3)}}, ${{(1 + n1 * 0.12).toFixed(3)}})`);
+          $(`{sid}-ha${{v.i}}`).setAttribute("opacity", (0.75 + 0.2 * n1).toFixed(3));
+        }});
         const r = E.respira ? 1 + 0.0045 * Math.sin((t / 4.2) * Math.PI * 2) : 1;
         $("{sid}-dani").style.transform = `translate(${{E.x}}px, ${{E.y}}px) scale(${{E.k}}) scaleY(${{r}})`;
         // elementos vivos del fondo
@@ -271,12 +349,18 @@ def main(cfg_path: str, out: str) -> None:
     (o / "assets" / "dani").mkdir(parents=True, exist_ok=True)
     (o / "assets" / "fonts").mkdir(parents=True, exist_ok=True)
     capas = json.loads((o / "assets" / "fondos" / "capas.json").read_text())
+    detalles = {}
+    if cfg.get("detalles"):
+        detalles = json.loads((RAIZ / cfg["detalles"]).read_text())["imagenes"]
     usadas = {img for e in cfg["escenas"] for img in e["dani"]["imagenes"]}
     for img in usadas:
         shutil.copy(RAIZ / "video" / "public" / "dani" / img, o / "assets" / "dani" / img)
+        if tiene_ojos(img):
+            ojo = img.replace(".png", "_ojos.png")
+            shutil.copy(RAIZ / "video" / "public" / "dani" / ojo, o / "assets" / "dani" / ojo)
     shutil.copy(RAIZ / "video" / "public" / "fonts" / "Fraunces-600.woff2", o / "assets" / "fonts" / "Fraunces-600.woff2")
     for e in cfg["escenas"]:
-        (o / "compositions" / f"{e['id']}.html").write_text(escena_html(e, cfg, capas))
+        (o / "compositions" / f"{e['id']}.html").write_text(escena_html(e, cfg, capas, detalles))
     (o / "compositions" / "textos.html").write_text(textos_html(cfg))
     (o / "index.html").write_text(index_html(cfg))
     print("proyecto HyperFrames:", o, "·", len(cfg["escenas"]), "escenas ·", len(cfg["frases"]), "frases")

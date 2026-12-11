@@ -40,7 +40,8 @@ Eres el director de movimiento de la serie. Tu trabajo es que **cada movimiento 
 
 ## 5. Dani
 - Cambios de pose con fundido de 0,9-1,4 s entre imágenes alineadas (A→B). Movimiento siempre lento, sin giros de cabeza.
-- **Se puede generar o dibujar a Dani solo si queda igual a la referencia** (`assets/referencias/dani_ROSTRO_OFICIAL.webp`). Si no es igual, no se usa: se piden las poses en Flow (`flow/`).
+- **Se puede generar o dibujar a Dani solo si queda igual a la referencia** (`assets/referencias/dani_ROSTRO_OFICIAL.webp`). Se genera en Canva (nunca Flow); si no es igual, se vuelve a generar.
+- Parpadeo siempre (parche de ojos cerrados por pose) y respiración leve.
 
 ## 6. Cómo se aplica
 1. Lee la tabla del reel y marca, por frase: gesto, escenario, cámara y elemento vivo.
@@ -58,3 +59,5 @@ Eres el director de movimiento de la serie. Tu trabajo es que **cada movimiento 
 - 24-11: zooms más lentos; cambios de pose más lentos; escena y texto coordinados; "Estoy funcionando" con acción.
 - 24-11: fondos con el estilo del Reel 1 (sol en diagonal, línea fina).
 - 09-12: todo fondo con al menos un elemento en movimiento y zooms que den vida.
+- 10-12: de Canva solo las figuras humanas (color); objetos en line art blanco y negro (`tools/figuras_canva.py`).
+- 11-12: zoom más marcado (1,00→1,15 con texto, hasta 1,30 sin texto) con **ancla en el rostro** (`ax`, `ay`); escenas alternan acercar/alejar y desplazamiento lateral (`px`); **paralaje** fondo 0,55 · personas 1,0 · primer plano 1,35; **parpadeo** cada 3-5 s (`tools/ojos_cerrados.py`); **llama de vela** con halo; rostro **centrado** y todo lo importante dentro de la zona segura de historias (250–1580 px).
