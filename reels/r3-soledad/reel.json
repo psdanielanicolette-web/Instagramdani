@@ -308,7 +308,7 @@
    "hasta": 6.2
   },
   {
-   "texto": "Me río en el momento justo —",
+   "texto": "Me río cuando toca,",
    "desde": 6.7,
    "hasta": 10.2
   },
@@ -318,34 +318,28 @@
    "hasta": 14.0
   },
   {
-   "texto": "Estoy rodeada de gente,",
+   "texto": "Estoy con gente y me siento sola.",
    "desde": 17.5,
-   "hasta": 20.6
+   "hasta": 23.6
   },
   {
-   "texto": "pero me siento sola.",
-   "desde": 20.9,
-   "hasta": 24.0
+   "texto": "Nadie lo nota. A veces, ni yo.",
+   "desde": 24.3,
+   "hasta": 30.2
   },
   {
-   "texto": "Vivo una distancia que nadie ve.",
-   "desde": 24.5,
-   "hasta": 27.4
-  },
-  {
-   "texto": "Quizá no es que sea extraña.",
-   "desde": 27.7,
-   "hasta": 30.4
-  },
-  {
-   "texto": "Quizá esta distancia tiene una forma,",
+   "texto": "No es que yo esté fallando.",
    "desde": 30.9,
    "hasta": 34.8
   }
  ],
  "cierre": {
-  "texto": "y todavía no tiene nombre.",
+  "texto": "Quizá esta distancia me cuenta algo de mí.",
   "desde": 35.4
  },
- "detalles": "reels/r3-soledad/recorte.json"
+ "detalles": "reels/r3-soledad/recorte.json",
+ "firma": {
+  "texto": "miradainterna.cl",
+  "desde": 39.0
+ }
 }

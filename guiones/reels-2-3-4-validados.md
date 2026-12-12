@@ -12,11 +12,16 @@
 **Cierre que abre:** Quizá no necesito descansar más. Quizá esto que cargo tiene otra forma, y todavía no tiene nombre.
 **Voz en off:** "Dormí el fin de semana entero y el lunes amanecí igual de vacía. No es sueño atrasado — dormir no lo repone. Estoy funcionando, cumpliendo, presente en todo… y al mismo tiempo no estoy. A veces esto que llamo cansancio tiene otra forma. Y todavía no tiene nombre."
 
-## Reel 3 · Soledad
-**Gancho:** En la mesa todos hablan. Me río en el momento justo — pero no estoy ahí.
-**Desarrollo:** Estoy rodeada de gente, pero me siento sola. Vivo una distancia que nadie ve.
-**Cierre que abre:** Quizá no es que sea extraña. Quizá esta distancia tiene una forma, y todavía no tiene nombre.
-**Voz en off:** "Estoy en la mesa, todos hablan, y yo escucho — o al menos eso creo. Me río en el momento justo, pero no estoy presente. No estoy sola: estoy rodeada de gente, y cargo una soledad que nadie ve. A veces eso que callo no es ser extraña. Es una distancia que todavía no tiene nombre."
+## Reel 3 · Soledad · ✏️ versión simple (12-12-2026)
+*Reemplaza la versión del 20-11. Se simplificó el lenguaje sin perder el sentido, y se dejó el cierre "todavía no tiene nombre": ponía la comprensión afuera, en el lenguaje (Teo, 25-11).*
+
+**Gancho:** En la mesa todos hablan. Me río cuando toca, pero no estoy ahí.
+**Desarrollo:** Estoy con gente y me siento sola. Nadie lo nota. A veces, ni yo.
+**Cierre que abre:** No es que yo esté fallando. Quizá esta distancia me cuenta algo de mí.
+**Firma:** miradainterna.cl
+**Voz en off:** "En la mesa todos hablan, y yo escucho… o al menos eso creo. Me río cuando toca, pero no estoy ahí. Estoy con gente y me siento sola. Nadie lo nota. A veces, ni yo. No es que yo esté fallando. Quizá esta distancia me cuenta algo de mí."
+
+**Por qué estas palabras (Teo):** la distancia no es algo escondido que hay que descubrir ni una falta de ella. Es su forma de estar con otros, y esa forma *le cuenta algo de sí* (Ricœur: nos comprendemos a través de lo que vivimos y nos contamos). "Entender", "mirar hacia adentro" y "aún no he mirado" quedan descartadas.
 
 ## Reel 4 · Identidad
 **Gancho:** Me preguntan qué quiero yo. Y respondo con la lista de lo que tengo que hacer para cumplir.
@@ -47,19 +52,18 @@ Hay una frase por pantalla, de 8 palabras como máximo. El texto validado **no c
 | 9 | Quizá esto que cargo tiene otra forma, | 7 |
 | Cierre (borgoña) | y todavía no tiene nombre. | Espiral |
 
-### Reel 3 · Soledad (≈43 s)
+### Reel 3 · Soledad (42 s) · versión 12-12
 | # | Pantalla | Plano |
 |---|---|---|
 | 1 | En la mesa todos hablan. | 1 · La mesa |
-| 2 | Me río en el momento justo — | 2 · La risa (con la risa) |
+| 2 | Me río cuando toca, | 2 · La risa (con la risa) |
 | 3 | pero no estoy ahí. | 3 · La mirada que se va |
 | — | (respiro) | 4 · Inserto de las manos |
-| 4 | Estoy rodeada de gente, | 5 · Desde el umbral |
-| 5 | pero me siento sola. | 5 |
-| 6 | Vivo una distancia que nadie ve. | 6 · Entre ellas |
-| 7 | Quizá no es que sea extraña. | 6 (mundo interno) |
-| 8 | Quizá esta distancia tiene una forma, | 6 |
-| Cierre (borgoña) | y todavía no tiene nombre. | Espiral |
+| 4 | Estoy con gente y me siento sola. | 5 · Desde el umbral |
+| 5 | Nadie lo nota. A veces, ni yo. | 6 · El brazo (la amiga la toca y no lo nota) |
+| 6 | No es que yo esté fallando. | 7 · Mundo interno |
+| Cierre (borgoña) | Quizá esta distancia me cuenta algo de mí. | 7 |
+| Firma | miradainterna.cl | 7 (bajo el cierre) |
 
 ### Reel 4 · Identidad (≈45 s)
 | # | Pantalla | Plano |

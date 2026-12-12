@@ -7,11 +7,14 @@
     .tx-frase { position: absolute; left: 92px; top: 300px; width: 800px; font-family: "Fraunces", serif; font-weight: 600;
       font-size: 76px; line-height: 1.4; color: #1a1a1a; text-align: left; }
     .tx-cierre { color: #7d4f6a; }
+    @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-500.woff2") format("woff2"); font-weight: 500; }
+    .tx-cierre .firma { margin-top: 28px; font-family: "Inter", sans-serif; font-weight: 500; font-size: 40px;
+      line-height: 1.2; letter-spacing: 0.02em; color: #7d4f6a; opacity: 0; }
     .tx-frase .p { display: inline-block; margin-right: 0.25em; opacity: 0; }
   </style>
   <div id="root" data-composition-id="textos" data-width="1080" data-height="1920">
     <div id="tx-blanco"></div>
-    <div id="tx-f0" class="clip tx-frase" data-start="0.9" data-duration="5.3" data-track-index="1"><div class="in"><span class="p">En</span><span class="p">la</span><span class="p">mesa</span><span class="p">todos</span><span class="p">hablan.</span></div></div><div id="tx-f1" class="clip tx-frase" data-start="6.7" data-duration="3.5" data-track-index="1"><div class="in"><span class="p">Me</span><span class="p">río</span><span class="p">en</span><span class="p">el</span><span class="p">momento</span><span class="p">justo</span><span class="p">—</span></div></div><div id="tx-f2" class="clip tx-frase" data-start="10.7" data-duration="3.3" data-track-index="1"><div class="in"><span class="p">pero</span><span class="p">no</span><span class="p">estoy</span><span class="p">ahí.</span></div></div><div id="tx-f3" class="clip tx-frase" data-start="17.5" data-duration="3.1" data-track-index="1"><div class="in"><span class="p">Estoy</span><span class="p">rodeada</span><span class="p">de</span><span class="p">gente,</span></div></div><div id="tx-f4" class="clip tx-frase" data-start="20.9" data-duration="3.1" data-track-index="1"><div class="in"><span class="p">pero</span><span class="p">me</span><span class="p">siento</span><span class="p">sola.</span></div></div><div id="tx-f5" class="clip tx-frase" data-start="24.5" data-duration="2.9" data-track-index="1"><div class="in"><span class="p">Vivo</span><span class="p">una</span><span class="p">distancia</span><span class="p">que</span><span class="p">nadie</span><span class="p">ve.</span></div></div><div id="tx-f6" class="clip tx-frase" data-start="27.7" data-duration="2.7" data-track-index="1"><div class="in"><span class="p">Quizá</span><span class="p">no</span><span class="p">es</span><span class="p">que</span><span class="p">sea</span><span class="p">extraña.</span></div></div><div id="tx-f7" class="clip tx-frase" data-start="30.9" data-duration="3.9" data-track-index="1"><div class="in"><span class="p">Quizá</span><span class="p">esta</span><span class="p">distancia</span><span class="p">tiene</span><span class="p">una</span><span class="p">forma,</span></div></div><div id="tx-cierre" class="clip tx-frase tx-cierre" data-start="35.4" data-duration="6.6" data-track-index="1"><div class="in"><span class="p">y</span><span class="p">todavía</span><span class="p">no</span><span class="p">tiene</span><span class="p">nombre.</span></div></div>
+    <div id="tx-f0" class="clip tx-frase" data-start="0.9" data-duration="5.3" data-track-index="1"><div class="in"><span class="p">En</span><span class="p">la</span><span class="p">mesa</span><span class="p">todos</span><span class="p">hablan.</span></div></div><div id="tx-f1" class="clip tx-frase" data-start="6.7" data-duration="3.5" data-track-index="1"><div class="in"><span class="p">Me</span><span class="p">río</span><span class="p">cuando</span><span class="p">toca,</span></div></div><div id="tx-f2" class="clip tx-frase" data-start="10.7" data-duration="3.3" data-track-index="1"><div class="in"><span class="p">pero</span><span class="p">no</span><span class="p">estoy</span><span class="p">ahí.</span></div></div><div id="tx-f3" class="clip tx-frase" data-start="17.5" data-duration="6.1" data-track-index="1"><div class="in"><span class="p">Estoy</span><span class="p">con</span><span class="p">gente</span><span class="p">y</span><span class="p">me siento</span><span class="p">sola.</span></div></div><div id="tx-f4" class="clip tx-frase" data-start="24.3" data-duration="5.9" data-track-index="1"><div class="in"><span class="p">Nadie</span><span class="p">lo</span><span class="p">nota.</span><span class="p">A veces,</span><span class="p">ni</span><span class="p">yo.</span></div></div><div id="tx-f5" class="clip tx-frase" data-start="30.9" data-duration="3.9" data-track-index="1"><div class="in"><span class="p">No</span><span class="p">es</span><span class="p">que</span><span class="p">yo</span><span class="p">esté</span><span class="p">fallando.</span></div></div><div id="tx-cierre" class="clip tx-frase tx-cierre" data-start="35.4" data-duration="6.6" data-track-index="1"><div class="in"><span class="p">Quizá</span><span class="p">esta</span><span class="p">distancia</span><span class="p">me</span><span class="p">cuenta</span><span class="p">algo</span><span class="p">de mí.</span><div class="firma">miradainterna.cl</div></div></div>
     <style>
   #ix-intro { position: absolute; inset: 0; }
   #ix-intro svg { position: absolute; left: 0; top: 0; }
@@ -175,16 +178,13 @@
       tl.fromTo("#tx-f2 .p", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}, 10.7);
       tl.fromTo("#tx-f2 .in", {opacity: 1}, {opacity: 0, duration: 0.8, ease: "power1.in"}, 13.2);
       tl.fromTo("#tx-f3 .p", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}, 17.5);
-      tl.fromTo("#tx-f3 .in", {opacity: 1}, {opacity: 0, duration: 0.8, ease: "power1.in"}, 19.8);
-      tl.fromTo("#tx-f4 .p", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}, 20.9);
-      tl.fromTo("#tx-f4 .in", {opacity: 1}, {opacity: 0, duration: 0.8, ease: "power1.in"}, 23.2);
-      tl.fromTo("#tx-f5 .p", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}, 24.5);
-      tl.fromTo("#tx-f5 .in", {opacity: 1}, {opacity: 0, duration: 0.8, ease: "power1.in"}, 26.6);
-      tl.fromTo("#tx-f6 .p", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}, 27.7);
-      tl.fromTo("#tx-f6 .in", {opacity: 1}, {opacity: 0, duration: 0.8, ease: "power1.in"}, 29.6);
-      tl.fromTo("#tx-f7 .p", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}, 30.9);
-      tl.fromTo("#tx-f7 .in", {opacity: 1}, {opacity: 0, duration: 0.8, ease: "power1.in"}, 34.0);
+      tl.fromTo("#tx-f3 .in", {opacity: 1}, {opacity: 0, duration: 0.8, ease: "power1.in"}, 22.8);
+      tl.fromTo("#tx-f4 .p", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}, 24.3);
+      tl.fromTo("#tx-f4 .in", {opacity: 1}, {opacity: 0, duration: 0.8, ease: "power1.in"}, 29.4);
+      tl.fromTo("#tx-f5 .p", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}, 30.9);
+      tl.fromTo("#tx-f5 .in", {opacity: 1}, {opacity: 0, duration: 0.8, ease: "power1.in"}, 34.0);
       tl.fromTo("#tx-cierre .p", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}, 35.4);
+      tl.fromTo("#tx-cierre .firma", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.9, ease: "power2.out"}, 39.0);
       window.__intro && window.__intro(tl);
       window.__timelines["textos"] = tl;
     })();
