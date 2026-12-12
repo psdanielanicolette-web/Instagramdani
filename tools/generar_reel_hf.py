@@ -268,10 +268,17 @@ def textos_html(cfg: dict) -> str:
             f'<div id="tx-f{i}" class="clip tx-frase" data-start="{f["desde"]}" data-duration="{round(f["hasta"] - f["desde"], 3)}" data-track-index="1"><div class="in">{palabras}</div></div>'
         )
     pc = "".join(f'<span class="p">{w}</span>' for w in cierre["texto"].split(" ") if w)
-    # firma (opcional): bajo el cierre, entra sola
+    # firma (opcional). modo: "bajo_cierre" (por defecto), "tarjeta" (fondo blanco al final)
+    # o "inferior_derecha" (sobre la escena, abajo y alineada a la derecha)
     firma = cfg.get("firma")
-    if firma:
+    modo = (firma or {}).get("modo", "bajo_cierre")
+    extra = ""
+    if firma and modo == "bajo_cierre":
         pc += f'<div class="firma">{firma["texto"]}</div>'
+    elif firma and modo == "tarjeta":
+        extra = f'<div id="tx-tarjeta"><div class="firma" id="tx-firma">{firma["texto"]}</div></div>'
+    elif firma:
+        extra = f'<div class="firma" id="tx-firma">{firma["texto"]}</div>'
     divs.append(
         f'<div id="tx-cierre" class="clip tx-frase tx-cierre" data-start="{cierre["desde"]}" data-duration="{round(dur - cierre["desde"], 3)}" data-track-index="1"><div class="in">{pc}</div></div>'
     )
@@ -280,8 +287,14 @@ def textos_html(cfg: dict) -> str:
         anim.append(f'tl.fromTo("#tx-f{i} .p", {{opacity: 0, y: 18}}, {{opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}}, {f["desde"]});')
         anim.append(f'tl.fromTo("#tx-f{i} .in", {{opacity: 1}}, {{opacity: 0, duration: 0.8, ease: "power1.in"}}, {round(f["hasta"] - 0.8, 3)});')
     anim.append(f'tl.fromTo("#tx-cierre .p", {{opacity: 0, y: 18}}, {{opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}}, {cierre["desde"]});')
-    if firma:
+    if firma and modo == "bajo_cierre":
         anim.append(f'tl.fromTo("#tx-cierre .firma", {{opacity: 0, y: 10}}, {{opacity: 1, y: 0, duration: 0.9, ease: "power2.out"}}, {firma["desde"]});')
+    elif firma and modo == "tarjeta":
+        # fundido rápido a blanco (0,4 s) y la firma entra encima
+        anim.append(f'tl.fromTo("#tx-tarjeta", {{opacity: 0}}, {{opacity: 1, duration: 0.4, ease: "power1.inOut"}}, {firma["desde"]});')
+        anim.append(f'tl.fromTo("#tx-firma", {{opacity: 0, y: 10}}, {{opacity: 1, y: 0, duration: 0.6, ease: "power2.out"}}, {round(firma["desde"] + 0.25, 3)});')
+    elif firma:
+        anim.append(f'tl.fromTo("#tx-firma", {{opacity: 0, y: 10}}, {{opacity: 1, y: 0, duration: 0.9, ease: "power2.out"}}, {firma["desde"]});')
     intro = (RAIZ / "tools" / "plantillas_hf" / "intro.html").read_text()
     return f"""<template>
   <style>
@@ -296,10 +309,17 @@ def textos_html(cfg: dict) -> str:
     @font-face {{ font-family: "Inter"; src: url("assets/fonts/Inter-500.woff2") format("woff2"); font-weight: 500; }}
     .tx-frase .firma {{ font-family: "Inter", sans-serif; font-weight: 500; font-size: 40px; line-height: 1.3;
       color: #7d4f6a; margin-top: 28px; opacity: 0; }}
+    #tx-tarjeta {{ position: absolute; inset: 0; background: #fffefe; opacity: 0;
+      display: flex; align-items: center; justify-content: center; }}
+    #tx-tarjeta .firma {{ font-family: "Inter", sans-serif; font-weight: 500; font-size: 40px; color: #7d4f6a; margin: 0; }}
+    #root > #tx-firma {{ position: absolute; right: 92px; top: 1530px; font-family: "Inter", sans-serif; font-weight: 500;
+      font-size: 40px; line-height: 1.3; color: #7d4f6a; text-align: right; opacity: 0;
+      background: rgba(255, 254, 254, 0.86); padding: 8px 22px; border-radius: 30px; }}
   </style>
   <div id="root" data-composition-id="textos" data-width="1080" data-height="1920">
     <div id="tx-blanco"></div>
     {''.join(divs)}
+    {extra}
     {intro}
   </div>
   <script>
