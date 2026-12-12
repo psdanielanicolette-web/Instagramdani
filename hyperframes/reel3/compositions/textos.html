@@ -11,10 +11,19 @@
     @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-500.woff2") format("woff2"); font-weight: 500; }
     .tx-frase .firma { font-family: "Inter", sans-serif; font-weight: 500; font-size: 40px; line-height: 1.3;
       color: #7d4f6a; margin-top: 28px; opacity: 0; }
+    #tx-tarjeta-fondo { position: absolute; inset: 0; opacity: 0; }
+    #tx-tarjeta-img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; transform-origin: 50% 47%; }
+    #tx-tarjeta { position: absolute; inset: 0; background: #fffefe; opacity: 0;
+      display: flex; align-items: center; justify-content: center; }
+    #tx-tarjeta .firma { font-family: "Inter", sans-serif; font-weight: 500; font-size: 40px; color: #7d4f6a; margin: 0; }
+    #root > #tx-firma { position: absolute; right: 92px; top: 1530px; font-family: "Inter", sans-serif; font-weight: 500;
+      font-size: 40px; line-height: 1.3; color: #7d4f6a; text-align: right; opacity: 0;
+      background: rgba(255, 254, 254, 0.86); padding: 8px 22px; border-radius: 30px; }
   </style>
   <div id="root" data-composition-id="textos" data-width="1080" data-height="1920">
     <div id="tx-blanco"></div>
-    <div id="tx-f0" class="clip tx-frase" data-start="0.9" data-duration="5.3" data-track-index="1"><div class="in"><span class="p">En</span><span class="p">la</span><span class="p">mesa</span><span class="p">todos</span><span class="p">hablan.</span></div></div><div id="tx-f1" class="clip tx-frase" data-start="6.7" data-duration="3.5" data-track-index="1"><div class="in"><span class="p">Me</span><span class="p">río</span><span class="p">cuando</span><span class="p">toca,</span></div></div><div id="tx-f2" class="clip tx-frase" data-start="10.7" data-duration="3.3" data-track-index="1"><div class="in"><span class="p">pero</span><span class="p">no</span><span class="p">estoy</span><span class="p">ahí.</span></div></div><div id="tx-f3" class="clip tx-frase" data-start="17.5" data-duration="6.1" data-track-index="1"><div class="in"><span class="p">Estoy</span><span class="p">con</span><span class="p">gente</span><span class="p">y</span><span class="p">me siento</span><span class="p">sola.</span></div></div><div id="tx-f4" class="clip tx-frase" data-start="24.3" data-duration="5.9" data-track-index="1"><div class="in"><span class="p">Nadie</span><span class="p">lo</span><span class="p">nota.</span><span class="p">A veces,</span><span class="p">ni</span><span class="p">yo.</span></div></div><div id="tx-f5" class="clip tx-frase" data-start="30.9" data-duration="3.9" data-track-index="1"><div class="in"><span class="p">No</span><span class="p">es</span><span class="p">que</span><span class="p">yo</span><span class="p">esté</span><span class="p">fallando.</span></div></div><div id="tx-cierre" class="clip tx-frase tx-cierre" data-start="35.4" data-duration="6.6" data-track-index="1"><div class="in"><span class="p">Quizá</span><span class="p">esta</span><span class="p">distancia</span><span class="p">me</span><span class="p">cuenta</span><span class="p">algo</span><span class="p">de mí.</span><div class="firma">miradainterna.cl</div></div></div>
+    <div id="tx-f0" class="clip tx-frase" data-start="0.9" data-duration="5.3" data-track-index="1"><div class="in"><span class="p">En</span><span class="p">la</span><span class="p">mesa</span><span class="p">todos</span><span class="p">hablan.</span></div></div><div id="tx-f1" class="clip tx-frase" data-start="6.7" data-duration="3.5" data-track-index="1"><div class="in"><span class="p">Me</span><span class="p">río</span><span class="p">cuando</span><span class="p">toca,</span></div></div><div id="tx-f2" class="clip tx-frase" data-start="10.7" data-duration="3.3" data-track-index="1"><div class="in"><span class="p">pero</span><span class="p">no</span><span class="p">estoy</span><span class="p">ahí.</span></div></div><div id="tx-f3" class="clip tx-frase" data-start="17.5" data-duration="6.1" data-track-index="1"><div class="in"><span class="p">Estoy</span><span class="p">con</span><span class="p">gente</span><span class="p">y</span><span class="p">me siento</span><span class="p">sola.</span></div></div><div id="tx-f4" class="clip tx-frase" data-start="24.3" data-duration="5.9" data-track-index="1"><div class="in"><span class="p">Nadie</span><span class="p">lo</span><span class="p">nota.</span><span class="p">A veces,</span><span class="p">ni</span><span class="p">yo.</span></div></div><div id="tx-f5" class="clip tx-frase" data-start="30.9" data-duration="3.9" data-track-index="1"><div class="in"><span class="p">No</span><span class="p">es</span><span class="p">que</span><span class="p">yo</span><span class="p">esté</span><span class="p">fallando.</span></div></div><div id="tx-cierre" class="clip tx-frase tx-cierre" data-start="35.4" data-duration="5.8" data-track-index="1"><div class="in"><span class="p">Quizá</span><span class="p">esta</span><span class="p">distancia</span><span class="p">me</span><span class="p">cuenta</span><span class="p">algo</span><span class="p">de mí.</span></div></div>
+    <div id="tx-tarjeta-fondo" style="background:#F4D5DC" data-layout-allow-occlusion></div><img id="tx-tarjeta-img" src="assets/firma.png" alt="" data-layout-allow-occlusion />
     <style>
   #ix-intro { position: absolute; inset: 0; }
   #ix-intro svg { position: absolute; left: 0; top: 0; }
@@ -184,7 +193,10 @@
       tl.fromTo("#tx-f5 .p", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}, 30.9);
       tl.fromTo("#tx-f5 .in", {opacity: 1}, {opacity: 0, duration: 0.8, ease: "power1.in"}, 34.0);
       tl.fromTo("#tx-cierre .p", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}, 35.4);
-      tl.fromTo("#tx-cierre .firma", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.9, ease: "power2.out"}, 39.0);
+      tl.fromTo("#tx-tarjeta-fondo", {opacity: 0}, {opacity: 1, duration: 0.55, ease: "power1.inOut"}, 40.6);
+      tl.fromTo("#tx-tarjeta-img", {opacity: 0}, {opacity: 1, duration: 0.6, ease: "power2.out"}, 41.1);
+      tl.to("#tx-cierre .in", {opacity: 0, duration: 0.5, ease: "power1.in"}, 40.6);
+      tl.fromTo("#tx-tarjeta-img", {scale: 1.0}, {scale: 1.025, duration: 3.4, ease: "none"}, 40.6);
       window.__intro && window.__intro(tl);
       window.__timelines["textos"] = tl;
     })();

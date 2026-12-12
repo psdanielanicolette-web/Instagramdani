@@ -41,7 +41,7 @@
   </div>
   <script>
     (() => {
-      const E = {"desde": 30.0, "hasta": 42.0, "entrada": 0.8, "salida": 0, "camara": [{"t": 30.0, "z": 1.0, "ax": 540, "ay": 1073, "px": 10, "py": 0}, {"t": 35.0, "z": 1.08, "ax": 540, "ay": 1073, "px": 0, "py": 0}, {"t": 42.0, "z": 1.13, "ax": 540, "ay": 1073, "px": -8, "py": 0}], "deriva": 6, "cambios": [], "k": 1.105, "x": -56.9, "y": 425.7, "respira": true, "vivos": ["sol", "cortina", "planta"], "vapor": [], "haz": null, "velo": {"apagon": [-3, -2, -1], "interno": [30.8, 32.8], "cierre": [34.8, 36.2]}, "ojos": [0], "velas": [{"i": 0, "h": 40}], "paralaje": [0.55, 1.0, 1.35]};
+      const E = {"desde": 30.0, "hasta": 44.0, "entrada": 0.8, "salida": 0, "camara": [{"t": 30.0, "z": 1.0, "ax": 540, "ay": 1073, "px": 10, "py": 0}, {"t": 35.0, "z": 1.08, "ax": 540, "ay": 1073, "px": 0, "py": 0}, {"t": 44.0, "z": 1.13, "ax": 540, "ay": 1073, "px": -8, "py": 0}], "deriva": 6, "cambios": [], "k": 1.105, "x": -56.9, "y": 425.7, "respira": true, "vivos": ["sol", "cortina", "planta"], "vapor": [], "haz": null, "velo": {"apagon": [-3, -2, -1], "interno": [30.8, 32.8], "cierre": [34.8, 36.2]}, "ojos": [0], "velas": [{"i": 0, "h": 40}], "paralaje": [0.55, 1.0, 1.35]};
       const $ = (id) => document.getElementById(id);
       
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -169,7 +169,7 @@ const ruido = (t, s) => 0.5 * Math.sin(t * 9.1 + s) + 0.3 * Math.sin(t * 15.7 + 
       }
       const tl = gsap.timeline({ paused: true });
       const reloj = { t: 0 };
-      tl.to(reloj, { t: 12.0, duration: 12.0, ease: "none", onUpdate: () => render(reloj.t) }, 0);
+      tl.to(reloj, { t: 14.0, duration: 14.0, ease: "none", onUpdate: () => render(reloj.t) }, 0);
       render(0);
       window.__timelines["final"] = tl;
     })();

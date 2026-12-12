@@ -277,10 +277,17 @@ def textos_html(cfg: dict) -> str:
         pc += f'<div class="firma">{firma["texto"]}</div>'
     elif firma and modo == "tarjeta":
         extra = f'<div id="tx-tarjeta"><div class="firma" id="tx-firma">{firma["texto"]}</div></div>'
+    elif firma and modo == "imagen":
+        # tarjeta de firma ya diseñada (tools/tarjeta_firma.js), a pantalla completa
+        extra = (f'<div id="tx-tarjeta-fondo" style="background:{firma.get("fondo", "#F4D5DC")}" data-layout-allow-occlusion></div>'
+                 '<img id="tx-tarjeta-img" src="assets/firma.png" alt="" data-layout-allow-occlusion />')
     elif firma:
         extra = f'<div class="firma" id="tx-firma">{firma["texto"]}</div>'
+    fin_cierre = dur
+    if firma and modo == "imagen":
+        fin_cierre = firma["desde"] + 0.6  # la frase se va con el fundido a la tarjeta
     divs.append(
-        f'<div id="tx-cierre" class="clip tx-frase tx-cierre" data-start="{cierre["desde"]}" data-duration="{round(dur - cierre["desde"], 3)}" data-track-index="1"><div class="in">{pc}</div></div>'
+        f'<div id="tx-cierre" class="clip tx-frase tx-cierre" data-start="{cierre["desde"]}" data-duration="{round(fin_cierre - cierre["desde"], 3)}" data-track-index="1"><div class="in">{pc}</div></div>'
     )
     anim = []
     for i, f in enumerate(frases):
@@ -293,6 +300,12 @@ def textos_html(cfg: dict) -> str:
         # fundido rápido a blanco (0,4 s) y la firma entra encima
         anim.append(f'tl.fromTo("#tx-tarjeta", {{opacity: 0}}, {{opacity: 1, duration: 0.4, ease: "power1.inOut"}}, {firma["desde"]});')
         anim.append(f'tl.fromTo("#tx-firma", {{opacity: 0, y: 10}}, {{opacity: 1, y: 0, duration: 0.6, ease: "power2.out"}}, {round(firma["desde"] + 0.25, 3)});')
+    elif firma and modo == "imagen":
+        d0 = firma["desde"]
+        anim.append(f'tl.fromTo("#tx-tarjeta-fondo", {{opacity: 0}}, {{opacity: 1, duration: 0.55, ease: "power1.inOut"}}, {d0});')
+        anim.append(f'tl.fromTo("#tx-tarjeta-img", {{opacity: 0}}, {{opacity: 1, duration: 0.6, ease: "power2.out"}}, {round(d0 + 0.5, 3)});')
+        anim.append(f'tl.to("#tx-cierre .in", {{opacity: 0, duration: 0.5, ease: "power1.in"}}, {d0});')
+        anim.append(f'tl.fromTo("#tx-tarjeta-img", {{scale: 1.0}}, {{scale: 1.025, duration: {round(dur - d0, 3)}, ease: "none"}}, {d0});')
     elif firma:
         anim.append(f'tl.fromTo("#tx-firma", {{opacity: 0, y: 10}}, {{opacity: 1, y: 0, duration: 0.9, ease: "power2.out"}}, {firma["desde"]});')
     intro = (RAIZ / "tools" / "plantillas_hf" / "intro.html").read_text()
@@ -309,6 +322,8 @@ def textos_html(cfg: dict) -> str:
     @font-face {{ font-family: "Inter"; src: url("assets/fonts/Inter-500.woff2") format("woff2"); font-weight: 500; }}
     .tx-frase .firma {{ font-family: "Inter", sans-serif; font-weight: 500; font-size: 40px; line-height: 1.3;
       color: #7d4f6a; margin-top: 28px; opacity: 0; }}
+    #tx-tarjeta-fondo {{ position: absolute; inset: 0; opacity: 0; }}
+    #tx-tarjeta-img {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; transform-origin: 50% 47%; }}
     #tx-tarjeta {{ position: absolute; inset: 0; background: #fffefe; opacity: 0;
       display: flex; align-items: center; justify-content: center; }}
     #tx-tarjeta .firma {{ font-family: "Inter", sans-serif; font-weight: 500; font-size: 40px; color: #7d4f6a; margin: 0; }}
@@ -387,6 +402,8 @@ def main(cfg_path: str, out: str) -> None:
         if tiene_ojos(img):
             ojo = img.replace(".png", "_ojos.png")
             shutil.copy(RAIZ / "video" / "public" / "dani" / ojo, o / "assets" / "dani" / ojo)
+    if cfg.get("firma", {}).get("modo") == "imagen":
+        shutil.copy(RAIZ / cfg["firma"]["src"], o / "assets" / "firma.png")
     for fuente in ("Fraunces-600.woff2", "Inter-500.woff2"):
         shutil.copy(RAIZ / "video" / "public" / "fonts" / fuente, o / "assets" / "fonts" / fuente)
     for e in cfg["escenas"]:

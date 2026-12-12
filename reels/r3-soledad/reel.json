@@ -1,7 +1,7 @@
 {
  "id": "reel3",
  "titulo": "Reel 3 · Soledad · guion final 12-12 (Teo y Daniela)",
- "duracion": 42.0,
+ "duracion": 44.0,
  "fundido": 0.8,
  "velo": {
   "apagon": [
@@ -257,7 +257,7 @@
    "id": "final",
    "fondo": "comedor",
    "desde": 30.0,
-   "hasta": 42.0,
+   "hasta": 44.0,
    "entrada": 0.8,
    "salida": 0,
    "dani": {
@@ -288,7 +288,7 @@
      "py": 0
     },
     {
-     "t": 42.0,
+     "t": 44.0,
      "z": 1.13,
      "ax": 540,
      "ay": 1073,
@@ -339,7 +339,9 @@
  },
  "detalles": "reels/r3-soledad/recorte.json",
  "firma": {
-  "texto": "miradainterna.cl",
-  "desde": 39.0
+  "modo": "imagen",
+  "src": "salida/firma/firma_9x16_rosado.png",
+  "desde": 40.6,
+  "texto": "A veces el camino comienza mirando hacia adentro. @miradainterna.cl"
  }
 }
