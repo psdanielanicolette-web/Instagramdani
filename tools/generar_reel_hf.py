@@ -263,11 +263,15 @@ def textos_html(cfg: dict) -> str:
     dur = cfg["duracion"]
     divs = []
     for i, f in enumerate(frases):
-        palabras = "".join(f'<span class="p">{w}</span>' for w in f["texto"].split())
+        palabras = "".join(f'<span class="p">{w}</span>' for w in f["texto"].split(" ") if w)
         divs.append(
             f'<div id="tx-f{i}" class="clip tx-frase" data-start="{f["desde"]}" data-duration="{round(f["hasta"] - f["desde"], 3)}" data-track-index="1"><div class="in">{palabras}</div></div>'
         )
-    pc = "".join(f'<span class="p">{w}</span>' for w in cierre["texto"].split())
+    pc = "".join(f'<span class="p">{w}</span>' for w in cierre["texto"].split(" ") if w)
+    # firma (opcional): bajo el cierre, entra sola
+    firma = cfg.get("firma")
+    if firma:
+        pc += f'<div class="firma">{firma["texto"]}</div>'
     divs.append(
         f'<div id="tx-cierre" class="clip tx-frase tx-cierre" data-start="{cierre["desde"]}" data-duration="{round(dur - cierre["desde"], 3)}" data-track-index="1"><div class="in">{pc}</div></div>'
     )
@@ -276,6 +280,8 @@ def textos_html(cfg: dict) -> str:
         anim.append(f'tl.fromTo("#tx-f{i} .p", {{opacity: 0, y: 18}}, {{opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}}, {f["desde"]});')
         anim.append(f'tl.fromTo("#tx-f{i} .in", {{opacity: 1}}, {{opacity: 0, duration: 0.8, ease: "power1.in"}}, {round(f["hasta"] - 0.8, 3)});')
     anim.append(f'tl.fromTo("#tx-cierre .p", {{opacity: 0, y: 18}}, {{opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.12}}, {cierre["desde"]});')
+    if firma:
+        anim.append(f'tl.fromTo("#tx-cierre .firma", {{opacity: 0, y: 10}}, {{opacity: 1, y: 0, duration: 0.9, ease: "power2.out"}}, {firma["desde"]});')
     intro = (RAIZ / "tools" / "plantillas_hf" / "intro.html").read_text()
     return f"""<template>
   <style>
@@ -287,6 +293,9 @@ def textos_html(cfg: dict) -> str:
       font-size: 76px; line-height: 1.4; color: #1a1a1a; text-align: left; }}
     .tx-cierre {{ color: #7d4f6a; }}
     .tx-frase .p {{ display: inline-block; margin-right: 0.25em; opacity: 0; }}
+    @font-face {{ font-family: "Inter"; src: url("assets/fonts/Inter-500.woff2") format("woff2"); font-weight: 500; }}
+    .tx-frase .firma {{ font-family: "Inter", sans-serif; font-weight: 500; font-size: 40px; line-height: 1.3;
+      color: #7d4f6a; margin-top: 28px; opacity: 0; }}
   </style>
   <div id="root" data-composition-id="textos" data-width="1080" data-height="1920">
     <div id="tx-blanco"></div>
@@ -358,7 +367,8 @@ def main(cfg_path: str, out: str) -> None:
         if tiene_ojos(img):
             ojo = img.replace(".png", "_ojos.png")
             shutil.copy(RAIZ / "video" / "public" / "dani" / ojo, o / "assets" / "dani" / ojo)
-    shutil.copy(RAIZ / "video" / "public" / "fonts" / "Fraunces-600.woff2", o / "assets" / "fonts" / "Fraunces-600.woff2")
+    for fuente in ("Fraunces-600.woff2", "Inter-500.woff2"):
+        shutil.copy(RAIZ / "video" / "public" / "fonts" / fuente, o / "assets" / "fonts" / fuente)
     for e in cfg["escenas"]:
         (o / "compositions" / f"{e['id']}.html").write_text(escena_html(e, cfg, capas, detalles))
     (o / "compositions" / "textos.html").write_text(textos_html(cfg))
