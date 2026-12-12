@@ -32,7 +32,7 @@ html, body { margin: 0; width: ${f.w}px; height: ${f.h}px; background: ${fondo};
 .frase { font-family: "FrauncesI", serif; font-style: italic; font-weight: 500; font-size: ${f.tam}px; line-height: 1.32;
   letter-spacing: -0.005em; }
 .linea { width: 64px; height: 2px; background: #7D4F6A; opacity: 0.55; margin: ${Math.round(f.tam * 0.75)}px auto ${Math.round(f.tam * 0.5)}px; }
-.usuario { font-family: "Inter", sans-serif; font-weight: 500; font-size: 40px; letter-spacing: 0.02em; }
+.usuario { font-family: "Inter", sans-serif; font-weight: 500; font-size: 46px; letter-spacing: 0.02em; }
 </style></head><body><div class="caja"><div class="frase">${frase}</div><div class="linea"></div><div class="usuario">${usuario}</div></div></body></html>`;
 }
 
