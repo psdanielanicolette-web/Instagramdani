@@ -17,6 +17,7 @@
 **Desarrollo:** Estoy con gente y me siento sola. Nadie lo nota. A veces, ni yo.
 **Cierre que abre:** No es que yo esté fallando. Quizá esta distancia me cuenta algo de mí.
 **Firma:** miradainterna.cl
+**Tarjeta de firma de la marca (validada por Daniela, 12-12):** "A veces el camino comienza mirando hacia adentro." + @miradainterna.cl. Es la firma de la marca y no forma parte del guion, por eso no le aplica la lista de descartes.
 **Voz en off:** "En la mesa todos hablan, y yo escucho… o al menos eso creo. Me río cuando toca, pero no estoy ahí. Estoy con gente y me siento sola. Nadie lo nota. A veces, ni yo. No es que yo esté fallando. Quizá esta distancia me cuenta algo de mí."
 **Palabras descartadas (no usar):** "rara", "ingrata", "desconectada", "extraña", "todavía no tiene nombre", "aún no he mirado", "entender", "mirar hacia adentro", "conectar con".
 > En el Reel 3, este cierre reemplaza la fórmula homologada "…todavía no tiene nombre".

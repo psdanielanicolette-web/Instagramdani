@@ -56,6 +56,11 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
   - Final: `cd video && npm run r2:final`
 - **Prompts de Flow para copiar y pegar:** `flow/`. El agente de Flow va apagado, con Nano Banana 2.1 en 9:16, la variante B se hace editando la imagen A, y siempre se adjunta el rostro oficial.
 
+## Tarjeta de firma de la marca (decisión del 12-12)
+- Frase: *"A veces el camino comienza mirando hacia adentro."* + **@miradainterna.cl**. **La valida Daniela, no Teo** (es la firma de la marca, no un cierre de guion; no aplica la lista de palabras descartadas de los guiones).
+- Diseño: fondo rosado #F4D5DC; frase en Fraunces Itálica 500 (84 px en 9:16 y 76 px en 4:5), centrada; línea fina; @miradainterna.cl en Inter 500, 52 px; todo en borgoña #7D4F6A.
+- Generador: `node tools/tarjeta_firma.js "<frase>" "@miradainterna.cl" salida/firma` (1080×1920 y 1080×1350).
+
 ## Feed
 - **Formato:** 1080×1350.
 - **Fondos alternados en tablero:** blanco #FFFEFE con detalles, beige #EED3BB y rosado #F4D5DC.
