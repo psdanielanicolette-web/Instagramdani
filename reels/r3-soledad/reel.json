@@ -1,6 +1,9 @@
 {
  "id": "reel3",
  "titulo": "Reel 3 · Soledad · guion final 12-12 (Teo y Daniela)",
+ "nombre": "reel3_soledad",
+ "salida": "salida/P07-reel3-soledad",
+ "carpeta_dani": "r3",
  "duracion": 44.0,
  "fundido": 0.8,
  "velo": {
@@ -229,7 +232,8 @@
     "k": 1.0,
     "x": 0,
     "y": 296.6,
-    "respira": true
+    "respira": true,
+    "centrar": false
    },
    "camara": [
     {

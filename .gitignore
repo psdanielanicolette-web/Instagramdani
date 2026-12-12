@@ -1,3 +1,6 @@
 assets/dani/*/.*_alfa.png
 assets/dani/*/.*_humano.png
 salida/**/*_1080.mp4
+
+# tabla completada por tools/producir_reel.py (se regenera)
+reels/*/reel.completo.json

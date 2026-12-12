@@ -82,3 +82,8 @@ Espacio duro en "me siento", "A veces" y "de mí." para que no queden palabras s
 | Cierre (borgoña) | y ese espacio todavía no tiene nombre. | Espiral |
 
 ⚠️ El Reel 4 tiene 10 pantallas más el cierre, así que queda en el límite de 45 s. Si se pasa, las pantallas 2 y 3 bajan a 2,5 s cada una.
+
+**Cierre del Reel 4 · PENDIENTE TEO (13-12).** "todavía no tiene nombre" quedó en la lista de palabras descartadas (12-12) y el cierre va sin espiral, sobre la última escena, seguido de la tarjeta de firma rosada (visto bueno de Daniela). Se mantienen las pantallas 7 y 8 ("Quizá no es que no sepa qué quiero." / "Quizá hay un espacio entre eso que quiero y yo,"); el cierre en borgoña se elige entre:
+- **A.** "y en ese espacio también estoy yo." (7 palabras)
+- **B.** "y ese espacio también me pertenece." (6 palabras)
+- **C.** "y en esa pausa, algo mío aparece." (7 palabras)

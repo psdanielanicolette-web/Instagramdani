@@ -19,7 +19,7 @@
 | 3. Tabla del reel en datos | Claude | `reels/rN-*/reel.json` (escenas, tiempos, frases, Dani, cámara, vivos) |
 | 4. Imágenes de Dani | Flow (Daniela) o Claude cuando sea posible (ver regla de abajo) | `assets/dani/rN/` |
 | 5. Fondos | Claude, en Remotion (estilo del Reel 1) → capas | `tools/capas_hf.py` |
-| 6. Video | Claude, en HyperFrames | `python3 tools/generar_reel_hf.py reels/rN-*/reel.json hyperframes/rN` y render |
+| 6. Video | Claude, en HyperFrames | `python3 tools/producir_reel.py reels/rN-*` (hasta la hoja de contacto) y `--render` tras la aprobación |
 | 7. Ficha | Claude | `fichas/FICHA_REELn_*.md` |
 
 ### Dani: generarla solo si es IGUAL a la referencia
@@ -31,7 +31,7 @@
 Pared blanca fría (#ECEBE6), línea fina gris cálida (#6B645D, ≈2 px), muebles blancos, piso de tablas claras (#E4E2DC), **el sol como protagonista** (haz cálido #FBEBCF en diagonal y manchas en el piso). Detalle como `video/src/reel/FondoCocinaDetalle.tsx`. Se exportan desde Remotion (`FondoCapa`, modos base/cortina/planta/sol/pano) y `tools/capas_hf.py` los separa en capas vivas.
 
 ### Ritmo
-Zoom máximo de 1,10 con texto, movimientos de cámara de toda la escena (lentos), cambios de pose de 0,9-1,4 s, fundido de 0,8 s entre escenas. Texto: sale 0,2 s antes del cambio y entra 0,3 s después. Ningún dibujo sube de 780 px.
+Zoom máximo de 1,15 con texto (decisión del 11-12), movimientos de cámara de toda la escena (lentos), cambios de pose de 0,9-1,4 s, fundido de 0,8 s entre escenas. Texto: sale 0,2 s antes del cambio y entra 0,3 s después. Ningún dibujo sube de 780 px.
 
 ---
 
