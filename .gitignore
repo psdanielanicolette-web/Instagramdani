@@ -4,3 +4,4 @@ salida/**/*_1080.mp4
 
 # tabla completada por tools/producir_reel.py (se regenera)
 reels/*/reel.completo.json
+__pycache__/
