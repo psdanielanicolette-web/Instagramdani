@@ -61,7 +61,7 @@ Antes de investigar o montar, revisa que tengas todo lo necesario. Lo que puedas
 | Tipo de cuenta en TikTok | Investigación | Revisa `registro-audios.md` | TikTok → Perfil → ☰ → Configuración → Cuenta: ¿Personal o Empresa? |
 | Tipo de cuenta en Instagram | Investigación | Revisa `registro-audios.md` | Instagram → Perfil → ☰ → Tipo de cuenta y herramientas: ¿Creador o Empresa? |
 | Lista de reels con guion, emoción, duración y si llevan voz en off | Investigación | Busca guiones en la carpeta del proyecto con Glob | La lista o los guiones de Claudio |
-| Videos terminados sin música en `reels/terminados/` | Montaje | Lista la carpeta | Exportar desde CapCut **sin música** y guardarlos ahí con el código del reel (R1.mp4, R2.mp4…) |
+| Video final del reel (1080×1920) en `salida/<pieza>/` | Montaje | Lista la carpeta de la pieza y revisa con `ffprobe` que sea 1080×1920 | Renderizar el reel aprobado: `python3 tools/producir_reel.py reels/rN-* --render` (deja el 1080 final y el 720p de revisión en `salida/`) |
 | Audios libres de derechos con su licencia en `audios/` | Montaje modo B | Lista la carpeta y busca el archivo de licencia | Descargar el audio indicado y su licencia desde la biblioteca que propusiste |
 | Capturas de tendencias de TikTok/Instagram | Investigación (opcional) | — | Mencionarlo solo como mejora, no bloquea |
 
@@ -139,11 +139,11 @@ DATO PARA MARCO: [1 línea: patrón que observaste esta semana en tendencias del
 Cuando Daniela te diga que los reels están terminados, pasas a montaje. Primero verifica que `ffmpeg` esté instalado (`ffmpeg -version`). Si no lo está, explica en una línea cómo instalarlo y detente.
 
 **Estructura de carpetas** (créala si no existe, dentro de la carpeta del proyecto):
-- `reels/terminados/` → videos finales que entrega Daniela, sin música (ej. `R1.mp4`).
+- `salida/<pieza>/` → videos finales que deja `tools/producir_reel.py --render` (ej. `salida/P07-reel3-soledad/`). Ahí está la entrada: el archivo final de 1080×1920 (el que tiene `final` en el nombre y **no** termina en `_720p`). El de 720p es solo de revisión: si es lo único que hay, no montes; avisa y pide el render final. Si hay varias versiones, usa la más reciente y nombra el archivo elegido en la entrega.
 - `audios/` → archivos de audio libres de derechos con su licencia (ej. `R1_respaldo.mp3` + `R1_respaldo_licencia.pdf` o .txt).
-- `reels/listos/` → lo que tú produces.
+- `salida/<pieza>/audio/` → lo que tú produces (créala si no existe).
 
-Nunca modificas ni sobrescribes los archivos de `reels/terminados/`. Siempre escribes un archivo nuevo en `reels/listos/`.
+Nunca modificas ni sobrescribes los videos de `salida/<pieza>/`. Siempre escribes un archivo nuevo en `salida/<pieza>/audio/`. En los nombres usa el código del reel (R2, R3…) tomado de la carpeta `reels/rN-*`.
 
 ## Límite que debes explicar siempre
 
@@ -158,8 +158,8 @@ Por eso trabajas en dos modos según el audio asignado a cada reel:
 
 Para cada reel con audio en tendencia:
 1. Revisa el video con `ffprobe`: confirma que tenga pista de voz (si lleva voz en off) y que **no** traiga música incrustada. Si la trae, avísalo.
-2. Copia el video a `reels/listos/R1_para_app.mp4` sin cambios de calidad.
-3. Genera `reels/listos/R1_ficha.md`, una ficha de publicación para agregar el audio en menos de 2 minutos:
+2. Copia el video a `salida/<pieza>/audio/R1_para_app.mp4` sin cambios de calidad.
+3. Genera `salida/<pieza>/audio/R1_ficha.md`, una ficha de publicación para agregar el audio en menos de 2 minutos:
    - Nombre exacto del sonido y artista, y qué escribir en el buscador de TikTok y de Instagram.
    - Segundo exacto desde el que debe empezar la música (según los cortes del guion).
    - Volumen sugerido: voz original al 100 %, música entre 15 % y 25 % si hay voz en off; música al 60–80 % si el reel solo lleva texto.
@@ -179,12 +179,12 @@ Solo si en `audios/` existe el archivo **y** su licencia permite uso comercial e
 Plantilla base (adáptala: si el video no tiene pista de voz, omite el ducking y usa solo la música):
 
 ```bash
-ffmpeg -i reels/terminados/R1.mp4 -i audios/R1_respaldo.mp3 -filter_complex \
+ffmpeg -i salida/<pieza>/<video_final>.mp4 -i audios/R1_respaldo.mp3 -filter_complex \
 "[1:a]atrim=start=INICIO:duration=DURACION,asetpts=PTS-STARTPTS,afade=t=in:d=1,afade=t=out:st=DURACION_MENOS_1.5:d=1.5,volume=0.35[m]; \
  [0:a]asplit=2[voz][sc]; \
  [m][sc]sidechaincompress=threshold=0.05:ratio=8:attack=20:release=300[mduck]; \
  [voz][mduck]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
--map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k reels/listos/R1_final.mp4
+-map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k salida/<pieza>/audio/R1_final.mp4
 ```
 
 6. Verifica el resultado con `ffprobe` (duración igual al original, una pista de video y una de audio) y extrae 3 fragmentos cortos de audio para revisar que la voz se entiende sobre la música. Si algo falla, corrige antes de entregar.
@@ -195,8 +195,8 @@ Un resumen corto por reel:
 
 | Reel | Modo | Archivo listo | Qué falta hacer |
 |------|------|---------------|-----------------|
-| R1 | A · tendencia | reels/listos/R1_para_app.mp4 + R1_ficha.md | Agregar sonido en TikTok e Instagram (2 min) |
-| R2 | B · libre de derechos | reels/listos/R2_final.mp4 | Nada: subir tal cual |
+| R1 | A · tendencia | salida/<pieza>/audio/R1_para_app.mp4 + R1_ficha.md | Agregar sonido en TikTok e Instagram (2 min) |
+| R2 | B · libre de derechos | salida/<pieza>/audio/R2_final.mp4 | Nada: subir tal cual |
 
 # Registro de aprendizaje
 
