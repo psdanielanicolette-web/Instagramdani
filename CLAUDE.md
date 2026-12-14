@@ -53,6 +53,7 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
   - Los gestos se hacen con fundidos entre las poses A y B, que deben estar alineadas.
   - Rostro oficial: `assets/referencias/dani_ROSTRO_OFICIAL.webp`. Es redondo y suave, adulto, con ojos pequeños; no anime.
 - **Voz en off:** la voz de Daniela, grabada con el celular (`guiones/GRABAR_VOZ_EN_OFF.md`). Se limpia, se transcribe y las frases en pantalla se sincronizan con la voz.
+- **Voz en off con la voz de Daniela (decisión del 14-12):** agente `voz-en-off` (`.claude/agents/`) y comando `/voz`. Motor local Chatterbox Multilingual (MIT) clonado desde una muestra suya (`guiones/GRABAR_MUESTRA_VOZ.md`); si ella graba el reel, su grabación manda. Una línea por frase en `reels/rN-*/voz.json`, editable escena por escena (`dice`, `velocidad`, `intensidad`, `retraso`, `toma`, `aprobada`). Comando: `python3 tools/voz/voz_en_off.py {muestra|preparar|generar|grabacion|mezclar|estado}`; instalación por sesión: `bash tools/voz/instalar_voz.sh`. La muestra y los audios no van a git (repositorio público).
 - **Entrega:** 1080×1920, 30 fps, H.264, **con la voz en off de Daniela** (sin música: la música se agrega en Instagram). Mientras no haya voz, va sin audio. Siempre una versión de 720p para revisión y otra final.
   - Revisión: `cd video && npm run r2:revision`
   - Final: `cd video && npm run r2:final`
@@ -91,6 +92,6 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
   3. Regístralo en `video/src/Root.tsx`.
   4. Revisa la hoja de contacto de cuadros clave antes de renderizar entero.
 - **Plugins de motion graphics (instalados el 14-12 en el proyecto, `.claude/settings.json`):** Motion Reel (hoja de contacto con crítica, entrega 9:16 exacta), animation-studio (animación dibujada en código, 9:16) y Remotion (skills oficiales). Se usan como apoyo del director de movimiento; el proceso de los reels sigue siendo `tools/producir_reel.py`.
-- **Skills** en `.claude/skills/`: `director-movimiento` (propia: úsala antes de planificar o ajustar el movimiento de un reel) · HyperFrames (`hyperframes`, `hyperframes-registry`, `media-use`…) · GSAP oficial (`gsap-*`) · `motion-design` (LottieFiles) · pack iArt (`motion-art-direction`, `animation-principles`…) · Remotion (`remotion-best-practices`).
+- **Skills** en `.claude/skills/`: `director-movimiento` (propia: úsala antes de planificar o ajustar el movimiento de un reel) · `voz` (propia: voz en off de Daniela) · HyperFrames (`hyperframes`, `hyperframes-registry`, `media-use`…) · GSAP oficial (`gsap-*`) · `motion-design` (LottieFiles) · pack iArt (`motion-art-direction`, `animation-principles`…) · Remotion (`remotion-best-practices`).
 - **Documentos en Word:** `node tools/md_a_word.js <archivo.md> salida/documentos/<nombre>.docx`. Las fichas quedan en `fichas/` y su versión Word en `salida/documentos/`.
 - Commits en español. No se publica nada en Instagram desde aquí: Daniela publica y agrega la música.

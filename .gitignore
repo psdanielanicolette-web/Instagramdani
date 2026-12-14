@@ -5,3 +5,8 @@ salida/**/*_1080.mp4
 # tabla completada por tools/producir_reel.py (se regenera)
 reels/*/reel.completo.json
 __pycache__/
+
+# voz de Daniela: el repositorio es público, la muestra y las tomas no se suben
+assets/voz/
+salida/**/voz/
+salida/**/*_con_voz_*.mp4
