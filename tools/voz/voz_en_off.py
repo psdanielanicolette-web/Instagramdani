@@ -71,6 +71,14 @@ def parecido(a, b):
     return difflib.SequenceMatcher(None, normal(a), normal(b)).ratio()
 
 
+def cercana(palabra, objetivo):
+    """Si la palabra dicha se parece a una del texto ("quizás"/"quizá", "esta"/"esto"), cuenta como esa."""
+    if palabra in objetivo:
+        return palabra
+    mejor = max(objetivo, key=lambda o: difflib.SequenceMatcher(None, palabra, o).ratio(), default=palabra)
+    return mejor if len(palabra) > 2 and difflib.SequenceMatcher(None, palabra, mejor).ratio() >= 0.75 else palabra
+
+
 def necesita_venv():
     """Los pasos pesados corren con el Python del motor de voz."""
     try:
@@ -321,7 +329,7 @@ def cmd_grabacion(a):
                 j = i + max(largo, 1)
                 if j > len(palabras):
                     continue
-                nota = difflib.SequenceMatcher(None, texto[i:j], objetivo).ratio()
+                nota = difflib.SequenceMatcher(None, [cercana(w, objetivo) for w in texto[i:j]], objetivo).ratio()
                 if nota >= mejor[0] - 0.02 and nota > 0.6:
                     mejor = (nota, (i, j))
         if not mejor[1]:

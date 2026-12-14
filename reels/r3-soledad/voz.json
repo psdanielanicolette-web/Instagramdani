@@ -211,13 +211,13 @@
     "archivo": "salida/P07-reel3-soledad/voz/l07.wav",
     "duracion": 2.82,
     "acelerado": 1.0,
-    "parecido": 0.93,
+    "parecido": 1.0,
     "tomas": [
      {
       "toma": 1,
       "archivo": "salida/P07-reel3-soledad/voz/l07_grabada.wav",
       "oido": "quizás esta distancia me cuenta algo de mí.",
-      "parecido": 0.93,
+      "parecido": 1.0,
       "dur": 2.82
      }
     ],

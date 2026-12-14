@@ -1,0 +1,290 @@
+{
+ "reel": "reel2_burnout",
+ "modo": "grabacion",
+ "muestra": "assets/voz/muestra_daniela.wav",
+ "ajustes": {
+  "intensidad": 0.4,
+  "pausa": 0.35,
+  "temperatura": 0.75,
+  "tomas": 3,
+  "retraso": 0.15,
+  "max_acelerar": 1.1,
+  "lufs": -16.0,
+  "semilla": 7
+ },
+ "lineas": [
+  {
+   "n": 1,
+   "escena": "cama",
+   "pantalla": "Dormí todo el fin de semana.",
+   "dice": "Dormí todo el fin de semana.",
+   "desde": 0.9,
+   "limite": 6.45,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P04-reel2-burnout/voz/l01.wav",
+    "duracion": 1.68,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P04-reel2-burnout/voz/l01_grabada.wav",
+      "oido": "Dormí todo el fin de semana,",
+      "parecido": 1.0,
+      "dur": 1.68
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 2,
+   "escena": "cama",
+   "pantalla": "Llegó el lunes",
+   "dice": "Llegó el lunes",
+   "desde": 6.8,
+   "limite": 9.45,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P04-reel2-burnout/voz/l02.wav",
+    "duracion": 0.92,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P04-reel2-burnout/voz/l02_grabada.wav",
+      "oido": "llegó el lunes",
+      "parecido": 1.0,
+      "dur": 0.92
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 3,
+   "escena": "cama",
+   "pantalla": "y amanecí igual de vacía.",
+   "dice": "y amanecí igual de vacía.",
+   "desde": 9.6,
+   "limite": 12.95,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P04-reel2-burnout/voz/l03.wav",
+    "duracion": 2.22,
+    "acelerado": 1.0,
+    "parecido": 0.67,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P04-reel2-burnout/voz/l03_grabada.wav",
+      "oido": "y desperté igual de",
+      "parecido": 0.67,
+      "dur": 2.22
+     }
+    ],
+    "avisos": [
+     "dijo «y desperté igual de»: escucha la toma o genera más"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "escena": "borde",
+   "pantalla": "No es sueño atrasado.",
+   "dice": "No es sueño atrasado.",
+   "desde": 13.1,
+   "limite": 16.35,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P04-reel2-burnout/voz/l04.wav",
+    "duracion": 2.44,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P04-reel2-burnout/voz/l04_grabada.wav",
+      "oido": "No es sueño atrasado,",
+      "parecido": 1.0,
+      "dur": 2.44
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 5,
+   "escena": "borde",
+   "pantalla": "Dormir no lo repone.",
+   "dice": "Dormir no lo repone.",
+   "desde": 16.5,
+   "limite": 19.85,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P04-reel2-burnout/voz/l05.wav",
+    "duracion": 1.48,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P04-reel2-burnout/voz/l05_grabada.wav",
+      "oido": "dormir no lo repone.",
+      "parecido": 1.0,
+      "dur": 1.48
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 6,
+   "escena": "cocina",
+   "pantalla": "Estoy funcionando —",
+   "dice": "Estoy funcionando —",
+   "desde": 20.0,
+   "limite": 25.05,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P04-reel2-burnout/voz/l06.wav",
+    "duracion": 1.24,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P04-reel2-burnout/voz/l06_grabada.wav",
+      "oido": "Estoy funcionando,",
+      "parecido": 1.0,
+      "dur": 1.24
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 7,
+   "escena": "amplia",
+   "pantalla": "pero no estoy.",
+   "dice": "pero no estoy.",
+   "desde": 28.3,
+   "limite": 33.15,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P04-reel2-burnout/voz/l07.wav",
+    "duracion": 1.16,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P04-reel2-burnout/voz/l07_grabada.wav",
+      "oido": "pero no estoy.",
+      "parecido": 1.0,
+      "dur": 1.16
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 8,
+   "escena": "ventana",
+   "pantalla": "Quizá no necesito descansar más.",
+   "dice": "Quizá no necesito descansar más.",
+   "desde": 33.3,
+   "limite": 36.25,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P04-reel2-burnout/voz/l08.wav",
+    "duracion": 2.52,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P04-reel2-burnout/voz/l08_grabada.wav",
+      "oido": "Quizás no necesito descansar más,",
+      "parecido": 1.0,
+      "dur": 2.52
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 9,
+   "escena": "ventana",
+   "pantalla": "Quizá esto que cargo tiene otra forma.",
+   "dice": "Quizá esto que cargo tiene otra forma.",
+   "desde": 36.4,
+   "limite": 39.85,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "cierre": true,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P04-reel2-burnout/voz/l09.wav",
+    "duracion": 3.02,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P04-reel2-burnout/voz/l09_grabada.wav",
+      "oido": "quizás esta que cargo tiene otra forma",
+      "parecido": 1.0,
+      "dur": 3.02
+     }
+    ],
+    "avisos": []
+   }
+  }
+ ]
+}
