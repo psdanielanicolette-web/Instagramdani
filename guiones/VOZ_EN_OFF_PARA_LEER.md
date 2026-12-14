@@ -8,6 +8,24 @@ Instrucciones para grabar: `guiones/GRABAR_VOZ_EN_OFF.md`.
 
 ---
 
+## Reel 1 · Ansiedad · listo para grabar
+*(el video ya está cerrado: v11 con el cierre de marca · ≈30 s de voz · tiempos en `reels/r1-ansiedad/reel.json`)*
+
+> Es domingo por la tarde.
+> No hay nada pendiente.
+> Y mi pecho sigue apretado,
+> como si me pasara algo.
+>
+> **[pausa larga]**
+>
+> Sé que no es la reunión del lunes,
+> ni algo puntual.
+> Mi pecho aprieta aunque no pase nada.
+> Adentro me intranquiliza algo
+> que no sé qué es.
+
+---
+
 ## Reel 3 · Soledad · listo para grabar
 *(guion final del 12-12, validado por Teo y por ti · ≈35 s de voz)*
 

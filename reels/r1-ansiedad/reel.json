@@ -1,0 +1,27 @@
+{
+ "id": "reel1",
+ "titulo": "Reel 1 · Ansiedad · v11 + cierre de marca (tiempos medidos en el video, para la voz en off)",
+ "nombre": "reel1_ansiedad",
+ "salida": "salida/P01-reel1-ansiedad",
+ "_nota": "El video no se genera desde esta tabla: es el v11 aprobado (assets/referencias/reel1_v11.mp4) con el cierre de marca pegado a los 34,9 s (tools/agregar_cierre.py). Los tiempos de las frases se midieron cuadro a cuadro en el video y sirven para sincronizar la voz en off.",
+ "duracion": 41.7,
+ "escenas": [
+  {"id": "sala", "desde": 0, "hasta": 15.6},
+  {"id": "respiro", "desde": 15.6, "hasta": 20.3},
+  {"id": "sala_2", "desde": 20.3, "hasta": 29.4},
+  {"id": "mundo_interno", "desde": 29.4, "hasta": 34.9},
+  {"id": "cierre_marca", "desde": 34.9, "hasta": 41.7}
+ ],
+ "frases": [
+  {"texto": "Es domingo por la tarde.", "desde": 2.3, "hasta": 5.0},
+  {"texto": "No hay nada pendiente.", "desde": 5.4, "hasta": 8.6},
+  {"texto": "Y mi pecho sigue apretado,", "desde": 9.3, "hasta": 12.2},
+  {"texto": "como si me pasara algo.", "desde": 12.8, "hasta": 15.6},
+  {"texto": "Sé que no es la reunión del lunes,", "desde": 20.3, "hasta": 23.2},
+  {"texto": "ni algo puntual.", "desde": 23.4, "hasta": 25.6},
+  {"texto": "Mi pecho aprieta aunque no pase nada.", "desde": 25.9, "hasta": 29.1},
+  {"texto": "Adentro me intranquiliza algo", "desde": 29.4, "hasta": 31.7},
+  {"texto": "que no sé qué es.", "desde": 31.9, "hasta": 34.3}
+ ],
+ "firma": {"modo": "espiral", "desde": 34.9}
+}
