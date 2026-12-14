@@ -1,0 +1,7 @@
+{
+  "enabledPlugins": {
+    "motion-reel@anthropic-plugin-directory": true,
+    "animation-studio@anthropic-plugin-directory": true,
+    "remotion@anthropic-plugin-directory": true
+  }
+}

@@ -90,6 +90,7 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
   2. Cambia los planos, las frases y las imágenes.
   3. Regístralo en `video/src/Root.tsx`.
   4. Revisa la hoja de contacto de cuadros clave antes de renderizar entero.
+- **Plugins de motion graphics (instalados el 14-12 en el proyecto, `.claude/settings.json`):** Motion Reel (hoja de contacto con crítica, entrega 9:16 exacta), animation-studio (animación dibujada en código, 9:16) y Remotion (skills oficiales). Se usan como apoyo del director de movimiento; el proceso de los reels sigue siendo `tools/producir_reel.py`.
 - **Skills** en `.claude/skills/`: `director-movimiento` (propia: úsala antes de planificar o ajustar el movimiento de un reel) · HyperFrames (`hyperframes`, `hyperframes-registry`, `media-use`…) · GSAP oficial (`gsap-*`) · `motion-design` (LottieFiles) · pack iArt (`motion-art-direction`, `animation-principles`…) · Remotion (`remotion-best-practices`).
 - **Documentos en Word:** `node tools/md_a_word.js <archivo.md> salida/documentos/<nombre>.docx`. Las fichas quedan en `fichas/` y su versión Word en `salida/documentos/`.
 - Commits en español. No se publica nada en Instagram desde aquí: Daniela publica y agrega la música.
