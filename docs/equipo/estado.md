@@ -4,9 +4,9 @@
 
 ```
 ULTIMA_ACTUALIZACION: 2026-12-14
-MES_ESPIRAL: 1            # 1 experiencia vivida · 2 sentido · 3 relacional · 4 movimiento posible
-SEMANA: por confirmar     # 1 ansiedad · 2 burnout · 3 soledad · 4 identidad
-FASE: por confirmar       # en septiembre era Fase 0: 10 pacientes a $35.000 CLP en 3 semanas
+MES_ESPIRAL: 2            # en preparación (el Mes 1 sigue en producción visual) · 1 experiencia vivida · 2 sentido · 3 relacional · 4 movimiento posible
+SEMANA: 1                 # 1 ansiedad · 2 burnout · 3 soledad · 4 identidad
+FASE: 0                   # confirmada por Daniela 14-12: 10 pacientes a $35.000 CLP; prioridad: que escriban para agendar
 SERIES_EN_RESERVA: Genealogía, Lo que realmente está pasando   # no se activan sin luz verde de Marco
 ```
 
