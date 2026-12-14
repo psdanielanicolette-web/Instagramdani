@@ -60,8 +60,8 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
 
 ## Tarjeta de firma de la marca (decisión del 12-12)
 - Frase: *"A veces el camino comienza mirando hacia adentro."* + **@miradainterna.cl**. **La valida Daniela, no Teo** (es la firma de la marca, no un cierre de guion; no aplica la lista de palabras descartadas de los guiones).
-- Diseño: fondo rosado #F4D5DC; frase en Fraunces Itálica 500 (84 px en 9:16 y 76 px en 4:5), centrada; línea fina; @miradainterna.cl en Inter 500, 52 px; todo en borgoña #7D4F6A.
-- **Decisión del 14-12:** esta tarjeta es el **final de los 4 Reels** (la invitación de la marca), después de la frase de cierre en borgoña. En el proceso automatizado entra sola en los últimos ≈3,4 s (`firma` en reel.json). Para un video ya cerrado se agrega al final con un fundido (Reel 1: `salida/P01-reel1-ansiedad/`).
+- Diseño (tarjeta fija, para feed e historias): fondo rosado #F4D5DC; frase en Fraunces Itálica 500 (84 px en 9:16 y 76 px en 4:5), centrada; línea fina; @miradainterna.cl en Inter 500, 52 px; todo en borgoña #7D4F6A.
+- **Cierre de marca animado (decisión del 14-12, definitivo):** es el **final de los 4 Reels**, después de la frase de cierre en borgoña. La escena se funde (0,6 s) a un **rosado claro #F8E6EA**; la **espiral del Reel 1** (al 60 %, tomada del video original) se dibuja de afuera hacia adentro en 2 s, aparece el punto que late y la frase se escribe encima palabra por palabra mientras la espiral gira cada vez más lento; después la línea y @miradainterna.cl. Dura 6,8 s (con el fundido). Está pre-renderizado en `assets/firma/cierre_firma_espiral.mp4` (`tools/cierre_espiral.py`, opción B) y se pega con `python3 tools/agregar_cierre.py <reel.mp4> <corte_s> <salida.mp4> [<720p.mp4>]`. En el proceso automatizado es la firma por defecto (`"firma": {"modo": "espiral", "desde": <corte>}`; el reel dura corte + 6,8 s).
 - Generador: `node tools/tarjeta_firma.js "<frase>" "@miradainterna.cl" salida/firma` (1080×1920 y 1080×1350).
 
 ## Feed

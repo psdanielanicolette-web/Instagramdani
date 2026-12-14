@@ -1,5 +1,5 @@
 # Ficha · Reel 3 · Soledad · *la distancia que nadie ve*
-**Versión:** final (HyperFrames, guion final del 12-12) · 44 s · 1080×1920 · 30 fps · sin audio (pendiente la voz de Daniela)
+**Versión:** final (HyperFrames, guion final del 12-12) · 45,8 s · 1080×1920 · 30 fps · sin audio (pendiente la voz de Daniela)
 **Archivo de revisión:** `salida/P07-reel3-soledad/reel3_soledad_final_720p.mp4`
 **Proyecto:** `hyperframes/reel3/`, generado desde `reels/r3-soledad/reel.json` con `tools/generar_reel_hf.py`
 
@@ -14,7 +14,7 @@
 - **Gancho:** En la mesa todos hablan. Me río cuando toca, pero no estoy ahí.
 - **Desarrollo:** Estoy con gente y me siento sola. Nadie lo nota. A veces, ni yo.
 - **Cierre que abre:** No es que yo esté fallando. **Quizá esta distancia me cuenta algo de mí.**
-- **Firma (validada por Daniela):** tarjeta rosada #F4D5DC desde los 40,6 s: *"A veces el camino comienza mirando hacia adentro."* (Fraunces Itálica) + **@miradainterna.cl** (Inter 500, 52 px), en borgoña. La escena se funde al rosado y después entra la tarjeta, que se acerca muy lento hasta los 44 s
+- **Cierre de marca (14-12):** desde los 39,0 s la escena se funde a rosado claro; la espiral del Reel 1 (60 %) se dibuja y la frase *"A veces el camino comienza mirando hacia adentro."* se escribe encima; después @miradainterna.cl. Termina a los 45,8 s.
 - **Voz en off:** "En la mesa todos hablan, y yo escucho… o al menos eso creo. Me río cuando toca, pero no estoy ahí. Estoy con gente y me siento sola. Nadie lo nota. A veces, ni yo. No es que yo esté fallando. Quizá esta distancia me cuenta algo de mí."
 - **Palabras descartadas:** rara, ingrata, desconectada, extraña, todavía no tiene nombre, aún no he mirado, entender, mirar hacia adentro, conectar con.
 
@@ -45,7 +45,7 @@
 | 13,6–17,6 | Las manos (respiro) | — | Mesa, manos | Cerca, casi quieta | Luz de la lámpara |
 | 16,8–24,4 | Desde el umbral | Estoy con gente y me siento sola. | La mesa vista desde la puerta | Se aleja | Cortina, lámpara; marco de puerta delante |
 | 23,6–30,8 | El brazo | Nadie lo nota. A veces, ni yo. | La amiga le toca el brazo | Se acerca | Cortina, luz, respiración |
-| 30,0–44 | Mundo interno, cierre y tarjeta de firma | No es que yo esté fallando. / **Quizá esta distancia me cuenta algo de mí.** (borgoña) · 40,6 s: tarjeta rosada con la firma | La mirada lejos | Casi quieta | Veladura cálida; cortina |
+| 30,0–45,8 | Mundo interno, cierre y cierre de marca | No es que yo esté fallando. / **Quizá esta distancia me cuenta algo de mí.** (borgoña) · 39,0 s: cierre de marca con espiral | La mirada lejos | Casi quieta | Veladura cálida; cortina |
 
 ## Pendientes
 1. **Voz en off** de Daniela (texto arriba): al llegar se sincronizan las frases con su lectura.

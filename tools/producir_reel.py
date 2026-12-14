@@ -30,6 +30,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agregar_cierre  # noqa: E402
 import encuadre  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -142,9 +143,21 @@ class Reel:
         if not self.rostros:
             self.rostro()
         completo = encuadre.completar(self.cfg, self.det["imagenes"], self.rostros)
-        tabla = self.dir / "reel.completo.json"
-        tabla.write_text(json.dumps(completo, ensure_ascii=False, indent=1))
         self.completo = completo
+        hf = completo
+        f = completo.get("firma") or {}
+        if f.get("modo") == "espiral":
+            # HyperFrames arma el reel hasta el fundido; la tarjeta se pega después (tools/agregar_cierre.py)
+            hf = json.loads(json.dumps(completo))
+            fin = round(f["desde"] + agregar_cierre.FUNDIDO, 2)
+            hf["duracion"] = fin
+            hf.pop("firma")
+            for e in hf["escenas"]:
+                e["hasta"] = min(e["hasta"], fin)
+            hf["escenas"] = [e for e in hf["escenas"] if e["desde"] < fin]
+            hf["escenas"][-1]["hasta"] = fin
+        tabla = self.dir / "reel.completo.json"
+        tabla.write_text(json.dumps(hf, ensure_ascii=False, indent=1))
         correr([sys.executable, "tools/generar_reel_hf.py", tabla.relative_to(RAIZ), self.hf.relative_to(RAIZ)])
 
     # 6 ---------------------------------------------------------------
@@ -179,14 +192,24 @@ class Reel:
             marcas.append((round(t, 2), e["id"] + ("" if frs else " · respiro")))
         if c.get("cierre"):
             marcas.append((round(c["cierre"]["desde"] + 2.2, 2), "cierre"))
-        if c.get("firma"):
+        espiral = (c.get("firma") or {}).get("modo") == "espiral"
+        if c.get("firma") and not espiral:
             marcas.append((round(c["duracion"] - 0.6, 2), "firma"))
+        if espiral:
+            marcas.append((round(c["firma"]["desde"] + 0.3, 2), "fundido a la tarjeta"))
         marcas.sort()
         tmp = self.hf / ".hyperframes" / "hoja"
         shutil.rmtree(tmp, ignore_errors=True)
         correr(HF + ["snapshot", "--at", ",".join(str(t) for t, _ in marcas), "--no-end", "-o", tmp], cwd=self.hf)
         from PIL import Image, ImageDraw
         cuadros = sorted(tmp.glob("frame-*.png"))
+        if espiral:  # la tarjeta viene del cierre pre-renderizado
+            t_tarjeta = agregar_cierre.LARGO - 1.0
+            extra = tmp / "frame-99-tarjeta.png"
+            correr(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t_tarjeta), "-i", agregar_cierre.CIERRE,
+                    "-frames:v", "1", extra])
+            cuadros.append(extra)
+            marcas.append((round(c["firma"]["desde"] + t_tarjeta, 2), "cierre de marca"))
         col = 5
         filas = (len(cuadros) + col - 1) // col
         hoja = Image.new("RGB", (432 * col, 768 * filas), "white")
@@ -209,15 +232,25 @@ class Reel:
         self.salida.mkdir(parents=True, exist_ok=True)
         final = self.salida / f"{self.nombre}_final_1080.mp4"
         rev = self.salida / f"{self.nombre}_final_720p.mp4"
-        correr(HF + ["render", "-o", final], cwd=self.hf, timeout=3600)
-        correr(["ffmpeg", "-loglevel", "error", "-y", "-i", final, "-vf", "scale=720:1280",
-                "-c:v", "libx264", "-crf", "22", "-an", rev])
+        if not hasattr(self, "completo"):
+            self.generar()
+        f = self.completo.get("firma") or {}
+        if f.get("modo") == "espiral":
+            base = self.hf / "renders" / f"{self.nombre}_sin_cierre.mp4"
+            base.parent.mkdir(parents=True, exist_ok=True)
+            correr(HF + ["render", "-o", base], cwd=self.hf, timeout=3600)
+            if not agregar_cierre.agregar(base, f["desde"], final, rev):
+                sys.exit("✗ no se pudo pegar el cierre de marca")
+        else:
+            correr(HF + ["render", "-o", final], cwd=self.hf, timeout=3600)
+            correr(["ffmpeg", "-loglevel", "error", "-y", "-i", final, "-vf", "scale=720:1280",
+                    "-c:v", "libx264", "-crf", "22", "-an", rev])
         info = json.loads(correr(["ffprobe", "-v", "error", "-show_entries",
                                   "stream=codec_name,width,height,r_frame_rate:format=duration",
                                   "-of", "json", final]))
         v = info["streams"][0]
         dur = float(info["format"]["duration"])
-        ok = v["width"] == 1080 and v["height"] == 1920 and v["r_frame_rate"] == "30/1" and abs(dur - self.cfg["duracion"]) < 0.1
+        ok = v["width"] == 1080 and v["height"] == 1920 and v["r_frame_rate"] == "30/1" and abs(dur - self.completo["duracion"]) < 0.1
         print(f"  {'✓' if ok else '✗'} {final.name}: {v['codec_name']} {v['width']}×{v['height']} {v['r_frame_rate']} fps {dur:.2f} s")
         print(f"  · revisión: {rel(rev)}")
         if not ok:

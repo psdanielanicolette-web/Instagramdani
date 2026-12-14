@@ -15,7 +15,7 @@ Antes de empezar lee `CLAUDE.md` (reglas de marca, pilares, movimiento, encuadre
 3. **Hoja de contacto:** muéstrala y espera la aprobación antes de `--render`.
 
 ## Pasos
-1. **Tabla de pantallas** con tiempos (como la del Reel 3), 40-45 s: intro 1,7 s (primera frase ≈0,9 s), cuerpo, respiro sin texto, mundo interno, cierre en borgoña sobre la última escena (sin espiral) y tarjeta de firma rosada los últimos ≈3,4 s.
+1. **Tabla de pantallas** con tiempos (como la del Reel 3), 40-45 s: intro 1,7 s (primera frase ≈0,9 s), cuerpo, respiro sin texto, mundo interno, cierre en borgoña sobre la última escena y, al final, el **cierre de marca con espiral** (6,8 s, `"firma": {"modo": "espiral", "desde": <corte>}`; ver CLAUDE.md). Total 40-46 s.
 2. **Plan de escenas** en `reels/rN-*/planos-y-escenas.md`: la acción dice lo mismo que la frase, un objeto vivo por escena, nunca iconografía de salud mental (y en Soledad nunca una mujer sola).
 3. **Fondo:** si el lugar no existe en `hyperframes/capas_fondos/`, dibújalo en Remotion (`video/src/reel/LineArt.tsx`, estilo del Reel 1) y exporta la composición `FondoCapa` con los modos `base`, `cortina`, `planta`, `sol` (y `pano` si aplica) a `hyperframes/capas_fondos/<fondo>_<modo>.png`.
 4. **Imágenes de Dani en Canva** (gratis, con el rostro oficial como referencia; nunca Flow). Exporta cada pose a `assets/dani/rN/<nombre>_canva.png` (944×1680). Detalles en `reels/r3-soledad/IMAGENES_CANVA.md`.

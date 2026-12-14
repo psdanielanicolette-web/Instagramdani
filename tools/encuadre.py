@@ -39,8 +39,10 @@ ZONA = (250, 1580)        # zona segura de las historias
 Z_CON_TEXTO = 1.15
 Z_SIN_TEXTO = 1.28
 FUNDIDO = 0.8
-FIRMA = {"modo": "imagen", "src": "salida/firma/firma_9x16_rosado.png",
-         "texto": "A veces el camino comienza mirando hacia adentro. @miradainterna.cl"}
+# cierre de marca (14-12): tarjeta rosada clara con la espiral del Reel 1 y la frase de firma,
+# pre-renderizada (assets/firma/cierre_firma_espiral.mp4) y pegada al final con un fundido de 0,6 s
+FIRMA = {"modo": "espiral", "texto": "A veces el camino comienza mirando hacia adentro. @miradainterna.cl"}
+CIERRE_LARGO = 6.8
 
 
 # ---------------------------------------------------------------- rostro
@@ -133,7 +135,11 @@ def completar(cfg, detalles, rostros):
         f = cfg.setdefault("firma", {})
         for k, v in FIRMA.items():
             f.setdefault(k, v)
-        f.setdefault("desde", round(dur - 3.4, 2))
+        if f["modo"] == "espiral":
+            # "desde" = inicio del fundido a la tarjeta; el reel dura desde + 6,8 s
+            f.setdefault("desde", round(dur - CIERRE_LARGO, 2))
+        else:
+            f.setdefault("desde", round(dur - 3.4, 2))
 
     sentido = 1  # 1 = acercarse, -1 = alejarse (alternan)
     for i, e in enumerate(escenas):

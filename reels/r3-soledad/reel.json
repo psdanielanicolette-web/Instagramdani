@@ -4,7 +4,7 @@
  "nombre": "reel3_soledad",
  "salida": "salida/P07-reel3-soledad",
  "carpeta_dani": "r3",
- "duracion": 44.0,
+ "duracion": 45.8,
  "fundido": 0.8,
  "velo": {
   "apagon": [
@@ -343,9 +343,8 @@
  },
  "detalles": "reels/r3-soledad/recorte.json",
  "firma": {
-  "modo": "imagen",
-  "src": "salida/firma/firma_9x16_rosado.png",
-  "desde": 40.6,
+  "modo": "espiral",
+  "desde": 39.0,
   "texto": "A veces el camino comienza mirando hacia adentro. @miradainterna.cl"
  }
 }

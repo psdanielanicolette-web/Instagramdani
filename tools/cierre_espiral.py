@@ -2,7 +2,9 @@
 """Cierre de marca: tarjeta rosada con la frase de firma escribiéndose sobre la espiral del Reel 1.
 
 Uso:
-  python3 tools/cierre_espiral.py <capas_texto> <salida_dir> [A B C]
+  python3 tools/cierre_espiral.py <capas_texto> <salida_dir> [A B C]      # opciones con el final del Reel 1
+  FONDO=F8E6EA OPACIDAD=0.6 TARJETA=1 python3 tools/cierre_espiral.py <capas_texto> assets/firma/cierre_firma_espiral.mp4 B
+      → el cierre de marca elegido (14-12): opción B, fondo rosado claro, espiral al 60 %
 
 <capas_texto>: carpeta de tools/capas_texto_firma.js (una capa por palabra, línea y @usuario).
 La espiral se toma tal cual del Reel 1 v11 (assets/referencias/reel1_v11.mp4, 35,5-42,7 s):
@@ -154,7 +156,7 @@ def render(op, capas_dir, salida, seq, punto_sprite, tail, sentido):
                 a = lay[..., 3:4] * q
                 img = img * (1 - a) + lay[..., :3] * 255 * a
         # ---- final del Reel 1 y fundido al rosado
-        if c < 0:
+        if c < 0 and tail is not None:
             j = min(i, len(tail) - 1)
             mezcla = np.clip((c + 0.6) / 0.6, 0, 1)
             img = tail[j].astype(np.float32) * (1 - mezcla) + img * mezcla
@@ -185,6 +187,13 @@ def main():
     rmax = [rad[(ang >= a) & (ang < a + 20)].max() if ((ang >= a) & (ang < a + 20)).any() else np.nan for a in bins[:-1]]
     d = np.nanmedian(np.diff(rmax))
     sentido = 1 if d > 0 else -1  # cv2 gira en sentido antihorario con ángulo positivo
+    if os.environ.get("TARJETA"):
+        # solo la tarjeta (para pegarla al final de cualquier reel con tools/agregar_cierre.py):
+        # 0,6 s de rosado liso (ahí va el fundido desde el reel) + 6,2 s de tarjeta
+        global T0, DUR
+        T0, DUR = 0.6, 6.8
+        render(ops[0], capas_dir, out, seq, punto, None, sentido)
+        return
     tail = leer_video(32.0, T0 + 0.1)
     for op in ops:
         render(op, capas_dir, out / f"cierre_firma_opcion_{op}_{OPCIONES[op]['nombre']}{os.environ.get('SUFIJO', '')}.mp4", seq, punto, tail, sentido)
