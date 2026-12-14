@@ -4,7 +4,7 @@
  "nombre": "reel4_identidad",
  "salida": "salida/P10-reel4-identidad",
  "carpeta_dani": "r4",
- "duracion": 43.8,
+ "duracion": 44.6,
  "fundido": 0.8,
  "velo": {
   "interno": [
@@ -94,7 +94,7 @@
    "id": "ventana",
    "fondo": "cafe",
    "desde": 30.0,
-   "hasta": 43.8,
+   "hasta": 44.6,
    "entrada": 0.8,
    "salida": 0,
    "dani": {
@@ -145,7 +145,7 @@
  "detalles": "reels/r4-identidad/recorte.json",
  "firma": {
   "modo": "espiral",
-  "desde": 37.0,
+  "desde": 37.8,
   "texto": "A veces el camino comienza mirando hacia adentro. @miradainterna.cl"
  }
 }

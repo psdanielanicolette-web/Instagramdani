@@ -55,4 +55,4 @@ Después corre el comando, que hace lo siguiente:
 - encuadra para historias;
 - ancla la cámara al rostro, alternando acercarse y alejarse.
 
-El comando se detiene en la hoja de contacto. Cuando Daniela la aprueba, se renderiza la versión final de 1080 y la de 720p, con el cierre de marca (espiral) desde los 37,0 s. El total es de 43,8 s.
+El comando se detiene en la hoja de contacto. Cuando Daniela la aprueba, se renderiza la versión final de 1080 y la de 720p, con el cierre de marca (espiral) desde los 37,8 s. El total es de 44,6 s.
