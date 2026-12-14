@@ -84,9 +84,16 @@
    "salida": 0.8,
    "dani": {
     "imagenes": [
-     "r4_pausa.png"
+     "r4_pausa_mira.png",
+     "r4_pausa_baja.png"
     ],
-    "cambios": [],
+    "cambios": [
+     {
+      "t": 24.0,
+      "a": 1,
+      "dur": 1.3
+     }
+    ],
     "respira": true
    }
   },
@@ -147,5 +154,10 @@
   "modo": "espiral",
   "desde": 37.8,
   "texto": "A veces el camino comienza mirando hacia adentro. @miradainterna.cl"
- }
+ },
+ "zoom": {
+  "texto": 1.22,
+  "libre": 1.3
+ },
+ "fuente_imagenes": "Flow (Nano Banana 2.1), excepción del 15-12 por falta de créditos de Canva"
 }
