@@ -64,7 +64,6 @@ dale (un )?(nuevo )?significado|resignifica | Revisar: la terapia no construye s
 trastorno | Categoría clínica; la mujer del Nicho 1 no se reconoce en etiquetas
 
 [descartadas-daniela]
-todavia no tiene nombre | Descartada por Daniela (12-12). No usar en cierres
 (aun|todavia) no he mirado | Descartada por Daniela (12-12)
 \b(rara|extrana|ingrata|desconectada)\b | Palabra descartada en Reel 3 (12-12): etiqueta a la mujer
 \bentender\b | Descartada en cierres de Reel (12-12); en otros formatos, revisar

@@ -25,9 +25,9 @@ Formato de cada entrada:
 **Cómo SÍ decirlo:** "Aparece incluso cuando no hay nada que la justifique en este momento, y eso dice algo de cómo estás viviendo."
 
 ### Cierres de Reel · 12-12
-**Descartado:** "todavía no tiene nombre", "aún no he mirado", "entender", "mirar hacia adentro", "conectar con", y las etiquetas "rara", "extraña", "ingrata", "desconectada".
+**Descartado:** "aún no he mirado", "entender", "mirar hacia adentro", "conectar con", y las etiquetas "rara", "extraña", "ingrata", "desconectada".
 **Modelo de cierre aprobado:** "No es que yo esté fallando. Quizá esta distancia me cuenta algo de mí." (Reel 3).
-**Pendiente:** el Reel 2 todavía cierra con "todavía no tiene nombre".
+**"Todavía no tiene nombre" · 14-12:** Daniela decide mantenerlo donde ya está (Reel 2 y fórmula homologada). No es error; no se corrige. En piezas nuevas, Teo puede preferir cierres como el del Reel 3, pero no lo marca como prohibido.
 
 ### Escenas, no cuerpo que avisa · septiembre
 Las escenas se presentan como momentos de la vida, no como "el cuerpo que te avisa". Verbos preferidos: leer, nombrar, mirar, habitar. Sin técnicas.
