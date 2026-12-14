@@ -1,0 +1,228 @@
+{
+ "reel": "reel3_soledad",
+ "modo": "grabacion",
+ "muestra": "assets/voz/muestra_daniela.wav",
+ "ajustes": {
+  "intensidad": 0.4,
+  "pausa": 0.35,
+  "temperatura": 0.75,
+  "tomas": 3,
+  "retraso": 0.15,
+  "max_acelerar": 1.1,
+  "lufs": -16.0,
+  "semilla": 7
+ },
+ "lineas": [
+  {
+   "n": 1,
+   "escena": "mesa",
+   "pantalla": "En la mesa todos hablan.",
+   "dice": "En la mesa todos hablan.",
+   "desde": 0.9,
+   "limite": 6.55,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P07-reel3-soledad/voz/l01.wav",
+    "duracion": 1.96,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P07-reel3-soledad/voz/l01_grabada.wav",
+      "oido": "En la mesa todos hablan,",
+      "parecido": 1.0,
+      "dur": 1.96
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 2,
+   "escena": "risa",
+   "pantalla": "Me río cuando toca,",
+   "dice": "Me río cuando toca,",
+   "desde": 6.7,
+   "limite": 10.55,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P07-reel3-soledad/voz/l02.wav",
+    "duracion": 1.56,
+    "acelerado": 1.0,
+    "parecido": 0.89,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P07-reel3-soledad/voz/l02_grabada.wav",
+      "oido": "me río cuando me toca,",
+      "parecido": 0.89,
+      "dur": 1.56
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 3,
+   "escena": "mirada",
+   "pantalla": "pero no estoy ahí.",
+   "dice": "pero no estoy ahí.",
+   "desde": 10.7,
+   "limite": 14.45,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P07-reel3-soledad/voz/l03.wav",
+    "duracion": 1.2,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P07-reel3-soledad/voz/l03_grabada.wav",
+      "oido": "pero no estoy ahí.",
+      "parecido": 1.0,
+      "dur": 1.2
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 4,
+   "escena": "umbral",
+   "pantalla": "Estoy con gente y me siento sola.",
+   "dice": "Estoy con gente y me siento sola.",
+   "desde": 17.5,
+   "limite": 24.05,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P07-reel3-soledad/voz/l04.wav",
+    "duracion": 2.22,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P07-reel3-soledad/voz/l04_grabada.wav",
+      "oido": "Estoy con gente y me siento sola,",
+      "parecido": 1.0,
+      "dur": 2.22
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 5,
+   "escena": "brazo",
+   "pantalla": "Nadie lo nota. A veces, ni yo.",
+   "dice": "Nadie lo nota. A veces, ni yo.",
+   "desde": 24.3,
+   "limite": 30.65,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P07-reel3-soledad/voz/l05.wav",
+    "duracion": 2.74,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P07-reel3-soledad/voz/l05_grabada.wav",
+      "oido": "nadie lo nota, a veces ni yo.",
+      "parecido": 1.0,
+      "dur": 2.74
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 6,
+   "escena": "final",
+   "pantalla": "No es que yo esté fallando.",
+   "dice": "No es que yo esté fallando.",
+   "desde": 30.9,
+   "limite": 35.25,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P07-reel3-soledad/voz/l06.wav",
+    "duracion": 1.4,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P07-reel3-soledad/voz/l06_grabada.wav",
+      "oido": "No es que yo esté fallando,",
+      "parecido": 1.0,
+      "dur": 1.4
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "n": 7,
+   "escena": "final",
+   "pantalla": "Quizá esta distancia me cuenta algo de mí.",
+   "dice": "Quizá esta distancia me cuenta algo de mí.",
+   "desde": 35.4,
+   "limite": 40.45,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "cierre": true,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P07-reel3-soledad/voz/l07.wav",
+    "duracion": 2.82,
+    "acelerado": 1.0,
+    "parecido": 0.93,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P07-reel3-soledad/voz/l07_grabada.wav",
+      "oido": "quizás esta distancia me cuenta algo de mí.",
+      "parecido": 0.93,
+      "dur": 2.82
+     }
+    ],
+    "avisos": []
+   }
+  }
+ ]
+}

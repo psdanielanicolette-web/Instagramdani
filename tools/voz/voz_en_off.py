@@ -328,6 +328,10 @@ def cmd_grabacion(a):
             print(f"   ⚠ [{l['n']}] no encontré «{l['dice']}» en la grabación")
             continue
         i, j = mejor[1]
+        # la primera palabra dicha distinta ("Quizás" por "Quizá") también es parte de la frase
+        while i > cursor and objetivo and texto[i] != objetivo[0] and \
+                difflib.SequenceMatcher(None, texto[i - 1], objetivo[0]).ratio() >= 0.75:
+            i -= 1
         cursor = j
         ini, fin_t = max(palabras[i][1] - 0.06, 0), palabras[j - 1][2] + 0.18
         corte = r.vozdir / f"l{l['n']:02d}_grabada.wav"
