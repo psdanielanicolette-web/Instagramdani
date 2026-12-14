@@ -1,4 +1,6 @@
 # Reel 4 · Identidad · Imágenes para generar en Canva
+
+> **15-12:** esta vez las imágenes se hacen en **Flow** (se agotaron los créditos de Canva). Los prompts vigentes están en `flow/REEL4_IDENTIDAD_COPIAR_Y_PEGAR.md` (7 imágenes, con las poses B de la lista y de la pausa).
 En Canva se usa **Magic Media → Imagen**, en formato **vertical 9:16**, y siempre con el **rostro oficial** adjunto como referencia (`assets/referencias/dani_ROSTRO_OFICIAL.webp`; en Canva es la imagen `MAHdRc43IPg`).
 Para la imagen 2B, edita la 2A ("Same image, …") en vez de generar una nueva, así las dos poses quedan alineadas.
 

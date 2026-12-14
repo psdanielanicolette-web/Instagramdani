@@ -172,7 +172,9 @@ def completar(cfg, detalles, rostros):
             sentido = -1
         elif mov == "acercar":
             sentido = 1
-        zmax = Z_CON_TEXTO if _hay_texto(cfg, e["desde"], e["hasta"]) else Z_SIN_TEXTO
+        zoom = cfg.get("zoom", {})  # por reel: {"texto": 1.22, "libre": 1.30} (tope 1,30)
+        zmax = min(1.30, zoom.get("texto", Z_CON_TEXTO)) if _hay_texto(cfg, e["desde"], e["hasta"]) \
+            else min(1.30, zoom.get("libre", Z_SIN_TEXTO))
         ax, ay = (round(v) for v in a_pantalla(r, d, r["rostro"])) if r else (540, 1150)
         lado = 22 if i % 2 == 0 else -22
         z0, z1 = (1.0, zmax) if sentido > 0 else (zmax, 1.0)
