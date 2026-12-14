@@ -1,0 +1,109 @@
+{
+ "reel": "reel4_identidad",
+ "modo": "clon",
+ "muestra": "assets/voz/muestra_daniela.wav",
+ "ajustes": {
+  "intensidad": 0.4,
+  "pausa": 0.35,
+  "temperatura": 0.75,
+  "tomas": 3,
+  "retraso": 0.15,
+  "max_acelerar": 1.1,
+  "lufs": -16.0,
+  "semilla": 7
+ },
+ "lineas": [
+  {
+   "n": 1,
+   "escena": "cafe",
+   "pantalla": "Me preguntan qué quiero.",
+   "dice": "Me preguntan qué quiero.",
+   "desde": 0.9,
+   "limite": 5.25,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false
+  },
+  {
+   "n": 2,
+   "escena": "lista",
+   "pantalla": "Y respondo con lo que tengo que hacer.",
+   "dice": "Y respondo con lo que tengo que hacer.",
+   "desde": 5.4,
+   "limite": 9.95,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false
+  },
+  {
+   "n": 3,
+   "escena": "lista",
+   "pantalla": "Soy la que cumple,",
+   "dice": "Soy la que cumple,",
+   "desde": 10.1,
+   "limite": 12.85,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false
+  },
+  {
+   "n": 4,
+   "escena": "lista",
+   "pantalla": "la que resuelve, la que sostiene.",
+   "dice": "la que resuelve, la que sostiene.",
+   "desde": 13.0,
+   "limite": 16.85,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false
+  },
+  {
+   "n": 5,
+   "escena": "telefono",
+   "pantalla": "Entre tanto hacer, ya no sé dónde estoy yo.",
+   "dice": "Entre tanto hacer, ya no sé dónde estoy yo.",
+   "desde": 17.0,
+   "limite": 22.85,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false
+  },
+  {
+   "n": 6,
+   "escena": "pausa",
+   "pantalla": "No es que me haya perdido.",
+   "dice": "No es que me haya perdido.",
+   "desde": 26.6,
+   "limite": 30.85,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false
+  },
+  {
+   "n": 7,
+   "escena": "ventana",
+   "pantalla": "Quizá hay un espacio entre eso que quiero y yo.",
+   "dice": "Quizá hay un espacio entre eso que quiero y yo.",
+   "desde": 33.2,
+   "limite": 36.85,
+   "velocidad": 1.0,
+   "intensidad": null,
+   "retraso": null,
+   "toma": null,
+   "aprobada": false,
+   "cierre": true
+  }
+ ]
+}
