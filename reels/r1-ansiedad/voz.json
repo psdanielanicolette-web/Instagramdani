@@ -1,6 +1,6 @@
 {
  "reel": "reel1_ansiedad",
- "modo": "clon",
+ "modo": "grabacion",
  "muestra": "assets/voz/muestra_daniela.wav",
  "ajustes": {
   "intensidad": 0.4,
@@ -24,7 +24,24 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P01-reel1-ansiedad/voz/l01.wav",
+    "duracion": 2.02,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l01_grabada.wav",
+      "oido": "Es domingo por la tarde,",
+      "parecido": 1.0,
+      "dur": 2.02
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 2,
@@ -37,7 +54,24 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P01-reel1-ansiedad/voz/l02.wav",
+    "duracion": 1.2,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l02_grabada.wav",
+      "oido": "no hay nada pendiente",
+      "parecido": 1.0,
+      "dur": 1.2
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 3,
@@ -50,7 +84,24 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P01-reel1-ansiedad/voz/l03.wav",
+    "duracion": 2.14,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l03_grabada.wav",
+      "oido": "y mi pecho sigue arretado,",
+      "parecido": 1.0,
+      "dur": 2.14
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 4,
@@ -63,7 +114,24 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P01-reel1-ansiedad/voz/l04.wav",
+    "duracion": 1.86,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l04_grabada.wav",
+      "oido": "como si me pasara algo.",
+      "parecido": 1.0,
+      "dur": 1.86
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 5,
@@ -76,7 +144,24 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P01-reel1-ansiedad/voz/l05.wav",
+    "duracion": 1.54,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l05_grabada.wav",
+      "oido": "Sé que no es la reunión del lunes",
+      "parecido": 1.0,
+      "dur": 1.54
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 6,
@@ -89,7 +174,26 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P01-reel1-ansiedad/voz/l06.wav",
+    "duracion": 0.8,
+    "acelerado": 1.0,
+    "parecido": 0.8,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l06_grabada.wav",
+      "oido": "algo puntual.",
+      "parecido": 0.8,
+      "dur": 0.8
+     }
+    ],
+    "avisos": [
+     "dijo «algo puntual.»: escucha la toma o genera más"
+    ]
+   }
   },
   {
    "n": 7,
@@ -102,7 +206,24 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P01-reel1-ansiedad/voz/l07.wav",
+    "duracion": 2.58,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l07_grabada.wav",
+      "oido": "Mi pecho aprieta aunque no pase nada.",
+      "parecido": 1.0,
+      "dur": 2.58
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 8,
@@ -115,7 +236,26 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P01-reel1-ansiedad/voz/l08.wav",
+    "duracion": 2.2,
+    "acelerado": 1.0,
+    "parecido": 0.75,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l08_grabada.wav",
+      "oido": "Dentro algo me intranquiliza",
+      "parecido": 0.75,
+      "dur": 2.2
+     }
+    ],
+    "avisos": [
+     "dijo «Dentro algo me intranquiliza»: escucha la toma o genera más"
+    ]
+   }
   },
   {
    "n": 9,
@@ -128,7 +268,24 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P01-reel1-ansiedad/voz/l09.wav",
+    "duracion": 0.84,
+    "acelerado": 1.0,
+    "parecido": 0.89,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l09_grabada.wav",
+      "oido": "no sé qué es.",
+      "parecido": 0.89,
+      "dur": 0.84
+     }
+    ],
+    "avisos": []
+   }
   }
  ]
 }

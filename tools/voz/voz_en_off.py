@@ -343,6 +343,11 @@ def cmd_grabacion(a):
             i -= 1
         cursor = j
         ini, fin_t = max(palabras[i][1] - 0.06, 0), palabras[j - 1][2] + 0.18
+        # habla de corrido: el corte no puede llevarse la palabra vecina ("lunes y" → "lunes")
+        if i > 0:
+            ini = max(ini, palabras[i - 1][2] + 0.02)
+        if j < len(palabras):
+            fin_t = min(fin_t, palabras[j][1] - 0.02)
         corte = r.vozdir / f"l{l['n']:02d}_grabada.wav"
         ff("-i", limpia, "-ss", f"{ini:.3f}", "-to", f"{fin_t:.3f}", "-af", "afade=t=out:st=%.3f:d=0.08" % (fin_t - ini - 0.08), corte)
         cand = [{"toma": 1, "archivo": rel(corte), "oido": " ".join(w for w, _, _ in palabras[i:j]),

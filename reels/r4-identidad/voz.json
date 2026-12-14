@@ -28,7 +28,7 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P10-reel4-identidad/voz/l01.wav",
-    "duracion": 1.92,
+    "duracion": 1.52,
     "acelerado": 1.0,
     "parecido": 1.0,
     "tomas": [
@@ -37,7 +37,7 @@
       "archivo": "salida/P10-reel4-identidad/voz/l01_grabada.wav",
       "oido": "Me preguntan qué quiero",
       "parecido": 1.0,
-      "dur": 1.92
+      "dur": 1.52
      }
     ],
     "avisos": []
@@ -55,7 +55,23 @@
    "retraso": null,
    "toma": null,
    "aprobada": false,
-   "resultado": null
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P10-reel4-identidad/voz/l02.wav",
+    "duracion": 2.54,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P10-reel4-identidad/voz/l02_grabada.wav",
+      "oido": "y respondo con lo que tengo que hacer.",
+      "parecido": 1.0,
+      "dur": 2.54
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 3,
@@ -69,7 +85,23 @@
    "retraso": null,
    "toma": null,
    "aprobada": false,
-   "resultado": null
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P10-reel4-identidad/voz/l03.wav",
+    "duracion": 1.12,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P10-reel4-identidad/voz/l03_grabada.wav",
+      "oido": "Soy la que cumple,",
+      "parecido": 1.0,
+      "dur": 1.12
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 4,
@@ -83,7 +115,23 @@
    "retraso": null,
    "toma": null,
    "aprobada": false,
-   "resultado": null
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P10-reel4-identidad/voz/l04.wav",
+    "duracion": 2.0,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P10-reel4-identidad/voz/l04_grabada.wav",
+      "oido": "la que resuelve, la que sostiene.",
+      "parecido": 1.0,
+      "dur": 2.0
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 5,
@@ -97,7 +145,23 @@
    "retraso": null,
    "toma": null,
    "aprobada": false,
-   "resultado": null
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P10-reel4-identidad/voz/l05.wav",
+    "duracion": 2.4,
+    "acelerado": 1.0,
+    "parecido": 0.89,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P10-reel4-identidad/voz/l05_grabada.wav",
+      "oido": "Entre tantos que hacer, ya no sé dónde estoy.",
+      "parecido": 0.89,
+      "dur": 2.4
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 6,
@@ -111,7 +175,23 @@
    "retraso": null,
    "toma": null,
    "aprobada": false,
-   "resultado": null
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P10-reel4-identidad/voz/l06.wav",
+    "duracion": 1.5,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P10-reel4-identidad/voz/l06_grabada.wav",
+      "oido": "No es que me haya perdido.",
+      "parecido": 1.0,
+      "dur": 1.5
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 7,
@@ -129,16 +209,16 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P10-reel4-identidad/voz/l07.wav",
-    "duracion": 4.28,
-    "acelerado": 1.056,
-    "parecido": 0.9,
+    "duracion": 2.88,
+    "acelerado": 1.0,
+    "parecido": 1.0,
     "tomas": [
      {
       "toma": 1,
       "archivo": "salida/P10-reel4-identidad/voz/l07_grabada.wav",
-      "oido": "quizás hay un espacio entre lo que quiero y yo.",
-      "parecido": 0.9,
-      "dur": 4.54
+      "oido": "Quizás hay un espacio entre eso que quiero y yo.",
+      "parecido": 1.0,
+      "dur": 2.88
      }
     ],
     "avisos": []

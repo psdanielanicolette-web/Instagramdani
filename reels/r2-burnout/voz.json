@@ -28,16 +28,16 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P04-reel2-burnout/voz/l01.wav",
-    "duracion": 1.68,
+    "duracion": 2.1,
     "acelerado": 1.0,
     "parecido": 1.0,
     "tomas": [
      {
       "toma": 1,
       "archivo": "salida/P04-reel2-burnout/voz/l01_grabada.wav",
-      "oido": "Dormí todo el fin de semana,",
+      "oido": "Dormí todo el fin de semana.",
       "parecido": 1.0,
-      "dur": 1.68
+      "dur": 2.1
      }
     ],
     "avisos": []
@@ -58,16 +58,16 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P04-reel2-burnout/voz/l02.wav",
-    "duracion": 0.92,
+    "duracion": 0.58,
     "acelerado": 1.0,
     "parecido": 1.0,
     "tomas": [
      {
       "toma": 1,
       "archivo": "salida/P04-reel2-burnout/voz/l02_grabada.wav",
-      "oido": "llegó el lunes",
+      "oido": "Llegó el lunes",
       "parecido": 1.0,
-      "dur": 0.92
+      "dur": 0.58
      }
     ],
     "avisos": []
@@ -85,7 +85,23 @@
    "retraso": null,
    "toma": null,
    "aprobada": false,
-   "resultado": null
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P04-reel2-burnout/voz/l03.wav",
+    "duracion": 2.22,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P04-reel2-burnout/voz/l03_grabada.wav",
+      "oido": "y amanecí igual de vacía.",
+      "parecido": 1.0,
+      "dur": 2.22
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 4,
@@ -102,16 +118,16 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P04-reel2-burnout/voz/l04.wav",
-    "duracion": 2.44,
+    "duracion": 1.58,
     "acelerado": 1.0,
     "parecido": 1.0,
     "tomas": [
      {
       "toma": 1,
       "archivo": "salida/P04-reel2-burnout/voz/l04_grabada.wav",
-      "oido": "No es sueño atrasado,",
+      "oido": "No es sueño atrasado.",
       "parecido": 1.0,
-      "dur": 2.44
+      "dur": 1.58
      }
     ],
     "avisos": []
@@ -139,7 +155,7 @@
      {
       "toma": 1,
       "archivo": "salida/P04-reel2-burnout/voz/l05_grabada.wav",
-      "oido": "dormir no lo repone.",
+      "oido": "Dormir no lo repone.",
       "parecido": 1.0,
       "dur": 1.48
      }
@@ -162,7 +178,7 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P04-reel2-burnout/voz/l06.wav",
-    "duracion": 1.24,
+    "duracion": 1.22,
     "acelerado": 1.0,
     "parecido": 1.0,
     "tomas": [
@@ -171,7 +187,7 @@
       "archivo": "salida/P04-reel2-burnout/voz/l06_grabada.wav",
       "oido": "Estoy funcionando,",
       "parecido": 1.0,
-      "dur": 1.24
+      "dur": 1.22
      }
     ],
     "avisos": []
@@ -192,7 +208,7 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P04-reel2-burnout/voz/l07.wav",
-    "duracion": 1.16,
+    "duracion": 1.22,
     "acelerado": 1.0,
     "parecido": 1.0,
     "tomas": [
@@ -201,7 +217,7 @@
       "archivo": "salida/P04-reel2-burnout/voz/l07_grabada.wav",
       "oido": "pero no estoy.",
       "parecido": 1.0,
-      "dur": 1.16
+      "dur": 1.22
      }
     ],
     "avisos": []
@@ -222,16 +238,16 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P04-reel2-burnout/voz/l08.wav",
-    "duracion": 2.52,
+    "duracion": 1.92,
     "acelerado": 1.0,
     "parecido": 1.0,
     "tomas": [
      {
       "toma": 1,
       "archivo": "salida/P04-reel2-burnout/voz/l08_grabada.wav",
-      "oido": "Quizás no necesito descansar más,",
+      "oido": "Quizá no necesito descansar más.",
       "parecido": 1.0,
-      "dur": 2.52
+      "dur": 1.92
      }
     ],
     "avisos": []
@@ -253,16 +269,16 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P04-reel2-burnout/voz/l09.wav",
-    "duracion": 3.02,
+    "duracion": 2.94,
     "acelerado": 1.0,
     "parecido": 1.0,
     "tomas": [
      {
       "toma": 1,
       "archivo": "salida/P04-reel2-burnout/voz/l09_grabada.wav",
-      "oido": "quizás esta que cargo tiene otra forma",
+      "oido": "Quizás esto que cargo tiene otra forma.",
       "parecido": 1.0,
-      "dur": 3.02
+      "dur": 2.94
      }
     ],
     "avisos": []
