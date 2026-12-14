@@ -29,34 +29,32 @@
    }
   },
   {
-   "id": "lista",
+   "id": "lista_dos",
    "fondo": "cafe",
    "desde": 4.8,
+   "hasta": 13.2,
+   "entrada": 0.8,
+   "salida": 0.8,
+   "dani": {
+    "imagenes": [
+     "r4_lista_dos.png"
+    ],
+    "cambios": [],
+    "respira": true
+   }
+  },
+  {
+   "id": "lista_cuatro",
+   "fondo": "cafe",
+   "desde": 12.4,
    "hasta": 17.0,
    "entrada": 0.8,
    "salida": 0.8,
    "dani": {
     "imagenes": [
-     "r4_lista_dos.png",
      "r4_lista_cuatro.png"
     ],
-    "cambios": [
-     {
-      "t": 10.2,
-      "a": 1,
-      "dur": 0.9
-     },
-     {
-      "t": 13.2,
-      "a": 0,
-      "dur": 0.9
-     },
-     {
-      "t": 14.8,
-      "a": 1,
-      "dur": 0.9
-     }
-    ],
+    "cambios": [],
     "respira": true
    }
   },
@@ -76,24 +74,32 @@
    }
   },
   {
-   "id": "pausa",
+   "id": "pausa_amplia",
    "fondo": "cafe",
    "desde": 22.2,
+   "hasta": 26.6,
+   "entrada": 0.8,
+   "salida": 0.8,
+   "dani": {
+    "imagenes": [
+     "r4_pausa_amplia.png"
+    ],
+    "cambios": [],
+    "respira": true
+   }
+  },
+  {
+   "id": "pausa",
+   "fondo": "cafe",
+   "desde": 25.8,
    "hasta": 30.8,
    "entrada": 0.8,
    "salida": 0.8,
    "dani": {
     "imagenes": [
-     "r4_pausa_mira.png",
-     "r4_pausa_baja.png"
+     "r4_pausa.png"
     ],
-    "cambios": [
-     {
-      "t": 24.0,
-      "a": 1,
-      "dur": 1.3
-     }
-    ],
+    "cambios": [],
     "respira": true
    }
   },
@@ -115,7 +121,7 @@
  ],
  "frases": [
   {
-   "texto": "Me preguntan qué quiero.",
+   "texto": "Me preguntan qué quiero.",
    "desde": 0.9,
    "hasta": 4.8
   },
@@ -130,7 +136,7 @@
    "hasta": 12.6
   },
   {
-   "texto": "la que resuelve, la que sostiene.",
+   "texto": "la que resuelve, la que sostiene.",
    "desde": 13.0,
    "hasta": 16.4
   },
@@ -140,7 +146,7 @@
    "hasta": 22.4
   },
   {
-   "texto": "No es que me haya perdido.",
+   "texto": "No es que me haya perdido.",
    "desde": 26.6,
    "hasta": 30.4
   }
