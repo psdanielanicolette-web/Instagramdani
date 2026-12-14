@@ -372,18 +372,23 @@ def cmd_mezclar(a):
     v = r.cargar()
     total = float(r.cfg["duracion"])
     pista = np.zeros(int(total * SR), dtype=np.float32)
-    faltan = []
+    faltan, mudas = [], []
     for l in v["lineas"]:
         res = l.get("resultado")
         if not res or not (RAIZ / res["archivo"]).exists():
             faltan.append(l["n"])
             continue
         y, _ = librosa.load(str(RAIZ / res["archivo"]), sr=SR)
+        nivel = 20 * np.log10(np.sqrt(np.mean(y ** 2)) + 1e-9)
+        if nivel < -50:  # una frase en silencio es un error del corte, nunca algo que se mezcla
+            mudas.append(f"{l['n']} ({nivel:.0f} dB)")
         i = int((l["desde"] + ajuste(v, l, "retraso")) * SR)
         y = y[: max(len(pista) - i, 0)]
         pista[i:i + len(y)] += y
     if faltan:
         print(f"⚠ líneas sin voz: {faltan}")
+    if mudas:
+        sys.exit(f"✗ estas líneas están en silencio: {', '.join(mudas)}. Vuelve a cortarlas o generarlas antes de mezclar.")
     medidor = pyln.Meter(SR)
     pista = pyln.normalize.loudness(pista, medidor.integrated_loudness(pista), v["ajustes"]["lufs"])
     pico = np.abs(pista).max()
