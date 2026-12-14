@@ -411,3 +411,41 @@ export const PrimerPlanoPuerta: React.FC = () => (
     <rect x={0} y={ZONA_ESCENA - 4} width={W} height={34} fill={MADERA} {...L} />
   </svg>
 );
+
+// ===================== REEL 4 · IDENTIDAD (café de mañana) =====================
+
+// mesón del café: madera arriba, frente blanco con tablas verticales y una máquina de café
+const MesonCafe: React.FC<{ x: number; y: number; w: number }> = ({ x, y, w }) => (
+  <g>
+    <rect x={x} y={y} width={w} height={260} fill="#FBFAF7" {...L} />
+    <rect x={x - 10} y={y} width={w + 20} height={24} fill={MADERA} {...L} />
+    {[0.25, 0.5, 0.75].map((k) => (
+      <line key={k} x1={x + w * k} y1={y + 24} x2={x + w * k} y2={y + 260} {...L2} opacity={0.6} />
+    ))}
+    {/* máquina de café */}
+    <rect x={x + 30} y={y - 120} width={120} height={120} rx={8} fill="#fff" {...L} />
+    <rect x={x + 48} y={y - 100} width={84} height={30} rx={4} fill={TEXTIL} {...L2} />
+    <line x1={x + 90} y1={y - 70} x2={x + 90} y2={y - 46} {...L} />
+    <path d={`M ${x + 76} ${y} L ${x + 78} ${y - 26} L ${x + 102} ${y - 26} L ${x + 104} ${y} Z`} fill={ROSA} {...L2} />
+    {/* frasco de vidrio y tazas apiladas */}
+    <rect x={x + w - 130} y={y - 80} width={50} height={80} rx={10} fill="#F7F5F0" {...L2} />
+    <rect x={x + w - 134} y={y - 92} width={58} height={14} rx={4} fill={MADERA} {...L2} />
+    <path d={`M ${x + w - 60} ${y} L ${x + w - 58} ${y - 30} L ${x + w - 22} ${y - 30} L ${x + w - 20} ${y} Z`} fill={TEXTIL} {...L2} />
+    <path d={`M ${x + w - 58} ${y - 30} L ${x + w - 56} ${y - 58} L ${x + w - 24} ${y - 58} L ${x + w - 22} ${y - 30}`} fill="#fff" {...L2} />
+  </g>
+);
+
+// Café de mañana (todas las escenas): ventana grande con sol, cortina, repisa con tazas y planta,
+// lámpara colgante y mesón al fondo. La mesa con Dani y su amiga va encima.
+export const FondoCafeManana: React.FC = () => (
+  <Lienzo>
+    <PisoTablas y={1720} />
+    <Ventana x={660} y={830} w={360} h={560} />
+    <Sol vx={660} vy={830} vw={360} vh={560} pisoY={1720} largo={560} />
+    <Cortina x={600} y={806} w={110} h={620} fase={0.8} />
+    <Repisa x={90} y={1010} w={300} />
+    <MesonCafe x={60} y={1400} w={430} />
+    <LamparaColgante x={360} y={780} largo={110} />
+    <Planta x={985} y={1700} s={1.05} fase={1.4} maceta={ROSA} />
+  </Lienzo>
+);

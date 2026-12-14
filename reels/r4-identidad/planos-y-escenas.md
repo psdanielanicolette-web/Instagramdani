@@ -8,7 +8,7 @@
 **El contraste del eje en el montaje:** hay movimiento rápido mientras enumera (manos, teléfono, agenda) y quietud total en la pausa.
 
 ## 2. Guion en frases cortas
-> ⚠️ **El guion de esta sección quedó REEMPLAZADO** por la versión validada con Teo: ver `guiones/reels-2-3-4-validados.md` (texto y división en pantallas). Los planos, gestos e imágenes de abajo siguen vigentes.
+> ⚠️ **El guion de esta sección quedó REEMPLAZADO** por la versión validada con Teo: ver `guiones/reels-2-3-4-validados.md` (texto y división en pantallas; **versión del 14-12**). Los planos, gestos e imágenes de abajo siguen vigentes.
 
 
 | # | Frase en pantalla | Fuente (hoja) |
@@ -35,7 +35,7 @@
 | **4 · Respiro · la pausa** | 22–26 s | (sin texto) | Primer plano: la amiga espera con una sonrisa suave; Dani se queda en silencio y baja la mirada a su taza | Plano fijo, deriva mínima | Lo único que se mueve es el vapor | Corte seco |
 | **5 · La pregunta que queda** | 26–31 s | 7 | Primer plano de Dani: la mirada en la taza, la boca a punto de decir algo y no dice | Sube lento al rostro | Vapor · polvo | — |
 | **6 · Mundo interno** | 31–37 s | 8 | Dani mira por la ventana, la taza entre las manos; la amiga presente en el borde del cuadro | Se queda en el rostro · la luz baja ≈10 % | Polvo en el haz · vapor | Fundido a crema |
-| **Cierre** | 37–44 s | Cierre | — | Crema + espiral | Punto que late | — |
+| **Cierre** | ≈34–42 s | Cierre en borgoña sobre el plano 6 + tarjeta rosada | — | Sin espiral (decisión vigente) | — | — |
 
 Sincronías: "con la lista de todos" entra **mientras cuenta con los dedos**. "menos la mía" entra cuando sus manos se detienen.
 

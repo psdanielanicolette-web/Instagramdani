@@ -22,11 +22,16 @@
 **Palabras descartadas (no usar):** "rara", "ingrata", "desconectada", "extraña", "todavía no tiene nombre", "aún no he mirado", "entender", "mirar hacia adentro", "conectar con".
 > En el Reel 3, este cierre reemplaza la fórmula homologada "…todavía no tiene nombre".
 
-## Reel 4 · Identidad
-**Gancho:** Me preguntan qué quiero yo. Y respondo con la lista de lo que tengo que hacer para cumplir.
-**Desarrollo:** No es que no sepa responder. Respondo rápido — con la lista de todos, menos la mía.
-**Cierre que abre:** Quizá no es que no sepa qué quiero. Quizá hay un espacio entre eso que quiero y yo — y ese espacio todavía no tiene nombre.
-**Voz en off:** "Me preguntan qué quiero yo, y respondo con la lista de lo que tengo que hacer para cumplir. No es que no sepa responder: respondo rápido, con la lista de todos menos la mía. Quizá no es que no sepa qué quiero. Quizá hay un espacio entre eso que quiero y yo — y ese espacio todavía no tiene nombre."
+## Reel 4 · Identidad · ✏️ versión validada con Teo y Daniela (14-12-2026)
+*Reemplaza la versión del 20-11. Se reestructuró desde el sentido del pilar: ella se identifica con lo que tiene que hacer y vive una vida desvivida, en automático (Arciero). No es una crisis de "no sé quién soy": lo suyo sigue ahí, en su manera de vivir.*
+
+**Gancho:** Me preguntan qué quiero. Y respondo con lo que tengo que hacer.
+**Desarrollo:** Soy la que cumple, la que resuelve, la que sostiene. Entre tanto hacer, ya no sé dónde estoy yo.
+**Cierre que abre:** No es que me haya perdido. Quizá hay un espacio entre eso que quiero y yo.
+**Firma:** tarjeta rosada de la marca ("A veces el camino comienza mirando hacia adentro." + @miradainterna.cl).
+**Voz en off:** "Me preguntan qué quiero, y respondo con lo que tengo que hacer. Soy la que cumple, la que resuelve, la que sostiene. Entre tanto hacer, ya no sé dónde estoy yo. No es que me haya perdido. Quizá hay un espacio entre eso que quiero y yo."
+
+**Por qué estas palabras (Teo):** caída en Heidegger (vivir absorbida en los quehaceres), y en Ricœur el personaje que cumple (*idem*) tapa al sí mismo que elige (*ipse*). "Soy la que cumple…" no es un rasgo de personalidad: la frase siguiente lo vuelve experiencia ("ya no sé dónde estoy yo"). "No es que me haya perdido" descarta la idea de un yo perdido que hay que encontrar. **Prohibido:** reencuéntrate, tu verdadero yo, reinventarte, propósito, conectar con lo que quieres.
 
 > La **voz en off** queda como texto de referencia, por ejemplo para el caption. Los Reels se publican sin audio (maestro, sección 13).
 
@@ -68,21 +73,19 @@ Hay una frase por pantalla, de 8 palabras como máximo. El texto validado **no c
 
 Espacio duro en "me siento", "A veces" y "de mí." para que no queden palabras solas en una línea.
 
-### Reel 4 · Identidad (≈45 s)
-| # | Pantalla | Plano |
-|---|---|---|
-| 1 | Me preguntan qué quiero yo. | 1 · El café |
-| 2 | Y respondo con la lista | 2 · Cuenta con los dedos |
-| 3 | de lo que tengo que hacer para cumplir. | 2 |
-| 4 | No es que no sepa responder. | 3 · Lo de todos |
-| 5 | Respondo rápido, | 3 |
-| 6 | con la lista de todos, menos la mía. | 3 (las manos se detienen) |
-| — | (respiro: la pausa) | 4 · La pausa |
-| 7 | Quizá no es que no sepa qué quiero. | 5 · La pregunta que queda |
-| — | (mundo interno, sin texto nuevo) | 6 · Mundo interno |
-| Cierre (borgoña) | Quizá hay un espacio entre eso que quiero y yo. | 6 (sin espiral, sobre la última escena) |
-| Firma | Tarjeta rosada: "A veces el camino comienza mirando hacia adentro." + @miradainterna.cl | Últimos ≈3,4 s |
+### Reel 4 · Identidad (≈42 s) · versión 14-12
+| # | Pantalla | Plano | Sincronía |
+|---|---|---|---|
+| 1 | Me preguntan qué quiero. | 1 · El café | La amiga termina de preguntar |
+| 2 | Y respondo con lo que tengo que hacer. | 2 · Cuenta con los dedos | Responde rápido |
+| 3 | Soy la que cumple, | 2 | Primer dedo |
+| 4 | la que resuelve, la que sostiene. | 2 | Un dedo por cada "la que" |
+| 5 | Entre tanto hacer, ya no sé dónde estoy yo. | 3 · Lo de todos | En "dónde estoy yo" la mano se detiene |
+| — | (respiro: la pausa) | 4 · La pausa | Baja la mirada a la taza |
+| 6 | No es que me haya perdido. | 5 · La pregunta que queda | Rostro sereno, sin culpa |
+| Cierre (borgoña) | Quizá hay un espacio entre eso que quiero y yo. | 6 · Mundo interno (sin espiral, sobre la última escena) | Mira por la ventana; la luz baja |
+| Firma | Tarjeta rosada: "A veces el camino comienza mirando hacia adentro." + @miradainterna.cl | Últimos ≈3,4 s | — |
 
-⚠️ El Reel 4 tiene 10 pantallas más el cierre, así que queda en el límite de 45 s. Si se pasa, las pantallas 2 y 3 bajan a 2,5 s cada una.
+Cada pantalla tiene 8 palabras como máximo. "Soy la que cumple, la que resuelve, la que sostiene" va en dos pantallas para calzar con el gesto de contar.
 
-**Cierre del Reel 4 · DEFINIDO por Daniela (14-12).** El cierre en borgoña es **"Quizá hay un espacio entre eso que quiero y yo."**, texto ya validado con Teo en el guion reformulado; solo se corta antes de "y ese espacio todavía no tiene nombre" (frase descartada el 12-12). Sin espiral: la frase entra sobre la última escena y después viene la tarjeta de firma rosada. Las opciones A, B y C del 13-12 quedan descartadas. Avisar a Teo del corte.
+**Cierre del Reel 4 · DEFINIDO por Daniela (14-12) y confirmado con el guion nuevo.** El cierre en borgoña es **"Quizá hay un espacio entre eso que quiero y yo."**, texto ya validado con Teo en el guion reformulado; solo se corta antes de "y ese espacio todavía no tiene nombre" (frase descartada el 12-12). Sin espiral: la frase entra sobre la última escena y después viene la tarjeta de firma rosada. Las opciones A, B y C del 13-12 quedan descartadas. ✔️ Teo validó el corte junto con el guion nuevo (14-12).
