@@ -119,14 +119,30 @@
    "pantalla": "Quizá hay un espacio entre eso que quiero y yo.",
    "dice": "Quizá hay un espacio entre eso que quiero y yo.",
    "desde": 33.2,
-   "limite": 36.85,
+   "limite": 37.65,
    "velocidad": 1.0,
    "intensidad": null,
    "retraso": null,
    "toma": null,
    "aprobada": false,
    "cierre": true,
-   "resultado": null
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P10-reel4-identidad/voz/l07.wav",
+    "duracion": 4.28,
+    "acelerado": 1.056,
+    "parecido": 0.9,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P10-reel4-identidad/voz/l07_grabada.wav",
+      "oido": "quizás hay un espacio entre lo que quiero y yo.",
+      "parecido": 0.9,
+      "dur": 4.54
+     }
+    ],
+    "avisos": []
+   }
   }
  ]
 }
