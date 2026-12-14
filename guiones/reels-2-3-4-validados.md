@@ -48,8 +48,10 @@ Hay una frase por pantalla, de 8 palabras como máximo. El texto validado **no c
 | — | (respiro: la taza se llena) | 5 · Inserto |
 | 7 | pero no estoy. | 6 · La cámara se aleja |
 | 8 | Quizá no necesito descansar más. | 7 · Ventana (mundo interno) |
-| 9 | Quizá esto que cargo tiene otra forma, | 7 |
-| Cierre (borgoña) | y todavía no tiene nombre. | Espiral |
+| Cierre (borgoña) | Quizá esto que cargo tiene otra forma. | 7 (sin espiral, sobre la última escena) |
+| Firma | Cierre de marca con espiral (6,8 s) | Desde 40,0 s · total 46,8 s |
+
+**Cierre del Reel 2 (15-12).** Igual que en el Reel 4: el cierre en borgoña es la frase ya validada "Quizá esto que cargo tiene otra forma.", cortada antes de "y todavía no tiene nombre" (frase descartada el 12-12). Pendiente: que Daniela lo confirme y avisar a Teo del corte.
 
 ### Reel 3 · Soledad (42 s · guion final 12-12-2026)
 | # | Pantalla | Desde | Hasta | Escena |

@@ -115,6 +115,35 @@
       }
     ]
   },
+  "comedor": {
+    "base": "comedor_base.png",
+    "vivos": [
+      {
+        "tipo": "cortina",
+        "png": "comedor_cortina.png",
+        "x": 661,
+        "y": 815,
+        "w": 178,
+        "h": 481
+      },
+      {
+        "tipo": "planta",
+        "png": "comedor_planta.png",
+        "x": 464,
+        "y": 775,
+        "w": 528,
+        "h": 590
+      },
+      {
+        "tipo": "sol",
+        "png": "comedor_sol.png",
+        "x": 0,
+        "y": 712,
+        "w": 1080,
+        "h": 876
+      }
+    ]
+  },
   "ventana": {
     "base": "ventana_base.png",
     "vivos": [
