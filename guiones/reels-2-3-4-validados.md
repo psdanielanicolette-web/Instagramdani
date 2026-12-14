@@ -77,13 +77,10 @@ Espacio duro en "me siento", "A veces" y "de mí." para que no queden palabras s
 | 6 | con la lista de todos, menos la mía. | 3 (las manos se detienen) |
 | — | (respiro: la pausa) | 4 · La pausa |
 | 7 | Quizá no es que no sepa qué quiero. | 5 · La pregunta que queda |
-| 8 | Quizá hay un espacio | 6 · Mundo interno |
-| 9 | entre eso que quiero y yo — | 6 |
-| Cierre (borgoña) | y ese espacio todavía no tiene nombre. | Espiral |
+| — | (mundo interno, sin texto nuevo) | 6 · Mundo interno |
+| Cierre (borgoña) | Quizá hay un espacio entre eso que quiero y yo. | 6 (sin espiral, sobre la última escena) |
+| Firma | Tarjeta rosada: "A veces el camino comienza mirando hacia adentro." + @miradainterna.cl | Últimos ≈3,4 s |
 
 ⚠️ El Reel 4 tiene 10 pantallas más el cierre, así que queda en el límite de 45 s. Si se pasa, las pantallas 2 y 3 bajan a 2,5 s cada una.
 
-**Cierre del Reel 4 · PENDIENTE TEO (13-12).** "todavía no tiene nombre" quedó en la lista de palabras descartadas (12-12) y el cierre va sin espiral, sobre la última escena, seguido de la tarjeta de firma rosada (visto bueno de Daniela). Se mantienen las pantallas 7 y 8 ("Quizá no es que no sepa qué quiero." / "Quizá hay un espacio entre eso que quiero y yo,"); el cierre en borgoña se elige entre:
-- **A.** "y en ese espacio también estoy yo." (7 palabras)
-- **B.** "y ese espacio también me pertenece." (6 palabras)
-- **C.** "y en esa pausa, algo mío aparece." (7 palabras)
+**Cierre del Reel 4 · DEFINIDO por Daniela (14-12).** El cierre en borgoña es **"Quizá hay un espacio entre eso que quiero y yo."**, texto ya validado con Teo en el guion reformulado; solo se corta antes de "y ese espacio todavía no tiene nombre" (frase descartada el 12-12). Sin espiral: la frase entra sobre la última escena y después viene la tarjeta de firma rosada. Las opciones A, B y C del 13-12 quedan descartadas. Avisar a Teo del corte.

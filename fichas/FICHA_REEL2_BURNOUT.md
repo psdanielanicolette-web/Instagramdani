@@ -38,6 +38,7 @@
 | 39,4–45 | Cierre | **y todavía no tiene nombre.** (borgoña) | Quieta | Casi quieta | Cortina, vapor |
 
 ## Pendientes
+- Cierre con la tarjeta de firma rosada al final (decisión del 14-12: va en los 4 Reels).
 1. **Voz en off** de Daniela: al llegar se sincronizan las frases con su lectura.
 2. **Párpados pesados** en la ventana: falta la imagen 5B de Flow (llegó pegada en el chat, no como archivo).
 3. **Cortina:** en algunas escenas arrastra un trozo del marco de la ventana al moverse; se corrige separando mejor esa capa.
