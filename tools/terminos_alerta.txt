@@ -1,0 +1,85 @@
+# Términos de alerta para el lint de Teo
+# Formato:  expresión regular | motivo   (separador: espacio, barra, espacio)
+# No hace falta poner tildes: el lint las ignora.
+# Agrega términos nuevos cuando Daniela detecte un patrón que se repite.
+
+[stimmung-gestion]
+gestion(ar|a|o)? (de )?(tus |las |la )?emocion | Stimmung no es gestionable (regla 1)
+regula(r|cion) emocional | Lenguaje de regulación; Stimmung es apertura, no variable a controlar
+control(ar|a)? (tu |la )?ansiedad | La ansiedad no se controla: se comprende
+manejar? (tu |la )?ansiedad | Lenguaje de manejo/gestión
+inteligencia emocional | Marco ajeno al modelo
+
+[personalidad]
+personalidad ansiosa | Posición frente al mundo ≠ perfil de personalidad (regla 2)
+tipo de personalidad | Posición frente al mundo ≠ perfil de personalidad (regla 2)
+\beres (una persona )?(ansiosa|insegura|dependiente)\b | Esencializa; describe posición como rasgo fijo
+
+[transformacion-tcc]
+cambia(r)? tus pensamientos | Transformación ≠ reestructuración cognitiva (regla 3)
+reestructura | Lenguaje TCC (regla 3)
+creencias? limitantes? | Lenguaje coaching (reglas 3 y 7)
+nuevos habitos|cambiar? (tus )?habitos | Transformación ≠ cambio de hábitos (regla 3)
+pensamientos? (catastrofic|negativ|automatic|irracional|distorsion) | Lenguaje TCC (regla 5)
+distorsion(es)? cognitiva | Lenguaje TCC (regla 5)
+sesgo cognitivo | Lenguaje TCC (regla 5)
+
+[wellness-cuerpo]
+escucha(r)? (a )?tu cuerpo | Cuerpo vivido ≠ wellness (regla 4)
+conecta(r)? con tu cuerpo | Riesgo wellness (regla 4)
+tu cuerpo te habla | Riesgo wellness (regla 4)
+autocuidado | Riesgo wellness; revisar si traiciona "conócete para que te cuides"
+
+[sintoma-eliminar]
+elimina(r)? (la |tu )?ansiedad | Síntoma como disfunción a eliminar (regla 6)
+(adios|chao) a (la |tu )?ansiedad | Promesa de eliminación (regla 6)
+(supera|vence|derrota|combate|lucha contra)(r)? (la |tu )?ansiedad | La ansiedad no es enemigo (regla 6)
+cura(r)? (la |tu )?ansiedad | Promesa de cura
+sin ansiedad | Revisar: ¿promete eliminación o habla de vivir sin ser detenida?
+en \d+ (pasos|dias|semanas) | Promesa de resultado rápido
+tips? para | Formato receta, incompatible con el modelo
+trucos? para | Formato receta
+
+[mindfulness-coaching-positiva]
+mindfulness|atencion plena | Mezcla con mindfulness (regla 7)
+respira(cion)? (profund|consciente) | Técnica mindfulness (regla 7)
+aqui y ahora | Lenguaje mindfulness (regla 7)
+vibra(s|cion)? | Lenguaje wellness
+energia (positiva|negativa) | Lenguaje wellness
+mejor version de ti | Lenguaje coaching (regla 7)
+sal(ir|ga)? de tu zona de confort | Lenguaje coaching (regla 7)
+empodera | Lenguaje coaching (regla 7)
+manifesta | Lenguaje new age
+pensamiento positivo|se positiv | Psicología positiva (regla 7)
+gratitud | Revisar: riesgo de psicología positiva
+resiliencia | Revisar: término de psicología positiva
+toxic[oa] | Lenguaje de redes; etiqueta, no comprensión
+
+[significado]
+significado irreductible|irreductible | El significado ES reductible a la experiencia vivida (regla 8)
+dale (un )?(nuevo )?significado|resignifica | Revisar: la terapia no construye significados externos
+
+[diagnostico]
+\b(tienes|tiene|sufre[sn]?) (de )?(tag|toc|tept|depresion|trastorno|ansiedad generalizada) | Diagnóstico (regla 9)
+trastorno | Categoría clínica; la mujer del Nicho 1 no se reconoce en etiquetas
+
+[descartadas-daniela]
+todavia no tiene nombre | Descartada por Daniela (12-12). No usar en cierres
+(aun|todavia) no he mirado | Descartada por Daniela (12-12)
+\b(rara|extrana|ingrata|desconectada)\b | Palabra descartada en Reel 3 (12-12): etiqueta a la mujer
+\bentender\b | Descartada en cierres de Reel (12-12); en otros formatos, revisar
+mirar hacia adentro | Descartada en guiones (es parte de la firma, que es otra cosa)
+conecta(r)? con|conecta contigo | Lenguaje de bienestar genérico
+
+[nuevo-yo]
+reencuentra|reencontrarte | Identidad no es un nuevo yo
+(tu )?verdadero yo | Identidad no es un nuevo yo
+reinventa | Identidad: nunca una reinvención
+nuevo yo | Identidad: nunca un nuevo yo
+proposito | Identidad no es falta de propósito
+\bsana(r)?\b | "Sanar" como promesa está prohibido
+tu puedes | Lenguaje motivacional
+#fenomenologia | Hashtag retirado (no nombrar el modelo)
+
+[nombrar-el-modelo]
+heidegger|ricoeur|merleau|arciero|guidano|dasein|stimmung|fenomenolog | No citar autores ni nombres del modelo en piezas públicas (salvo Nicho 2 autorizado)

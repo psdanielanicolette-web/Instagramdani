@@ -10,7 +10,7 @@ Uso: `/reel <N> [eje]` (por ejemplo `/reel 4 identidad`). Todo en español.
 Antes de empezar lee `CLAUDE.md` (reglas de marca, pilares, movimiento, encuadre para historias y tarjeta de firma). Para cualquier decisión de cámara o ritmo usa la skill **director-movimiento**.
 
 ## Paradas obligatorias (no se saltan)
-1. **Guion:** solo texto validado en `guiones/reels-2-3-4-validados.md` (Daniela y Teo). Si el cierre usa palabras descartadas o no está validado, propón opciones y espera.
+1. **Guion:** solo texto validado en `guiones/reels-2-3-4-validados.md` o en un `flujo/*/05-final.md` con "ESTADO: aprobado por Daniela" (Daniela y Teo). Si el cierre usa palabras descartadas o no está validado, propón opciones, pásalas por el agente **teo** y espera.
 2. **Poses de Canva:** muestra la hoja de poses y espera a que Daniela elija.
 3. **Hoja de contacto:** muéstrala y espera la aprobación antes de `--render`.
 

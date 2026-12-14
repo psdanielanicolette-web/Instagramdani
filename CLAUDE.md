@@ -12,6 +12,14 @@ Responde siempre en **español**.
 
 Si un pedido contradice esto, avisa antes de producir. Las frases de cierre siempre pasan por Teo.
 
+## Equipo de agentes (decisión del 14-12)
+Flujo obligatorio: **Marco** (estrategia) → **Teo** (validación fenomenológica) → **Claudio** (producción) → **Teo** (validación del guion) → **Daniela** aprueba.
+- Agentes en `.claude/agents/`: `marco`, `teo`, `claudio`.
+- Comandos: `/pieza <formato> <eje>` (flujo completo, deja todo en `flujo/<fecha>-<formato>-<eje>/`), `/validar <archivo>` (Teo revisa cualquier texto), `/responder-teo` (Daniela responde las dudas de Teo y quedan en su memoria).
+- Base del equipo: `docs/equipo/` (estado de la espiral y la fase, modelo, aprendizajes de Daniela, preguntas pendientes). **`aprendizajes-daniela.md` manda sobre cualquier otra formulación.**
+- Lint de lenguaje: `python3 tools/lint_lenguaje.py <archivo>` (términos en `tools/terminos_alerta.txt`). Solo alerta: decide Teo.
+- **Cualquier texto destinado a publicarse (guion, cierre, caption, portada, bio, correo) pasa por el agente `teo` antes de darse por listo.** La firma de marca la valida Daniela, no Teo.
+
 ## Los 4 pilares (filtro obligatorio)
 - **Ansiedad:** tonalidad afectiva, una posición que la experiencia fáctica revela. Se entra por "¿qué estaba pasando cuando apareció?". NO es una señal corporal que escuchar, ni algo fisiológico, ni algo que se gestione.
 - **Burnout:** funcionar sin habitarse. No es exceso de trabajo y no se proponen soluciones.
