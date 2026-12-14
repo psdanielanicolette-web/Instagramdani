@@ -65,28 +65,21 @@ Instrucciones para grabar: `guiones/GRABAR_VOZ_EN_OFF.md`.
 
 ---
 
-## Reel 4 · Identidad · el cierre está pendiente de Teo
-*(todavía no tiene video; ≈40 s de voz)*
+## Reel 4 · Identidad · guion nuevo (14-12) · listo para grabar
+*(el video está en producción; ≈30 s de voz · tiempos en `reels/r4-identidad/reel.json`)*
 
-> Me preguntan qué quiero yo.
-> Y respondo con la lista
-> de lo que tengo que hacer para cumplir.
->
-> No es que no sepa responder.
-> Respondo rápido,
-> con la lista de todos, menos la mía.
+> Me preguntan qué quiero.
+> Y respondo con lo que tengo que hacer.
+> Soy la que cumple,
+> la que resuelve, la que sostiene.
+> Entre tanto hacer, ya no sé dónde estoy yo.
 >
 > **[pausa larga]**
 >
-> Quizá no es que no sepa qué quiero.
-> Quizá hay un espacio
-> entre eso que quiero y yo,
-> *(cierre: Teo elige una de estas tres)*
-> **A.** y en ese espacio también estoy yo.
-> **B.** y ese espacio también me pertenece.
-> **C.** y en esa pausa, algo mío aparece.
+> No es que me haya perdido.
+> Quizá hay un espacio entre eso que quiero y yo.
 
-Si quieres adelantar, graba las tres opciones del cierre seguidas, con una pausa entre cada una, y yo uso la que elija Teo.
+La última frase tiene menos de 4 segundos antes de la tarjeta final: dila sin alargarla.
 
 ---
 

@@ -1,6 +1,6 @@
 {
  "reel": "reel4_identidad",
- "modo": "clon",
+ "modo": "grabacion",
  "muestra": "assets/voz/muestra_daniela.wav",
  "ajustes": {
   "intensidad": 0.4,
@@ -24,7 +24,24 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": {
+    "toma": 1,
+    "archivo": "salida/P10-reel4-identidad/voz/l01.wav",
+    "duracion": 1.92,
+    "acelerado": 1.0,
+    "parecido": 1.0,
+    "tomas": [
+     {
+      "toma": 1,
+      "archivo": "salida/P10-reel4-identidad/voz/l01_grabada.wav",
+      "oido": "Me preguntan qué quiero",
+      "parecido": 1.0,
+      "dur": 1.92
+     }
+    ],
+    "avisos": []
+   }
   },
   {
    "n": 2,
@@ -37,7 +54,8 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": null
   },
   {
    "n": 3,
@@ -50,7 +68,8 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": null
   },
   {
    "n": 4,
@@ -63,7 +82,8 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": null
   },
   {
    "n": 5,
@@ -76,7 +96,8 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": null
   },
   {
    "n": 6,
@@ -89,7 +110,8 @@
    "intensidad": null,
    "retraso": null,
    "toma": null,
-   "aprobada": false
+   "aprobada": false,
+   "resultado": null
   },
   {
    "n": 7,
@@ -103,7 +125,8 @@
    "retraso": null,
    "toma": null,
    "aprobada": false,
-   "cierre": true
+   "cierre": true,
+   "resultado": null
   }
  ]
 }
