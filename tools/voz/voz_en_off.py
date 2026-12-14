@@ -349,7 +349,10 @@ def cmd_grabacion(a):
         if j < len(palabras):
             fin_t = min(fin_t, palabras[j][1] - 0.02)
         corte = r.vozdir / f"l{l['n']:02d}_grabada.wav"
-        ff("-i", limpia, "-ss", f"{ini:.3f}", "-to", f"{fin_t:.3f}", "-af", "afade=t=out:st=%.3f:d=0.08" % (fin_t - ini - 0.08), corte)
+        # -ss/-t antes de -i: el corte empieza en 0 y el fundido final cae al final del corte
+        # (con -ss después de -i el filtro ve el tiempo de la grabación entera y silencia la frase)
+        ff("-ss", f"{ini:.3f}", "-t", f"{fin_t - ini:.3f}", "-i", limpia,
+           "-af", "afade=t=out:st=%.3f:d=0.08" % (fin_t - ini - 0.08), corte)
         cand = [{"toma": 1, "archivo": rel(corte), "oido": " ".join(w for w, _, _ in palabras[i:j]),
                  "parecido": round(mejor[0], 2), "dur": round(fin_t - ini, 2)}]
         print(f"[{l['n']}] {ini:.2f}→{fin_t:.2f} s · {mejor[0]:.0%} · «{cand[0]['oido']}»")
