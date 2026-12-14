@@ -152,7 +152,8 @@ def cmd_preparar(a):
         frases.append(dict(cfg["cierre"], cierre=True))
     fin = cfg.get("firma", {}).get("desde", cfg["duracion"])
     previa = json.loads(r.tabla.read_text()) if r.tabla.exists() else None
-    viejas = {l["pantalla"]: l for l in (previa or {}).get("lineas", [])}
+    clave = lambda t: " ".join(normal(t))  # un salto de línea o un espacio duro no cambia la frase
+    viejas = {clave(l["pantalla"]): l for l in (previa or {}).get("lineas", [])}
 
     lineas = []
     for i, f in enumerate(frases):
@@ -173,7 +174,7 @@ def cmd_preparar(a):
         }
         if f.get("cierre"):
             nueva["cierre"] = True
-        vieja = viejas.get(f["texto"])
+        vieja = viejas.get(clave(f["texto"]))
         if vieja:  # se conserva lo editado a mano; los tiempos vienen siempre del reel.json
             for k in ("dice", "velocidad", "intensidad", "retraso", "toma", "aprobada", "resultado"):
                 if k in vieja:

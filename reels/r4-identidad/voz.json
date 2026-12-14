@@ -16,7 +16,7 @@
   {
    "n": 1,
    "escena": "cafe",
-   "pantalla": "Me preguntan qué quiero.",
+   "pantalla": "Me preguntan qué quiero.",
    "dice": "Me preguntan qué quiero.",
    "desde": 0.9,
    "limite": 5.25,
@@ -45,7 +45,7 @@
   },
   {
    "n": 2,
-   "escena": "lista",
+   "escena": "lista_dos",
    "pantalla": "Y respondo con lo que tengo que hacer.",
    "dice": "Y respondo con lo que tengo que hacer.",
    "desde": 5.4,
@@ -59,7 +59,7 @@
   },
   {
    "n": 3,
-   "escena": "lista",
+   "escena": "lista_dos",
    "pantalla": "Soy la que cumple,",
    "dice": "Soy la que cumple,",
    "desde": 10.1,
@@ -73,8 +73,8 @@
   },
   {
    "n": 4,
-   "escena": "lista",
-   "pantalla": "la que resuelve, la que sostiene.",
+   "escena": "lista_cuatro",
+   "pantalla": "la que resuelve, la que sostiene.",
    "dice": "la que resuelve, la que sostiene.",
    "desde": 13.0,
    "limite": 16.85,
@@ -102,7 +102,7 @@
   {
    "n": 6,
    "escena": "pausa",
-   "pantalla": "No es que me haya perdido.",
+   "pantalla": "No es que me haya perdido.",
    "dice": "No es que me haya perdido.",
    "desde": 26.6,
    "limite": 30.85,
