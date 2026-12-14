@@ -85,25 +85,7 @@
    "retraso": null,
    "toma": null,
    "aprobada": false,
-   "resultado": {
-    "toma": 1,
-    "archivo": "salida/P04-reel2-burnout/voz/l03.wav",
-    "duracion": 2.22,
-    "acelerado": 1.0,
-    "parecido": 0.67,
-    "tomas": [
-     {
-      "toma": 1,
-      "archivo": "salida/P04-reel2-burnout/voz/l03_grabada.wav",
-      "oido": "y desperté igual de",
-      "parecido": 0.67,
-      "dur": 2.22
-     }
-    ],
-    "avisos": [
-     "dijo «y desperté igual de»: escucha la toma o genera más"
-    ]
-   }
+   "resultado": null
   },
   {
    "n": 4,
