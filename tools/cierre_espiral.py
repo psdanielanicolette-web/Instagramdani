@@ -13,6 +13,7 @@ Cada opción es un tramo de ≈10,5 s: el final del Reel 1 (32,0-35,2 s), el fun
 la tarjeta, con una sincronía distinta entre la frase y la espiral.
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -24,9 +25,9 @@ from PIL import Image
 RAIZ = Path(__file__).resolve().parent.parent
 REEL1 = RAIZ / "assets" / "referencias" / "reel1_v11.mp4"
 W, H, FPS = 1080, 1920, 30
-ROSADO = np.array([0xF4, 0xD5, 0xDC], np.float32)
+ROSADO = np.array(list(bytes.fromhex(os.environ.get("FONDO", "F4D5DC").lstrip("#"))), np.float32)
 PAPEL = np.array([243, 233, 223], np.float32)   # fondo crema del cierre del Reel 1
-OPACIDAD = 0.8                                  # 20 % más transparente que en el Reel 1
+OPACIDAD = float(os.environ.get("OPACIDAD", 0.8))  # 0,8 = 20 % más transparente que en el Reel 1
 PUNTO = (538, 964)                              # centro de la espiral en el Reel 1
 Y0 = 560                                        # sobre esto está la frase del Reel 1: no se usa
 T0 = 3.5                                        # inicio de la tarjeta dentro del tramo
@@ -186,7 +187,7 @@ def main():
     sentido = 1 if d > 0 else -1  # cv2 gira en sentido antihorario con ángulo positivo
     tail = leer_video(32.0, T0 + 0.1)
     for op in ops:
-        render(op, capas_dir, out / f"cierre_firma_opcion_{op}_{OPCIONES[op]['nombre']}.mp4", seq, punto, tail, sentido)
+        render(op, capas_dir, out / f"cierre_firma_opcion_{op}_{OPCIONES[op]['nombre']}{os.environ.get('SUFIJO', '')}.mp4", seq, punto, tail, sentido)
 
 
 if __name__ == "__main__":
