@@ -4,29 +4,29 @@
  "nombre": "reel2_burnout",
  "salida": "salida/P04-reel2-burnout",
  "carpeta_dani": "r2",
- "duracion": 46.8,
+ "duracion": 40.07,
  "fundido": 0.8,
  "velo": {
   "apagon": [
-   5.9,
-   6.4,
-   7.0
+   4.23,
+   4.48,
+   4.83
   ],
   "interno": [
-   33.4,
-   35.4
+   25.34,
+   27.34
   ],
   "cierre": [
-   35.8,
-   37.2
+   28.17,
+   29.58
   ]
  },
  "escenas": [
   {
    "id": "cama",
    "fondo": "cama",
-   "desde": 0,
-   "hasta": 13.2,
+   "desde": 0.0,
+   "hasta": 11.04,
    "entrada": 0,
    "salida": 0.8,
    "dani": {
@@ -37,12 +37,12 @@
     ],
     "cambios": [
      {
-      "t": 7.6,
+      "t": 5.35,
       "a": 1,
       "dur": 1.2
      },
      {
-      "t": 9.3,
+      "t": 6.85,
       "a": 2,
       "dur": 1.2
      }
@@ -54,19 +54,19 @@
    },
    "camara": [
     {
-     "t": 0,
+     "t": 0.0,
      "x": 540,
      "y": 1500,
      "z": 1.0
     },
     {
-     "t": 6.4,
+     "t": 4.48,
      "x": 560,
      "y": 1500,
      "z": 1.04
     },
     {
-     "t": 12.8,
+     "t": 10.64,
      "x": 640,
      "y": 1460,
      "z": 1.1
@@ -88,8 +88,8 @@
   {
    "id": "borde",
    "fondo": "borde",
-   "desde": 12.4,
-   "hasta": 20.0,
+   "desde": 10.24,
+   "hasta": 16.92,
    "entrada": 0.8,
    "salida": 0.8,
    "dani": {
@@ -99,7 +99,7 @@
     ],
     "cambios": [
      {
-      "t": 16.4,
+      "t": 13.68,
       "a": 1,
       "dur": 1.4
      }
@@ -111,13 +111,13 @@
    },
    "camara": [
     {
-     "t": 12.4,
+     "t": 10.28,
      "x": 520,
      "y": 1600,
      "z": 1.02
     },
     {
-     "t": 19.6,
+     "t": 16.52,
      "x": 470,
      "y": 1660,
      "z": 1.09
@@ -130,8 +130,8 @@
   {
    "id": "cocina",
    "fondo": "cocina",
-   "desde": 19.2,
-   "hasta": 25.2,
+   "desde": 16.12,
+   "hasta": 19.64,
    "entrada": 0.8,
    "salida": 0.8,
    "dani": {
@@ -141,12 +141,12 @@
     ],
     "cambios": [
      {
-      "t": 20.2,
+      "t": 16.85,
       "a": 1,
       "dur": 0.9
      },
      {
-      "t": 22.5,
+      "t": 18.0,
       "a": 0,
       "dur": 0.9
      }
@@ -158,13 +158,13 @@
    },
    "camara": [
     {
-     "t": 19.2,
+     "t": 16.22,
      "x": 540,
      "y": 1600,
      "z": 1.0
     },
     {
-     "t": 24.8,
+     "t": 19.24,
      "x": 700,
      "y": 1600,
      "z": 1.06
@@ -184,8 +184,8 @@
   {
    "id": "taza",
    "fondo": "cocina",
-   "desde": 24.4,
-   "hasta": 28.4,
+   "desde": 18.84,
+   "hasta": 22.67,
    "entrada": 0.8,
    "salida": 0.8,
    "dani": {
@@ -200,13 +200,13 @@
    },
    "camara": [
     {
-     "t": 24.4,
+     "t": 18.95,
      "x": 781,
      "y": 1600,
      "z": 1.1
     },
     {
-     "t": 28.0,
+     "t": 22.27,
      "x": 781,
      "y": 1600,
      "z": 1.13
@@ -226,8 +226,8 @@
   {
    "id": "amplia",
    "fondo": "amplia",
-   "desde": 27.6,
-   "hasta": 33.4,
+   "desde": 21.87,
+   "hasta": 25.39,
    "entrada": 0.8,
    "salida": 0.8,
    "dani": {
@@ -242,13 +242,13 @@
    },
    "camara": [
     {
-     "t": 27.6,
+     "t": 21.89,
      "x": 420,
      "y": 1500,
      "z": 1.1
     },
     {
-     "t": 33.0,
+     "t": 24.99,
      "x": 540,
      "y": 1500,
      "z": 1.0
@@ -268,8 +268,8 @@
   {
    "id": "ventana",
    "fondo": "ventana",
-   "desde": 32.6,
-   "hasta": 45.0,
+   "desde": 24.59,
+   "hasta": 38.26,
    "entrada": 0.8,
    "salida": 0,
    "dani": {
@@ -284,19 +284,19 @@
    },
    "camara": [
     {
-     "t": 32.6,
+     "t": 24.75,
      "x": 540,
      "y": 1500,
      "z": 1.0
     },
     {
-     "t": 39.4,
+     "t": 32.5,
      "x": 470,
      "y": 1460,
      "z": 1.08
     },
     {
-     "t": 45.0,
+     "t": 38.26,
      "x": 460,
      "y": 1450,
      "z": 1.1
@@ -318,51 +318,52 @@
   {
    "texto": "Dormí todo el fin de semana.",
    "desde": 0.9,
-   "hasta": 6.0
+   "hasta": 4.3
   },
   {
    "texto": "Llegó el lunes",
-   "desde": 6.8,
-   "hasta": 9.3
+   "desde": 4.65,
+   "hasta": 6.85
   },
   {
    "texto": "y amanecí igual de vacía.",
-   "desde": 9.6,
-   "hasta": 12.6
+   "desde": 7.2,
+   "hasta": 10.5
   },
   {
    "texto": "No es sueño atrasado.",
-   "desde": 13.1,
-   "hasta": 16.2
+   "desde": 10.85,
+   "hasta": 13.45
   },
   {
    "texto": "Dormir no lo repone.",
-   "desde": 16.5,
-   "hasta": 19.4
+   "desde": 13.8,
+   "hasta": 16.4
   },
   {
    "texto": "Estoy funcionando —",
-   "desde": 20.0,
-   "hasta": 24.6
+   "desde": 16.75,
+   "hasta": 19.05
   },
   {
    "texto": "pero no estoy.",
-   "desde": 28.3,
-   "hasta": 32.8
+   "desde": 22.55,
+   "hasta": 24.85
   },
   {
    "texto": "Quizá no necesito descansar más.",
-   "desde": 33.3,
-   "hasta": 36.2
+   "desde": 25.2,
+   "hasta": 28.2
   }
  ],
  "cierre": {
   "texto": "Quizá esto que cargo tiene otra forma.",
-  "desde": 36.4
+  "desde": 28.75
  },
  "firma": {
   "modo": "espiral",
-  "desde": 40.0,
+  "desde": 33.25,
   "texto": "A veces el camino comienza mirando hacia adentro. @miradainterna.cl"
- }
+ },
+ "_agil": "tiempos compactados al ritmo de la voz de Daniela (15-12): antes 46.8 s"
 }

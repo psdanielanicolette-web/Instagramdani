@@ -32,14 +32,17 @@ MUESTRA = "assets/voz/muestra_daniela.wav"
 SR = 48000  # pista final
 
 AJUSTES = {
-    "intensidad": 0.4,      # exaggeration de Chatterbox: 0,3-0,5 = tono de sesión, sin dramatismo
-    "pausa": 0.35,          # cfg_weight: más bajo = habla más lenta y con más pausas
+    "intensidad": 0.45,     # exaggeration de Chatterbox: 0,3-0,5 = tono de sesión, sin dramatismo
+    "pausa": 0.6,           # cfg_weight: más alto = sigue más el acento de la muestra y habla más rápido
     "temperatura": 0.75,
-    "tomas": 3,
+    "tomas": 6,
     "retraso": 0.15,        # la voz entra 0,15 s después que la primera palabra en pantalla
-    "max_acelerar": 1.10,   # nunca acelerar más de 10 % (se nota)
+    "max_acelerar": 1.10,   # para hacerla caber: nunca más de 10 % (se nota)
     "lufs": -16.0,
     "semilla": 7,
+    "igualar_ritmo": True,   # la toma clonada habla a las sílabas por segundo de Daniela (habla chilena: rápida)
+    "pausa_max": 0.22,       # pausas internas del clon más largas que esto se acortan (el clon se detiene de más)
+    "igualar_timbre": False, # probado el 15-12: igualar la ecualización bajaba el parecido 2-3 puntos
 }
 
 
@@ -250,6 +253,106 @@ def lineas_pedidas(v, solo):
     return [l for l in v["lineas"] if l["n"] in ns]
 
 
+# ── voz chilena: que la frase clonada no se distinga de sus frases reales ───
+def silabas(texto):
+    """Sílabas aproximadas en español: grupos de vocales (alcanza para medir el ritmo)."""
+    return max(len(re.findall(r"[aeiouáéíóúü]+", " ".join(normal(texto)))), 1)
+
+
+def clips_reales(r, v, excluir=()):
+    """Frases de Daniela grabadas de verdad en este reel (sus cortes), menos las que se rehacen."""
+    clips = []
+    for l in v["lineas"]:
+        p = r.vozdir / f"l{l['n']:02d}_grabada.wav"
+        res = l.get("resultado") or {}
+        if l["n"] in excluir or not p.exists() or res.get("parecido", 0) < 0.85:
+            continue
+        clips.append((p, (res.get("tomas") or [{}])[0].get("oido") or l["dice"]))
+    return clips
+
+
+def armar_muestra_reel(r, reales):
+    """El motor toma el acento y la entonación de los primeros 6 s de la muestra y el timbre de 10 s:
+    esos segundos son sus frases reales de este mismo reel, en orden, con pausas cortas."""
+    import numpy as np
+    import librosa
+    import soundfile as sf
+    partes, total = [], 0.0
+    for p, _ in reales:
+        y, _ = librosa.load(str(p), sr=24000)
+        partes += [y, np.zeros(int(0.25 * 24000), dtype=np.float32)]
+        total += len(y) / 24000 + 0.25
+        if total >= 10.5:
+            break
+    destino = RAIZ / "assets" / "voz" / f"muestra_{r.nombre}.wav"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    sf.write(str(destino), np.concatenate(partes)[: int(10.5 * 24000)], 24000)
+    return destino
+
+
+def perfil_voz(reales, tts):
+    """Su ritmo (sílabas/s), su huella de voz y su ecualización promedio en este reel."""
+    import numpy as np
+    import librosa
+    ritmos, audios = [], []
+    for item in reales:
+        p, texto = item if isinstance(item, tuple) else (item, None)
+        y, _ = librosa.load(str(p), sr=24000)
+        audios.append(y)
+        if texto:
+            y_t, _ = librosa.effects.trim(y, top_db=38)
+            ritmos.append(silabas(texto) / max(len(y_t) / 24000, 0.3))
+    todo = np.concatenate(audios)
+    huella = tts.ve.embeds_from_wavs([librosa.resample(todo, orig_sr=24000, target_sr=16000)], sample_rate=16000)
+    return {"ritmo": float(np.median(ritmos)) if ritmos else 0.0,
+            "huella": huella.mean(axis=0) / np.linalg.norm(huella.mean(axis=0)),
+            "espectro": espectro_medio(todo)}
+
+
+def espectro_medio(y):
+    import numpy as np
+    import librosa
+    S = np.abs(librosa.stft(y, n_fft=2048, hop_length=512)) ** 2
+    activos = S.sum(axis=0) > np.percentile(S.sum(axis=0), 40)  # solo donde habla
+    return np.sqrt(S[:, activos].mean(axis=1) + 1e-12)
+
+
+def similitud(p, perfil, tts):
+    import numpy as np
+    import librosa
+    y, _ = librosa.load(str(p), sr=16000)
+    e = tts.ve.embeds_from_wavs([y], sample_rate=16000).mean(axis=0)
+    return float(np.dot(e / np.linalg.norm(e), perfil["huella"]))
+
+
+def igualar(p, linea, v, perfil):
+    """Ritmo y ecualización de Daniela sobre la toma clonada (el tono no cambia)."""
+    import numpy as np
+    import librosa
+    import soundfile as sf
+    import scipy.ndimage as nd
+    y, sr = librosa.load(str(p), sr=24000)
+    if v["ajustes"].get("igualar_timbre", True):
+        corr = perfil["espectro"] / espectro_medio(y)
+        corr = nd.uniform_filter1d(corr, 24)                       # curva suave, sin coloraciones
+        corr = np.clip(corr / np.median(corr), 10 ** (-6 / 20), 10 ** (6 / 20))  # ±6 dB como máximo
+        D = librosa.stft(y, n_fft=2048, hop_length=512)
+        y = librosa.istft(D * corr[:, None], hop_length=512, length=len(y))
+    sf.write(str(p), y, sr)
+    pmax = v["ajustes"].get("pausa_max", 0.22)
+    if pmax:  # el clon deja silencios largos entre palabras; ella habla de corrido
+        tmp = p.with_suffix(".pausas.wav")
+        ff("-i", p, "-af", f"silenceremove=stop_periods=-1:stop_duration={pmax}:stop_threshold=-42dB:stop_silence={pmax}", tmp)
+        tmp.replace(p)
+    if v["ajustes"].get("igualar_ritmo", True) and perfil["ritmo"]:
+        propio = silabas(linea.get("pronuncia") or linea["dice"]) / max(duracion(p) - 0.08, 0.3)
+        factor = float(np.clip(perfil["ritmo"] / propio, 0.9, 1.3))
+        if abs(factor - 1) > 0.02:
+            tmp = p.with_suffix(".ritmo.wav")
+            ff("-i", p, "-af", f"atempo={factor:.3f}", tmp)
+            tmp.replace(p)
+
+
 def cmd_generar(a):
     necesita_venv()
     import torch
@@ -263,24 +366,40 @@ def cmd_generar(a):
     r.vozdir.mkdir(parents=True, exist_ok=True)
     tomas = a.tomas or v["ajustes"]["tomas"]
     tts = modelos()["tts"]
+    pedidas = lineas_pedidas(v, a.solo)
+    reales = clips_reales(r, v, excluir={l["n"] for l in pedidas})
+    # probado el 15-12: una muestra continua (su lectura de corrido) da más parecido (≈90 %) que unir
+    # frases sueltas del reel (≈84 %); por eso la del reel es solo una opción
+    if reales and a.muestra_reel:
+        muestra_rel = armar_muestra_reel(r, reales)
+        print(f"· muestra del propio reel: {rel(muestra_rel)} ({len(reales)} frases reales de Daniela)")
+    else:
+        muestra_rel = RAIZ / v["muestra"]
+    perfil = perfil_voz(reales or [muestra_rel], tts)
+    print(f"· su ritmo en este reel: {perfil['ritmo']:.1f} sílabas por segundo")
 
-    for l in lineas_pedidas(v, a.solo):
+    for l in pedidas:
         print(f"\n[{l['n']}] «{l['dice']}»  ({l['escena']}, {l['desde']}→{l['limite']} s)")
         candidatas = []
         for k in range(1, tomas + 1):
             torch.manual_seed(v["ajustes"]["semilla"] * 100 + l["n"] * 10 + k)
             wav = tts.generate(
-                l["dice"], language_id="es", audio_prompt_path=str(RAIZ / l.get("muestra", v["muestra"])),
+                l.get("pronuncia") or l["dice"], language_id="es",
+                audio_prompt_path=str(RAIZ / l["muestra"]) if l.get("muestra") else str(muestra_rel),
                 exaggeration=ajuste(v, l, "intensidad"), cfg_weight=ajuste(v, l, "pausa"),
                 temperature=ajuste(v, l, "temperatura"))
             p = r.vozdir / f"l{l['n']:02d}_t{k}.wav"
             ta.save(str(p), wav, tts.sr)
             recortar_silencio(p)
+            igualar(p, l, v, perfil)
             oido = " ".join(w for w, _, _ in transcribir(p))
             nota = parecido(oido, l["dice"])
-            candidatas.append({"toma": k, "archivo": rel(p), "oido": oido,
-                               "parecido": round(nota, 2), "dur": round(duracion(p), 2)})
-            print(f"   toma {k}: {nota:.0%} · {duracion(p):.1f} s · «{oido}»")
+            sim = similitud(p, perfil, tts)
+            ritmo = silabas(l["dice"]) / max(duracion(p) - 0.08, 0.3)
+            candidatas.append({"toma": k, "archivo": rel(p), "oido": oido, "parecido": round(nota, 2),
+                               "voz": round(sim, 3), "ritmo": round(ritmo, 1), "ritmo_ella": round(perfil["ritmo"], 1),
+                               "dur": round(duracion(p), 2)})
+            print(f"   toma {k}: texto {nota:.0%} · su voz {sim:.0%} · {ritmo:.1f} síl/s · {duracion(p):.1f} s · «{oido}»")
         l["resultado"] = elegir(r, v, l, candidatas)
         r.guardar(v)  # se guarda línea a línea: si se corta, no se pierde lo hecho
     cmd_estado(a)
@@ -292,6 +411,7 @@ def elegir(r, v, l, candidatas):
         mejor = next(c for c in candidatas if c["toma"] == l["toma"])
     else:  # 1) que diga bien el texto  2) que quepa sin acelerar  3) ritmo de sesión: ≈70 % de su ventana
         mejor = max(candidatas, key=lambda c: (round(c["parecido"], 1), -round(max(c["dur"] - disponible, 0), 1),
+                                               round(c.get("voz", 0), 2) - 0.05 * abs(c.get("ritmo", 0) - c.get("ritmo_ella", 0)),
                                                -abs(c["dur"] - 0.7 * disponible)))
     fin = r.vozdir / f"l{l['n']:02d}.wav"
     factor, dur, sobra = encajar(RAIZ / mejor["archivo"], fin, l, v)
@@ -404,10 +524,118 @@ def cmd_mezclar(a):
         if not video.exists():
             print(f"· no hay video {rel(video)} todavía: renderiza el reel y vuelve a mezclar")
             continue
+        if abs(duracion(video) - total) > 0.1:  # video de otra versión de los tiempos: la voz quedaría corrida
+            print(f"· {rel(video)} dura {duracion(video):.1f} s y el reel {total:.1f} s: renderiza con los tiempos nuevos y vuelve a mezclar")
+            continue
         out = r.salida / f"{r.nombre}_con_voz_{sufijo}.mp4"
         ff("-i", video, "-i", wav, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
            "-c:a", "aac", "-b:a", "192k", "-ar", SR, "-t", f"{total:.3f}", "-movflags", "+faststart", out)
         print(f"✓ {rel(out)} ({duracion(out):.2f} s)")
+
+
+# ── compactar: frases en pantalla al ritmo de su voz ──────────────────────
+def _mapa(puntos):
+    """Función de tiempo por tramos: los puntos (viejo, nuevo) se unen con rectas."""
+    puntos = sorted(set(puntos))
+    def f(t):
+        if t <= puntos[0][0]:
+            return t - puntos[0][0] + puntos[0][1]
+        for (a0, b0), (a1, b1) in zip(puntos, puntos[1:]):
+            if t <= a1:
+                return b0 + (t - a0) * (b1 - b0) / (a1 - a0) if a1 > a0 else b1
+        return t - puntos[-1][0] + puntos[-1][1]
+    return f
+
+
+def cmd_compactar(a):
+    """Cada frase queda en pantalla lo que dura su voz más lo justo para leerla; el respiro, la intro
+    y el cierre de marca conservan su largo. Todo lo demás del reel se corre en la misma proporción."""
+    r = Reel(a.carpeta)
+    v = r.cargar()
+    cfg = json.loads((r.dir / "reel.json").read_text())
+    frases = cfg["frases"]
+    cierre = cfg.get("cierre")
+    firma = cfg.get("firma") or {}
+    largo_firma = cfg["duracion"] - firma["desde"] if firma.get("desde") else 0
+    voz = {l["pantalla"]: (l.get("resultado") or {}).get("duracion") for l in v["lineas"]}
+    clave = lambda t: " ".join(normal(t))
+    voz = {clave(k): d for k, d in voz.items()}
+
+    def en_pantalla(texto, d, minimo):
+        palabras = len(texto.split())
+        lectura = 0.12 * (palabras - 1) + 0.65 + 0.28 * palabras + 0.5   # entra palabra a palabra + leerla
+        con_voz = (0.15 + d + 0.9) if d else lectura                      # la voz termina antes del fundido
+        return round(max(lectura, con_voz, minimo), 1)
+
+    puntos, t, nuevas = [(0.0, 0.0)], frases[0]["desde"], []
+    for i, f in enumerate(frases):
+        if i:
+            hueco = f["desde"] - frases[i - 1]["hasta"]
+            t += min(hueco, a.respiro) if hueco > 1.5 else a.hueco     # respiro sin texto: se conserva
+        dur = en_pantalla(f["texto"], voz.get(clave(f["texto"])), 2.0)
+        puntos += [(f["desde"], round(t, 2)), (f["hasta"], round(t + dur, 2))]
+        nuevas.append((f["texto"], f["desde"], f["hasta"], round(t, 2), round(t + dur, 2)))
+        t += dur
+    if cierre:
+        t += a.hueco + 0.2
+        puntos.append((cierre["desde"], round(t, 2)))
+        dc = en_pantalla(cierre["texto"], voz.get(clave(cierre["texto"])), 3.4) + 0.5
+        fin_cierre_viejo = firma.get("desde", cfg["duracion"])
+        nuevas.append((cierre["texto"], cierre["desde"], fin_cierre_viejo, round(t, 2), round(t + dc, 2)))
+        t += dc
+    if firma.get("desde"):
+        puntos.append((firma["desde"], round(t, 2)))
+    total = round(round((t + largo_firma) * 30) / 30, 2)  # en cuadros exactos (30 fps)
+    puntos.append((cfg["duracion"], total))
+    f = _mapa(puntos)
+    m = lambda x: round(f(x), 2)
+
+    print(f"\n{r.nombre}: {cfg['duracion']:.1f} s → {total:.1f} s")
+    print(f"{'frase':<48} {'antes':>11}   {'ahora':>11}")
+    for texto, d0, h0, d1, h1 in nuevas:
+        print(f"{texto[:47]:<48} {d0:5.1f}-{h0:5.1f}   {d1:5.1f}-{h1:5.1f}")
+    if not a.aplicar:
+        print("(propuesta: con --aplicar se escribe en reel.json y voz.json)")
+        return total
+
+    for fr in frases:
+        fr["desde"], fr["hasta"] = m(fr["desde"]), m(fr["hasta"])
+    if cierre:
+        cierre["desde"] = m(cierre["desde"])
+    if firma.get("desde"):
+        firma["desde"] = m(firma["desde"])
+    esc = cfg["escenas"]
+    viejas = [(e["desde"], e["hasta"]) for e in esc]
+    for k, e in enumerate(esc):
+        d0, h0 = viejas[k]
+        e["desde"] = m(d0) if k == 0 or viejas[k - 1][1] <= d0 else None
+        if k + 1 < len(esc) and viejas[k + 1][0] < h0:   # fundido entre escenas: se conserva su largo
+            c, ov = (h0 + viejas[k + 1][0]) / 2, h0 - viejas[k + 1][0]
+            e["hasta"] = round(f(c) + ov / 2, 2)
+            esc[k + 1]["_desde"] = round(f(c) - ov / 2, 2)
+        else:
+            e["hasta"] = m(h0)
+        if e["desde"] is None:
+            e["desde"] = e.pop("_desde")
+        e.pop("_desde", None)
+        for cam in e.get("camara") or []:
+            if isinstance(cam, dict) and "t" in cam:
+                cam["t"] = m(cam["t"])
+        for cb in (e.get("dani") or {}).get("cambios", []):
+            if isinstance(cb, dict) and "t" in cb:
+                cb["t"] = m(cb["t"])
+    for nombre, tiempos in (cfg.get("velo") or {}).items():
+        if len(tiempos) == 2 and min(tiempos) >= 0:   # una veladura conserva su largo, centrada donde caía
+            c, largo = f(sum(tiempos) / 2), tiempos[1] - tiempos[0]
+            cfg["velo"][nombre] = [round(c - largo / 2, 2), round(c + largo / 2, 2)]
+        else:
+            cfg["velo"][nombre] = [m(x) if x >= 0 else x for x in tiempos]
+    cfg["duracion"] = total
+    cfg["_agil"] = f"tiempos compactados al ritmo de la voz de Daniela (15-12): antes {puntos[-1][0]} s"
+    (r.dir / "reel.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n")
+    print(f"✓ reel.json actualizado ({total:.1f} s)")
+    cmd_preparar(a)
+    return total
 
 
 # ── estado ─────────────────────────────────────────────────────────────────
@@ -434,9 +662,14 @@ def main():
     p.set_defaults(f=cmd_muestra)
     p = sub.add_parser("preparar"); p.add_argument("carpeta"); p.set_defaults(f=cmd_preparar)
     p = sub.add_parser("generar"); p.add_argument("carpeta"); p.add_argument("--solo"); p.add_argument("--tomas", type=int)
+    p.add_argument("--muestra-reel", action="store_true", help="usar como muestra sus frases reales del reel unidas")
     p.set_defaults(f=cmd_generar)
     p = sub.add_parser("grabacion"); p.add_argument("carpeta"); p.add_argument("audio"); p.set_defaults(f=cmd_grabacion)
     p = sub.add_parser("mezclar"); p.add_argument("carpeta"); p.add_argument("--video"); p.set_defaults(f=cmd_mezclar)
+    p = sub.add_parser("compactar"); p.add_argument("carpeta"); p.add_argument("--aplicar", action="store_true")
+    p.add_argument("--hueco", type=float, default=0.35, help="pausa entre frases seguidas (s)")
+    p.add_argument("--respiro", type=float, default=3.5, help="largo máximo del respiro sin texto (s)")
+    p.set_defaults(f=cmd_compactar)
     p = sub.add_parser("estado"); p.add_argument("carpeta"); p.set_defaults(f=cmd_estado)
     a = ap.parse_args()
     a.f(a)

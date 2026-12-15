@@ -4,7 +4,7 @@
  "nombre": "reel3_soledad",
  "salida": "salida/P07-reel3-soledad",
  "carpeta_dani": "r3",
- "duracion": 45.8,
+ "duracion": 37.07,
  "fundido": 0.8,
  "velo": {
   "apagon": [
@@ -13,20 +13,20 @@
    -1
   ],
   "interno": [
-   30.8,
-   32.8
+   21.38,
+   23.38
   ],
   "cierre": [
-   34.8,
-   36.2
+   24.98,
+   26.38
   ]
  },
  "escenas": [
   {
    "id": "mesa",
    "fondo": "comedor",
-   "desde": 0,
-   "hasta": 6.8,
+   "desde": 0.0,
+   "hasta": 4.44,
    "entrada": 0,
    "salida": 0.8,
    "dani": {
@@ -41,7 +41,7 @@
    },
    "camara": [
     {
-     "t": 0,
+     "t": 0.0,
      "z": 1.0,
      "ax": 540,
      "ay": 995,
@@ -49,7 +49,7 @@
      "py": 0
     },
     {
-     "t": 6.4,
+     "t": 4.04,
      "z": 1.14,
      "ax": 540,
      "ay": 995,
@@ -64,8 +64,8 @@
   {
    "id": "risa",
    "fondo": "comedor",
-   "desde": 6.0,
-   "hasta": 10.8,
+   "desde": 3.64,
+   "hasta": 7.39,
    "entrada": 0.8,
    "salida": 0.8,
    "dani": {
@@ -80,7 +80,7 @@
    },
    "camara": [
     {
-     "t": 6.0,
+     "t": 3.79,
      "z": 1.15,
      "ax": 540,
      "ay": 1059,
@@ -88,7 +88,7 @@
      "py": 0
     },
     {
-     "t": 10.4,
+     "t": 6.99,
      "z": 1.02,
      "ax": 540,
      "ay": 1059,
@@ -103,8 +103,8 @@
   {
    "id": "mirada",
    "fondo": "comedor",
-   "desde": 10.0,
-   "hasta": 14.4,
+   "desde": 6.59,
+   "hasta": 10.2,
    "entrada": 0.8,
    "salida": 0.8,
    "dani": {
@@ -119,7 +119,7 @@
    },
    "camara": [
     {
-     "t": 10.0,
+     "t": 6.7,
      "z": 1.0,
      "ax": 540,
      "ay": 1073,
@@ -127,7 +127,7 @@
      "py": 0
     },
     {
-     "t": 14.0,
+     "t": 9.8,
      "z": 1.15,
      "ax": 540,
      "ay": 1073,
@@ -142,8 +142,8 @@
   {
    "id": "manos",
    "fondo": "comedor",
-   "desde": 13.6,
-   "hasta": 17.6,
+   "desde": 9.4,
+   "hasta": 13.4,
    "entrada": 0.8,
    "salida": 0.8,
    "dani": {
@@ -158,7 +158,7 @@
    },
    "camara": [
     {
-     "t": 13.6,
+     "t": 9.48,
      "z": 1.2,
      "ax": 513,
      "ay": 1470,
@@ -166,7 +166,7 @@
      "py": 0
     },
     {
-     "t": 17.2,
+     "t": 13.0,
      "z": 1.28,
      "ax": 513,
      "ay": 1470,
@@ -181,8 +181,8 @@
   {
    "id": "umbral",
    "fondo": "comedor",
-   "desde": 16.8,
-   "hasta": 24.4,
+   "desde": 12.6,
+   "hasta": 17.7,
    "entrada": 0.8,
    "salida": 0.8,
    "dani": {
@@ -197,7 +197,7 @@
    },
    "camara": [
     {
-     "t": 16.8,
+     "t": 12.6,
      "z": 1.15,
      "ax": 540,
      "ay": 1150,
@@ -205,7 +205,7 @@
      "py": 0
     },
     {
-     "t": 24.0,
+     "t": 17.3,
      "z": 1.0,
      "ax": 540,
      "ay": 1150,
@@ -220,8 +220,8 @@
   {
    "id": "brazo",
    "fondo": "comedor",
-   "desde": 23.6,
-   "hasta": 30.8,
+   "desde": 16.9,
+   "hasta": 21.75,
    "entrada": 0.8,
    "salida": 0.8,
    "dani": {
@@ -237,7 +237,7 @@
    },
    "camara": [
     {
-     "t": 23.6,
+     "t": 17.1,
      "z": 1.0,
      "ax": 500,
      "ay": 1200,
@@ -245,7 +245,7 @@
      "py": 0
     },
     {
-     "t": 30.4,
+     "t": 21.35,
      "z": 1.12,
      "ax": 500,
      "ay": 1200,
@@ -260,8 +260,8 @@
   {
    "id": "final",
    "fondo": "comedor",
-   "desde": 30.0,
-   "hasta": 44.0,
+   "desde": 20.95,
+   "hasta": 35.26,
    "entrada": 0.8,
    "salida": 0,
    "dani": {
@@ -276,7 +276,7 @@
    },
    "camara": [
     {
-     "t": 30.0,
+     "t": 21.12,
      "z": 1.0,
      "ax": 540,
      "ay": 1073,
@@ -284,7 +284,7 @@
      "py": 0
     },
     {
-     "t": 35.0,
+     "t": 25.18,
      "z": 1.08,
      "ax": 540,
      "ay": 1073,
@@ -292,7 +292,7 @@
      "py": 0
     },
     {
-     "t": 44.0,
+     "t": 35.26,
      "z": 1.13,
      "ax": 540,
      "ay": 1073,
@@ -309,42 +309,43 @@
   {
    "texto": "En la mesa todos hablan.",
    "desde": 0.9,
-   "hasta": 6.2
+   "hasta": 3.9
   },
   {
    "texto": "Me río cuando toca,",
-   "desde": 6.7,
-   "hasta": 10.2
+   "desde": 4.25,
+   "hasta": 6.85
   },
   {
    "texto": "pero no estoy ahí.",
-   "desde": 10.7,
-   "hasta": 14.0
+   "desde": 7.2,
+   "hasta": 9.8
   },
   {
    "texto": "Estoy con gente y me siento sola.",
-   "desde": 17.5,
-   "hasta": 23.6
+   "desde": 13.3,
+   "hasta": 17.1
   },
   {
    "texto": "Nadie lo nota. A veces, ni yo.",
-   "desde": 24.3,
-   "hasta": 30.2
+   "desde": 17.45,
+   "hasta": 21.25
   },
   {
    "texto": "No es que yo esté fallando.",
-   "desde": 30.9,
-   "hasta": 34.8
+   "desde": 21.6,
+   "hasta": 25.0
   }
  ],
  "cierre": {
   "texto": "Quizá esta distancia me cuenta algo de mí.",
-  "desde": 35.4
+  "desde": 25.55
  },
  "detalles": "reels/r3-soledad/recorte.json",
  "firma": {
   "modo": "espiral",
-  "desde": 39.0,
+  "desde": 30.25,
   "texto": "A veces el camino comienza mirando hacia adentro. @miradainterna.cl"
- }
+ },
+ "_agil": "tiempos compactados al ritmo de la voz de Daniela (15-12): antes 45.8 s"
 }
