@@ -43,7 +43,8 @@
       "dur": 1.52
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -73,7 +74,8 @@
       "dur": 2.54
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -103,7 +105,8 @@
       "dur": 1.12
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -133,7 +136,8 @@
       "dur": 2.0
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -151,19 +155,48 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P10-reel4-identidad/voz/l05.wav",
-    "duracion": 2.4,
+    "duracion": 3.41,
     "acelerado": 1.0,
-    "parecido": 0.89,
+    "parecido": 1.0,
     "tomas": [
      {
       "toma": 1,
-      "archivo": "salida/P10-reel4-identidad/voz/l05_grabada.wav",
-      "oido": "Entre tantos que hacer, ya no sé dónde estoy.",
+      "archivo": "salida/P10-reel4-identidad/voz/l05_t1.wav",
+      "oido": "entre tanto hacer, ya no sé dónde estoy yo.",
+      "clonada": true,
+      "parecido": 1.0,
+      "voz": 0.863,
+      "ritmo": 4.2,
+      "ritmo_ella": 5.2,
+      "dur": 3.41
+     },
+     {
+      "toma": 2,
+      "archivo": "salida/P10-reel4-identidad/voz/l05_t2.wav",
+      "oido": "Entretanto hacer, ya no sé dónde estoy yo.",
+      "clonada": true,
+      "parecido": 0.82,
+      "voz": 0.822,
+      "ritmo": 4.5,
+      "ritmo_ella": 5.2,
+      "dur": 3.2
+     },
+     {
+      "toma": 3,
+      "archivo": "salida/P10-reel4-identidad/voz/l05_t3.wav",
+      "oido": "Entre tanto hacer, ya no sé dónde doy yo.",
+      "clonada": true,
       "parecido": 0.89,
-      "dur": 2.4
+      "voz": 0.827,
+      "ritmo": 3.5,
+      "ritmo_ella": 5.2,
+      "dur": 4.06
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "clonada",
+    "habla": "Entre tanto hacer, ya no sé dónde ehtoy yo.",
+    "grabada_decia": "Entre tantos que hacer, ya no sé dónde estoy."
    }
   },
   {
@@ -193,7 +226,8 @@
       "dur": 1.5
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -224,7 +258,8 @@
       "dur": 2.88
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   }
  ]
