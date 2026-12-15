@@ -35,6 +35,13 @@ Uso: `/voz <N> [instrucción]` (por ejemplo `/voz 3`, `/voz 3 la frase 4 más le
      ```bash
      python3 tools/voz/voz_en_off.py grabacion reels/rN-* assets/voz/<grabacion>.m4a
      ```
+   - **Corregir frases sueltas con la voz clonada** (cuando dijo otra palabra): `generar reels/rN-* --solo 3,5`. Hace 6 tomas a su ritmo y elige la que dice bien el texto y más se parece a su voz. Criterio y pruebas: `habla-chilena.md` (en esta carpeta).
+   - **Reel ágil** (decisión de Daniela del 15-12): las frases en pantalla duran lo que dura su voz más lo justo para leerlas; el respiro, la intro y el cierre de marca conservan su largo, y escenas, cámara, cambios de pose y velos se corren en la misma proporción.
+     ```bash
+     python3 tools/voz/voz_en_off.py compactar reels/rN-*            # propuesta
+     python3 tools/voz/voz_en_off.py compactar reels/rN-* --aplicar  # escribe reel.json y voz.json
+     ```
+     Después hay que renderizar de nuevo el reel (`producir_reel.py --desde generar --render`) antes de mezclar: `mezclar` no pega la voz sobre un video con otra duración.
 4. **Escucha y revisión** — arma la pista y el MP3 de escucha:
    ```bash
    python3 tools/voz/voz_en_off.py mezclar reels/rN-*
