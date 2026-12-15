@@ -3,14 +3,17 @@
   "modo": "grabacion",
   "muestra": "assets/voz/muestra_daniela.wav",
   "ajustes": {
-    "intensidad": 0.4,
-    "pausa": 0.35,
+    "intensidad": 0.45,
+    "pausa": 0.6,
     "temperatura": 0.75,
-    "tomas": 3,
+    "tomas": 6,
     "retraso": 0.15,
     "max_acelerar": 1.1,
     "lufs": -16.0,
-    "semilla": 7
+    "semilla": 7,
+    "igualar_ritmo": true,
+    "pausa_max": 0.22,
+    "igualar_timbre": false
   },
   "lineas": [
     {

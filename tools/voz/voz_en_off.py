@@ -270,6 +270,11 @@ def habla_chilena(texto):
         if k == 0:
             out.append(p)
             continue
+        # "es" escrito "eh" se lee como muletilla ("No, eh, que…"; prueba del 15-12): las palabras
+        # de dos letras quedan como están
+        if len(re.sub(r"[^a-záéíóúñ]", "", p.lower())) <= 2:
+            out.append(p)
+            continue
         # s antes de consonante dentro de la palabra
         p = re.sub(r"(?i)s(?=[bcdfgjklmnpqrstvwxyzñ])", "h", p)
         # s final de palabra antes de una palabra que empieza con consonante (no al final de la frase)
@@ -384,7 +389,7 @@ def igualar(p, linea, v, perfil):
         ff("-i", p, "-af", f"silenceremove=stop_periods=-1:stop_duration={pmax}:stop_threshold=-42dB:stop_silence={pmax}", tmp)
         tmp.replace(p)
     if v["ajustes"].get("igualar_ritmo", True) and perfil["ritmo"]:
-        propio = silabas(linea.get("pronuncia") or linea["dice"]) / max(duracion(p) - 0.08, 0.3)
+        propio = silabas(linea["dice"]) / max(duracion(p) - 0.08, 0.3)
         factor = float(np.clip(perfil["ritmo"] / propio, 0.9, 1.3))
         if abs(factor - 1) > 0.02:
             tmp = p.with_suffix(".ritmo.wav")
@@ -404,35 +409,36 @@ def cmd_generar(a):
         sys.exit(f"✗ falta la muestra de voz {rel(muestra)}: corre  muestra <audio de Daniela>")
     r.vozdir.mkdir(parents=True, exist_ok=True)
     tomas = a.tomas or v["ajustes"]["tomas"]
-    pedidas = lineas_pedidas(v, a.solo)
-    ctx = contexto_clon(r, v, {l["n"] for l in pedidas}, a.muestra_reel)
-    for l in pedidas:
-        clonar_linea(r, v, l, tomas, ctx)
+    for l in lineas_pedidas(v, a.solo):
+        clonar_linea(r, v, l, tomas, muestra_reel=a.muestra_reel)
         r.guardar(v)  # se guarda línea a línea: si se corta, no se pierde lo hecho
     cmd_estado(a)
 
 
-def contexto_clon(r, v, excluir=(), muestra_reel=False):
-    """Motor, muestra y perfil de su voz (ritmo, timbre) para clonar las líneas de un reel."""
-    tts = modelos()["tts"]
-    reales = clips_reales(r, v, excluir=excluir)
-    # probado el 15-12: una muestra continua (su lectura de corrido) da más parecido (≈90 %) que unir
-    # frases sueltas del reel (≈84 %); por eso la del reel es solo una opción
-    if reales and muestra_reel:
-        muestra_rel = armar_muestra_reel(r, reales)
-        print(f"· muestra del propio reel: {rel(muestra_rel)} ({len(reales)} frases reales de Daniela)")
-    else:
-        muestra_rel = RAIZ / v["muestra"]
-    perfil = perfil_voz(reales or [muestra_rel], tts)
-    print(f"· su ritmo en este reel: {perfil['ritmo']:.1f} sílabas por segundo")
-    return {"tts": tts, "muestra": muestra_rel, "perfil": perfil}
+_PERFILES = {}
 
 
-def clonar_linea(r, v, l, tomas, ctx):
-    """Genera la línea con su voz clonada, en habla chilena y a su ritmo, y elige la mejor toma."""
+def perfil_del_reel(r, v, muestra_reel=False):
+    """Muestra y perfil de su voz (ritmo, huella) para este reel; se calcula una vez por reel."""
+    if r.nombre not in _PERFILES:
+        tts = modelos()["tts"]
+        reales = clips_reales(r, v, excluir={l["n"] for l in v["lineas"]
+                                             if (l.get("resultado") or {}).get("origen") == "clonada"})
+        # probado el 15-12: una muestra continua (su lectura de corrido) da más parecido (≈90 %) que unir
+        # frases sueltas del reel (≈84 %); por eso la del reel es solo una opción
+        muestra = armar_muestra_reel(r, reales) if (reales and muestra_reel) else RAIZ / v["muestra"]
+        perfil = perfil_voz(reales or [muestra], tts)
+        print(f"· muestra {rel(muestra)} · su ritmo en este reel: {perfil['ritmo']:.1f} sílabas por segundo")
+        _PERFILES[r.nombre] = (muestra, perfil)
+    return _PERFILES[r.nombre]
+
+
+def clonar_linea(r, v, l, tomas, muestra_reel=False):
+    """Genera la línea con la voz clonada, en habla chilena, a su ritmo, y elige la toma más parecida a ella."""
     import torch
     import torchaudio as ta
-    tts, perfil = ctx["tts"], ctx["perfil"]
+    tts = modelos()["tts"]
+    muestra, perfil = perfil_del_reel(r, v, muestra_reel)
     lee = pronunciacion(v, l)
     print(f"\n[{l['n']}] «{l['dice']}»  ({l['escena']}, {l['desde']}→{l['limite']} s)")
     if lee != l["dice"]:
@@ -441,8 +447,7 @@ def clonar_linea(r, v, l, tomas, ctx):
     for k in range(1, tomas + 1):
         torch.manual_seed(v["ajustes"]["semilla"] * 100 + l["n"] * 10 + k)
         wav = tts.generate(
-            lee, language_id="es",
-            audio_prompt_path=str(RAIZ / l["muestra"]) if l.get("muestra") else str(ctx["muestra"]),
+            lee, language_id="es", audio_prompt_path=str(RAIZ / l["muestra"]) if l.get("muestra") else str(muestra),
             exaggeration=ajuste(v, l, "intensidad"), cfg_weight=ajuste(v, l, "pausa"),
             temperature=ajuste(v, l, "temperatura"))
         p = r.vozdir / f"l{l['n']:02d}_t{k}.wav"
@@ -454,9 +459,9 @@ def clonar_linea(r, v, l, tomas, ctx):
         nota = max(parecido(oido, l["dice"]), parecido(oido, lee))
         sim = similitud(p, perfil, tts)
         ritmo = silabas(l["dice"]) / max(duracion(p) - 0.08, 0.3)
-        candidatas.append({"toma": k, "archivo": rel(p), "oido": oido, "clonada": True, "parecido": round(nota, 2),
-                           "voz": round(sim, 3), "ritmo": round(ritmo, 1), "ritmo_ella": round(perfil["ritmo"], 1),
-                           "dur": round(duracion(p), 2)})
+        candidatas.append({"toma": k, "archivo": rel(p), "oido": oido, "clonada": True,
+                           "parecido": round(nota, 2), "voz": round(sim, 3), "ritmo": round(ritmo, 1),
+                           "ritmo_ella": round(perfil["ritmo"], 1), "dur": round(duracion(p), 2)})
         print(f"   toma {k}: texto {nota:.0%} · su voz {sim:.0%} · {ritmo:.1f} síl/s · {duracion(p):.1f} s · «{oido}»")
     l["resultado"] = elegir(r, v, l, candidatas)
     l["resultado"]["origen"] = "clonada"
@@ -552,10 +557,9 @@ def cmd_grabacion(a):
             cmd_muestra(argparse.Namespace(audio=str(limpia), destino=v["muestra"], max=20))
         print(f"\n· {len(distintas)} frase(s) no coinciden con la pantalla: se clonan con su voz "
               f"({', '.join(str(l['n']) for l in distintas)})")
-        ctx = contexto_clon(r, v, excluir={l["n"] for l in distintas})
         for l in distintas:
             dicho = (l.get("resultado") or {}).get("tomas", [{}])[0].get("oido", "—")
-            res = clonar_linea(r, v, l, v["ajustes"]["tomas"], ctx)
+            res = clonar_linea(r, v, l, v["ajustes"]["tomas"])
             res["grabada_decia"] = dicho
             igualar_volumen(RAIZ / res["archivo"])
             r.guardar(v)
