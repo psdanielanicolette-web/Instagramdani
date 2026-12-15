@@ -40,7 +40,8 @@
       "dur": 1.52
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -70,7 +71,8 @@
       "dur": 2.54
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -100,7 +102,8 @@
       "dur": 1.12
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -130,7 +133,8 @@
       "dur": 2.0
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -148,19 +152,39 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P10-reel4-identidad/voz/l05.wav",
-    "duracion": 2.4,
+    "duracion": 4.43,
     "acelerado": 1.0,
-    "parecido": 0.89,
+    "parecido": 1.0,
     "tomas": [
      {
       "toma": 1,
-      "archivo": "salida/P10-reel4-identidad/voz/l05_grabada.wav",
-      "oido": "Entre tantos que hacer, ya no sé dónde estoy.",
-      "parecido": 0.89,
-      "dur": 2.4
+      "archivo": "salida/P10-reel4-identidad/voz/l05_t1.wav",
+      "oido": "Entre tanto hacer, ya no sé dónde estoy yo.",
+      "clonada": true,
+      "parecido": 1.0,
+      "dur": 4.43
+     },
+     {
+      "toma": 2,
+      "archivo": "salida/P10-reel4-identidad/voz/l05_t2.wav",
+      "oido": "Entretanto, hacer, ya no sé dónde estoy yo.",
+      "clonada": true,
+      "parecido": 0.82,
+      "dur": 4.22
+     },
+     {
+      "toma": 3,
+      "archivo": "salida/P10-reel4-identidad/voz/l05_t3.wav",
+      "oido": "Entre tanto hacer, ya no sé dónde doyó.",
+      "clonada": true,
+      "parecido": 0.82,
+      "dur": 5.31
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "clonada",
+    "habla": "Entre tanto hacer, ya no sé dónde ehtoy yo.",
+    "grabada_decia": "Entre tantos que hacer, ya no sé dónde estoy."
    }
   },
   {
@@ -190,7 +214,8 @@
       "dur": 1.5
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -221,7 +246,8 @@
       "dur": 2.88
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   }
  ]
