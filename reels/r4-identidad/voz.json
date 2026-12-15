@@ -155,33 +155,42 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P10-reel4-identidad/voz/l05.wav",
-    "duracion": 4.43,
+    "duracion": 3.41,
     "acelerado": 1.0,
     "parecido": 1.0,
     "tomas": [
      {
       "toma": 1,
       "archivo": "salida/P10-reel4-identidad/voz/l05_t1.wav",
-      "oido": "Entre tanto hacer, ya no sé dónde estoy yo.",
+      "oido": "entre tanto hacer, ya no sé dónde estoy yo.",
       "clonada": true,
       "parecido": 1.0,
-      "dur": 4.43
+      "voz": 0.863,
+      "ritmo": 4.2,
+      "ritmo_ella": 5.2,
+      "dur": 3.41
      },
      {
       "toma": 2,
       "archivo": "salida/P10-reel4-identidad/voz/l05_t2.wav",
-      "oido": "Entretanto, hacer, ya no sé dónde estoy yo.",
+      "oido": "Entretanto hacer, ya no sé dónde estoy yo.",
       "clonada": true,
       "parecido": 0.82,
-      "dur": 4.22
+      "voz": 0.822,
+      "ritmo": 4.5,
+      "ritmo_ella": 5.2,
+      "dur": 3.2
      },
      {
       "toma": 3,
       "archivo": "salida/P10-reel4-identidad/voz/l05_t3.wav",
-      "oido": "Entre tanto hacer, ya no sé dónde doyó.",
+      "oido": "Entre tanto hacer, ya no sé dónde doy yo.",
       "clonada": true,
-      "parecido": 0.82,
-      "dur": 5.31
+      "parecido": 0.89,
+      "voz": 0.827,
+      "ritmo": 3.5,
+      "ritmo_ella": 5.2,
+      "dur": 4.06
      }
     ],
     "avisos": [],
