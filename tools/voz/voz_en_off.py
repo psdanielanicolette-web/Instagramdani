@@ -481,6 +481,8 @@ def cmd_mezclar(a):
     sf.write(str(wav), pista, SR)
     ff("-i", wav, "-b:a", "160k", r.vozdir / f"{r.nombre}_voz_escuchar.mp3")
     print(f"✓ pista de voz: {rel(wav)} ({total:.1f} s, {v['ajustes']['lufs']} LUFS)")
+    if a.solo_audio:  # Daniela escucha primero; el video se mezcla cuando aprueba
+        return
 
     for sufijo in ("1080", "720p"):
         video = Path(a.video) if (a.video and sufijo == "1080") else r.salida / f"{r.nombre}_final_{sufijo}.mp4"
@@ -521,7 +523,8 @@ def main():
     p = sub.add_parser("grabacion"); p.add_argument("carpeta"); p.add_argument("audio")
     p.add_argument("--sin-clonar", action="store_true", help="no clonar las frases que no dijo tal cual")
     p.set_defaults(f=cmd_grabacion)
-    p = sub.add_parser("mezclar"); p.add_argument("carpeta"); p.add_argument("--video"); p.set_defaults(f=cmd_mezclar)
+    p = sub.add_parser("mezclar"); p.add_argument("carpeta"); p.add_argument("--video")
+    p.add_argument("--solo-audio", action="store_true", help="solo la pista y el MP3 de escucha, sin video"); p.set_defaults(f=cmd_mezclar)
     p = sub.add_parser("estado"); p.add_argument("carpeta"); p.set_defaults(f=cmd_estado)
     a = ap.parse_args()
     a.f(a)
