@@ -1,6 +1,6 @@
 {
   "reel": "reel1_ansiedad",
-  "modo": "grabacion",
+  "modo": "clon",
   "muestra": "assets/voz/muestra_daniela.wav",
   "ajustes": {
     "intensidad": 0.45,
@@ -184,22 +184,22 @@
       "toma": null,
       "aprobada": false,
       "resultado": {
-        "toma": 3,
+        "toma": 1,
         "archivo": "salida/P01-reel1-ansiedad/voz/l06.wav",
-        "duracion": 2.21,
-        "acelerado": 1.059,
+        "duracion": 1.85,
+        "acelerado": 1.0,
         "parecido": 1.0,
         "tomas": [
           {
             "toma": 1,
             "archivo": "salida/P01-reel1-ansiedad/voz/l06_t1.wav",
-            "oido": "mi algo puntual",
+            "oido": "ni algo puntual.",
             "clonada": true,
-            "parecido": 0.67,
-            "voz": 0.768,
-            "ritmo": 2.6,
+            "parecido": 1.0,
+            "voz": 0.868,
+            "ritmo": 2.8,
             "ritmo_ella": 5.1,
-            "dur": 2.01
+            "dur": 1.85
           },
           {
             "toma": 2,
@@ -207,10 +207,10 @@
             "oido": "ni algo puntual.",
             "clonada": true,
             "parecido": 1.0,
-            "voz": 0.878,
-            "ritmo": 2.2,
+            "voz": 0.824,
+            "ritmo": 2.4,
             "ritmo_ella": 5.1,
-            "dur": 2.37
+            "dur": 2.13
           },
           {
             "toma": 3,
@@ -218,18 +218,48 @@
             "oido": "ni algo puntual.",
             "clonada": true,
             "parecido": 1.0,
-            "voz": 0.776,
-            "ritmo": 2.2,
+            "voz": 0.764,
+            "ritmo": 2.5,
             "ritmo_ella": 5.1,
-            "dur": 2.33
+            "dur": 2.11
+          },
+          {
+            "toma": 4,
+            "archivo": "salida/P01-reel1-ansiedad/voz/l06_t4.wav",
+            "oido": "ni algo puntual.",
+            "clonada": true,
+            "parecido": 1.0,
+            "voz": 0.759,
+            "ritmo": 2.9,
+            "ritmo_ella": 5.1,
+            "dur": 1.82
+          },
+          {
+            "toma": 5,
+            "archivo": "salida/P01-reel1-ansiedad/voz/l06_t5.wav",
+            "oido": "y me hago puntual.",
+            "clonada": true,
+            "parecido": 0.29,
+            "voz": 0.795,
+            "ritmo": 2.7,
+            "ritmo_ella": 5.1,
+            "dur": 1.96
+          },
+          {
+            "toma": 6,
+            "archivo": "salida/P01-reel1-ansiedad/voz/l06_t6.wav",
+            "oido": "mi algo puntuario.",
+            "clonada": true,
+            "parecido": 0.33,
+            "voz": 0.857,
+            "ritmo": 3.5,
+            "ritmo_ella": 5.1,
+            "dur": 1.5
           }
         ],
-        "avisos": [
-          "no cabe: sobran 0.01 s → acorta 'dice', alarga la frase en reel.json o sube 'velocidad'"
-        ],
+        "avisos": [],
         "origen": "clonada",
-        "habla": "ni algo puntual.",
-        "grabada_decia": "algo puntual."
+        "habla": "ni algo puntual."
       }
     },
     {
@@ -276,80 +306,82 @@
       "toma": null,
       "aprobada": false,
       "resultado": {
-        "toma": 1,
+        "toma": 2,
         "archivo": "salida/P01-reel1-ansiedad/voz/l08.wav",
-        "duracion": 2.2,
-        "acelerado": 1.01,
+        "duracion": 2.45,
+        "acelerado": 1.1,
         "parecido": 1.0,
         "tomas": [
           {
             "toma": 1,
             "archivo": "salida/P01-reel1-ansiedad/voz/l08_t1.wav",
-            "oido": "Adentro me intranquiliza algo.",
+            "oido": "Adentro me inquiriza algo.",
             "clonada": true,
-            "parecido": 1.0,
-            "voz": 0.851,
-            "ritmo": 5.1,
+            "parecido": 0.75,
+            "voz": 0.815,
+            "ritmo": 4.9,
             "ritmo_ella": 5.1,
-            "dur": 2.22
+            "dur": 2.32
           },
           {
             "toma": 2,
             "archivo": "salida/P01-reel1-ansiedad/voz/l08_t2.wav",
-            "oido": "Adentro me entranquiliza algo.",
+            "oido": "Adentro me intranquiliza algo.",
             "clonada": true,
-            "parecido": 0.75,
-            "voz": 0.857,
-            "ritmo": 5.1,
+            "parecido": 1.0,
+            "voz": 0.905,
+            "ritmo": 4.2,
             "ritmo_ella": 5.1,
-            "dur": 2.23
+            "dur": 2.68
           },
           {
             "toma": 3,
             "archivo": "salida/P01-reel1-ansiedad/voz/l08_t3.wav",
-            "oido": "Adentro me entranquiliza algo.",
+            "oido": "Adentro me intransquiviza algo.",
             "clonada": true,
             "parecido": 0.75,
-            "voz": 0.904,
-            "ritmo": 3.7,
-            "ritmo_ella": 5.1,
-            "dur": 3.03
-          },
-          {
-            "toma": 4,
-            "archivo": "salida/P01-reel1-ansiedad/voz/l08_t4.wav",
-            "oido": "Adentro me entranquiliza algo.",
-            "clonada": true,
-            "parecido": 0.75,
-            "voz": 0.831,
-            "ritmo": 5.2,
+            "voz": 0.869,
+            "ritmo": 5.1,
             "ritmo_ella": 5.1,
             "dur": 2.22
           },
           {
+            "toma": 4,
+            "archivo": "salida/P01-reel1-ansiedad/voz/l08_t4.wav",
+            "oido": "Adentro, me entran que vi salvo.",
+            "clonada": true,
+            "parecido": 0.4,
+            "voz": 0.878,
+            "ritmo": 4.4,
+            "ritmo_ella": 5.1,
+            "dur": 2.58
+          },
+          {
             "toma": 5,
             "archivo": "salida/P01-reel1-ansiedad/voz/l08_t5.wav",
-            "oido": "adentro, mientras inquiniza algo.",
+            "oido": "Adentro me encanquilice algo.",
             "clonada": true,
-            "parecido": 0.5,
-            "voz": 0.846,
-            "ritmo": 5.1,
+            "parecido": 0.75,
+            "voz": 0.893,
+            "ritmo": 4.1,
             "ritmo_ella": 5.1,
-            "dur": 2.23
+            "dur": 2.73
           },
           {
             "toma": 6,
             "archivo": "salida/P01-reel1-ansiedad/voz/l08_t6.wav",
-            "oido": "Adentro, me entranquiliza algo.",
+            "oido": "Adentro me tranquiliza algo.",
             "clonada": true,
-            "parecido": 0.75,
-            "voz": 0.895,
-            "ritmo": 4.7,
+            "parecido": 0.89,
+            "voz": 0.867,
+            "ritmo": 5.1,
             "ritmo_ella": 5.1,
-            "dur": 2.44
+            "dur": 2.22
           }
         ],
-        "avisos": [],
+        "avisos": [
+          "no cabe: sobran 0.25 s → acorta 'dice', alarga la frase en reel.json o sube 'velocidad'"
+        ],
         "origen": "clonada",
         "habla": "Adentro me in tranquiliza algo"
       },
@@ -364,26 +396,26 @@
       "limite": 34.75,
       "velocidad": 1.0,
       "intensidad": null,
-      "retraso": null,
+      "retraso": 0.45,
       "toma": null,
       "aprobada": false,
       "resultado": {
         "toma": 2,
         "archivo": "salida/P01-reel1-ansiedad/voz/l09.wav",
-        "duracion": 1.13,
+        "duracion": 1.07,
         "acelerado": 1.0,
         "parecido": 1.0,
         "tomas": [
           {
             "toma": 1,
             "archivo": "salida/P01-reel1-ansiedad/voz/l09_t1.wav",
-            "oido": "No sé qué es.",
+            "oido": "que no sé qué es.",
             "clonada": true,
-            "parecido": 0.89,
-            "voz": 0.727,
+            "parecido": 1.0,
+            "voz": 0.778,
             "ritmo": 5.2,
             "ritmo_ella": 5.1,
-            "dur": 1.03
+            "dur": 1.04
           },
           {
             "toma": 2,
@@ -391,10 +423,10 @@
             "oido": "que no sé qué es.",
             "clonada": true,
             "parecido": 1.0,
-            "voz": 0.807,
-            "ritmo": 4.7,
+            "voz": 0.834,
+            "ritmo": 5.1,
             "ritmo_ella": 5.1,
-            "dur": 1.13
+            "dur": 1.07
           },
           {
             "toma": 3,
@@ -402,16 +434,48 @@
             "oido": "que no sé qué es.",
             "clonada": true,
             "parecido": 1.0,
-            "voz": 0.775,
-            "ritmo": 4.6,
+            "voz": 0.816,
+            "ritmo": 4.2,
             "ritmo_ella": 5.1,
-            "dur": 1.18
+            "dur": 1.28
+          },
+          {
+            "toma": 4,
+            "archivo": "salida/P01-reel1-ansiedad/voz/l09_t4.wav",
+            "oido": "que no sé qué es.",
+            "clonada": true,
+            "parecido": 1.0,
+            "voz": 0.8,
+            "ritmo": 5.2,
+            "ritmo_ella": 5.1,
+            "dur": 1.04
+          },
+          {
+            "toma": 5,
+            "archivo": "salida/P01-reel1-ansiedad/voz/l09_t5.wav",
+            "oido": "que no sé qué es.",
+            "clonada": true,
+            "parecido": 1.0,
+            "voz": 0.752,
+            "ritmo": 5.2,
+            "ritmo_ella": 5.1,
+            "dur": 1.04
+          },
+          {
+            "toma": 6,
+            "archivo": "salida/P01-reel1-ansiedad/voz/l09_t6.wav",
+            "oido": "que no se que es",
+            "clonada": true,
+            "parecido": 1.0,
+            "voz": 0.762,
+            "ritmo": 4.2,
+            "ritmo_ella": 5.1,
+            "dur": 1.28
           }
         ],
         "avisos": [],
         "origen": "clonada",
-        "habla": "que no sé qué es.",
-        "grabada_decia": "no sé qué es."
+        "habla": "que no sé qué es."
       }
     }
   ]
