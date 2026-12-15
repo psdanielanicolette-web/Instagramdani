@@ -31,7 +31,7 @@ Uso: `/voz <N> [instrucción]` (por ejemplo `/voz 3`, `/voz 3 la frase 4 más le
      ```bash
      python3 tools/voz/voz_en_off.py generar reels/rN-*
      ```
-   - **Grabación real de Daniela** (manda sobre la clonada): la limpia, la transcribe y corta cada frase (si repitió una frase por un error, usa la última).
+   - **Grabación real de Daniela** (manda sobre la clonada): la limpia, la transcribe y corta cada frase (si repitió una frase por un error, usa la última). **Si una frase no la dijo tal cual está en pantalla (parecido bajo 95 %) o no aparece, se clona con su voz el texto exacto, automáticamente y sin preguntarle** (permiso de Daniela del 15-12). Si no hay muestra guardada, se saca de esa misma grabación. En el estado, la línea queda con `origen: "clonada"` y `grabada_decia` (lo que ella dijo). `--sin-clonar` lo apaga.
      ```bash
      python3 tools/voz/voz_en_off.py grabacion reels/rN-* assets/voz/<grabacion>.m4a
      ```
@@ -60,6 +60,7 @@ Uso: `/voz <N> [instrucción]` (por ejemplo `/voz 3`, `/voz 3 la frase 4 más le
    | "me gustaba la otra toma" | `toma`: número de la toma (están en `salida/.../voz/lNN_tK.wav`) |
    | "dilo distinto" (otras palabras) | `dice`, **solo con texto validado por Teo** |
    | "esa quedó bien" | `aprobada: true` (no se vuelve a generar) |
+   | "esa palabra suena rara" | `pronuncia`: cómo debe leerla el motor (manda sobre la regla automática) |
 
    ```bash
    python3 tools/voz/voz_en_off.py generar reels/rN-* --solo 3,5
@@ -67,6 +68,16 @@ Uso: `/voz <N> [instrucción]` (por ejemplo `/voz 3`, `/voz 3 la frase 4 más le
    Para cambiar el momento en que aparece una frase, edita `desde`/`hasta` en el `reel.json` y corre `preparar` de nuevo (el texto en pantalla y la voz se mueven juntos).
 6. **Mezcla final** (cuando el reel ya está renderizado con `producir_reel.py --render`): vuelve a correr `mezclar`. Deja `<nombre>_con_voz_1080.mp4` y `<nombre>_con_voz_720p.mp4` en la carpeta de salida (H.264 + AAC, −16 LUFS, techo −1 dBFS, misma duración que el reel). Verifica con `ffprobe` que tenga audio y dure lo mismo.
 7. **Cierre:** anota en la ficha del reel la ruta usada (clonada o grabada), las tomas elegidas y los avisos; commit en español solo de `voz.json` (los audios no van a git: el repositorio es público).
+
+## Habla chilena (decisión del 15-12)
+Daniela pidió una voz adaptada al **habla**, no al lenguaje: el habla es cómo se usa la lengua en un contexto situado. Una voz clonada que pronuncia cada "s" delata que es clonada. Por eso **el texto en pantalla no cambia**, pero el motor lee una versión en habla chilena (`habla_chilena()` en `voz_en_off.py`):
+- la "s" antes de consonante se aspira: "estoy" → "ehtoy", "descansar" → "dehcansar" (salvo en la primera palabra de la frase: ahí el motor lee "Ehtoy" como "Ato y");
+- la "s" final se aspira si la palabra siguiente empieza con consonante: "es domingo" → "eh domingo" (antes de vocal o de una pausa se mantiene);
+- "-ado" al final se relaja: "atrasado" → "atrasao".
+Whisper verifica la toma comparando con el texto y con su pronunciación. Para una línea en habla neutra: `"ajustes": {"habla": "neutra"}`; para una palabra puntual: `pronuncia` en la línea. La regla la afina el agente `voz-en-off` escuchando las tomas.
+
+## Trabajo a dúo
+La sesión principal produce los reels y mantiene `tools/voz/voz_en_off.py`; el agente `voz-en-off` (otra sesión) pone la voz, ajusta las frases que Daniela pide y afina el habla. Antes de editar el script, uno avisa al otro y trae lo último de la rama del otro (merge), para no pisarse.
 
 ## Si algo falla
 - "falta el motor de voz": corre `bash tools/voz/instalar_voz.sh`.

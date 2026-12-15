@@ -246,6 +246,50 @@ def encajar(src, dst, linea, v):
     return round(factor, 3), round(final, 2), round(max(sobra, 0), 2)
 
 
+# ── habla chilena (15-12) ──────────────────────────────────────────────────
+# El texto en pantalla es la lengua; lo que dice la voz es el habla: la forma en que Daniela,
+# chilena, usa la lengua en situación. La voz clonada no lee el texto escrito: lee su pronunciación.
+#   · /s/ antes de consonante se aspira hasta casi perderse: "estoy" → "ehtoy", "mismo" → "mihmo",
+#     "más tarde" → "máh tarde". Antes de vocal se mantiene ("es así"), igual que al final de la frase.
+#   · -ado → -ao: "atrasado" → "atrasao", "apretado" → "apretao" (registro cuidado, no el más coloquial:
+#     -ido y -ada se mantienen).
+# Una línea puede traer "pronuncia" escrito a mano: eso manda. "habla": "neutra" en ajustes lo apaga.
+VOCALES = "aeiouáéíóúü"
+
+
+def habla_chilena(texto):
+    palabras = texto.split()
+    out = []
+    for k, p in enumerate(palabras):
+        sig = palabras[k + 1] if k + 1 < len(palabras) else ""
+        letra_sig = next((c.lower() for c in sig if c.isalpha()), "")
+        # -ado al final de la palabra (con su puntuación detrás)
+        p = re.sub(r"(?i)([a-záéíóú]{2,})ado(?=[^a-záéíóúñ]*$)", lambda m: m.group(1) + "ao", p)
+        # la primera palabra de la frase no se aspira: al inicio el motor lee "Ehtoy" como "Ato y"
+        # y "Eh" como una muletilla (prueba del 15-12)
+        if k == 0:
+            out.append(p)
+            continue
+        # "es" escrito "eh" se lee como muletilla ("No, eh, que…"; prueba del 15-12): las palabras
+        # de dos letras quedan como están
+        if len(re.sub(r"[^a-záéíóúñ]", "", p.lower())) <= 2:
+            out.append(p)
+            continue
+        # s antes de consonante dentro de la palabra
+        p = re.sub(r"(?i)s(?=[bcdfgjklmnpqrstvwxyzñ])", "h", p)
+        # s final de palabra antes de una palabra que empieza con consonante (no al final de la frase)
+        if letra_sig and letra_sig not in VOCALES and letra_sig != "h" and not re.search(r"[,.;:!?—–]$", p):
+            p = re.sub(r"(?i)s$", "h", p)
+        out.append(p)
+    return " ".join(out)
+
+
+def pronunciacion(v, l):
+    if l.get("pronuncia"):
+        return l["pronuncia"]
+    return l["dice"] if v["ajustes"].get("habla", "chilena") == "neutra" else habla_chilena(l["dice"])
+
+
 def lineas_pedidas(v, solo):
     if not solo:
         return [l for l in v["lineas"] if not l.get("aprobada")]
@@ -345,7 +389,7 @@ def igualar(p, linea, v, perfil):
         ff("-i", p, "-af", f"silenceremove=stop_periods=-1:stop_duration={pmax}:stop_threshold=-42dB:stop_silence={pmax}", tmp)
         tmp.replace(p)
     if v["ajustes"].get("igualar_ritmo", True) and perfil["ritmo"]:
-        propio = silabas(linea.get("pronuncia") or linea["dice"]) / max(duracion(p) - 0.08, 0.3)
+        propio = silabas(linea["dice"]) / max(duracion(p) - 0.08, 0.3)
         factor = float(np.clip(perfil["ritmo"] / propio, 0.9, 1.3))
         if abs(factor - 1) > 0.02:
             tmp = p.with_suffix(".ritmo.wav")
@@ -365,44 +409,64 @@ def cmd_generar(a):
         sys.exit(f"✗ falta la muestra de voz {rel(muestra)}: corre  muestra <audio de Daniela>")
     r.vozdir.mkdir(parents=True, exist_ok=True)
     tomas = a.tomas or v["ajustes"]["tomas"]
-    tts = modelos()["tts"]
-    pedidas = lineas_pedidas(v, a.solo)
-    reales = clips_reales(r, v, excluir={l["n"] for l in pedidas})
-    # probado el 15-12: una muestra continua (su lectura de corrido) da más parecido (≈90 %) que unir
-    # frases sueltas del reel (≈84 %); por eso la del reel es solo una opción
-    if reales and a.muestra_reel:
-        muestra_rel = armar_muestra_reel(r, reales)
-        print(f"· muestra del propio reel: {rel(muestra_rel)} ({len(reales)} frases reales de Daniela)")
-    else:
-        muestra_rel = RAIZ / v["muestra"]
-    perfil = perfil_voz(reales or [muestra_rel], tts)
-    print(f"· su ritmo en este reel: {perfil['ritmo']:.1f} sílabas por segundo")
-
-    for l in pedidas:
-        print(f"\n[{l['n']}] «{l['dice']}»  ({l['escena']}, {l['desde']}→{l['limite']} s)")
-        candidatas = []
-        for k in range(1, tomas + 1):
-            torch.manual_seed(v["ajustes"]["semilla"] * 100 + l["n"] * 10 + k)
-            wav = tts.generate(
-                l.get("pronuncia") or l["dice"], language_id="es",
-                audio_prompt_path=str(RAIZ / l["muestra"]) if l.get("muestra") else str(muestra_rel),
-                exaggeration=ajuste(v, l, "intensidad"), cfg_weight=ajuste(v, l, "pausa"),
-                temperature=ajuste(v, l, "temperatura"))
-            p = r.vozdir / f"l{l['n']:02d}_t{k}.wav"
-            ta.save(str(p), wav, tts.sr)
-            recortar_silencio(p)
-            igualar(p, l, v, perfil)
-            oido = " ".join(w for w, _, _ in transcribir(p))
-            nota = parecido(oido, l["dice"])
-            sim = similitud(p, perfil, tts)
-            ritmo = silabas(l["dice"]) / max(duracion(p) - 0.08, 0.3)
-            candidatas.append({"toma": k, "archivo": rel(p), "oido": oido, "parecido": round(nota, 2),
-                               "voz": round(sim, 3), "ritmo": round(ritmo, 1), "ritmo_ella": round(perfil["ritmo"], 1),
-                               "dur": round(duracion(p), 2)})
-            print(f"   toma {k}: texto {nota:.0%} · su voz {sim:.0%} · {ritmo:.1f} síl/s · {duracion(p):.1f} s · «{oido}»")
-        l["resultado"] = elegir(r, v, l, candidatas)
+    for l in lineas_pedidas(v, a.solo):
+        clonar_linea(r, v, l, tomas, muestra_reel=a.muestra_reel)
         r.guardar(v)  # se guarda línea a línea: si se corta, no se pierde lo hecho
     cmd_estado(a)
+
+
+_PERFILES = {}
+
+
+def perfil_del_reel(r, v, muestra_reel=False):
+    """Muestra y perfil de su voz (ritmo, huella) para este reel; se calcula una vez por reel."""
+    if r.nombre not in _PERFILES:
+        tts = modelos()["tts"]
+        reales = clips_reales(r, v, excluir={l["n"] for l in v["lineas"]
+                                             if (l.get("resultado") or {}).get("origen") == "clonada"})
+        # probado el 15-12: una muestra continua (su lectura de corrido) da más parecido (≈90 %) que unir
+        # frases sueltas del reel (≈84 %); por eso la del reel es solo una opción
+        muestra = armar_muestra_reel(r, reales) if (reales and muestra_reel) else RAIZ / v["muestra"]
+        perfil = perfil_voz(reales or [muestra], tts)
+        print(f"· muestra {rel(muestra)} · su ritmo en este reel: {perfil['ritmo']:.1f} sílabas por segundo")
+        _PERFILES[r.nombre] = (muestra, perfil)
+    return _PERFILES[r.nombre]
+
+
+def clonar_linea(r, v, l, tomas, muestra_reel=False):
+    """Genera la línea con la voz clonada, en habla chilena, a su ritmo, y elige la toma más parecida a ella."""
+    import torch
+    import torchaudio as ta
+    tts = modelos()["tts"]
+    muestra, perfil = perfil_del_reel(r, v, muestra_reel)
+    lee = pronunciacion(v, l)
+    print(f"\n[{l['n']}] «{l['dice']}»  ({l['escena']}, {l['desde']}→{l['limite']} s)")
+    if lee != l["dice"]:
+        print(f"   habla: «{lee}»")
+    candidatas = []
+    for k in range(1, tomas + 1):
+        torch.manual_seed(v["ajustes"]["semilla"] * 100 + l["n"] * 10 + k)
+        wav = tts.generate(
+            lee, language_id="es", audio_prompt_path=str(RAIZ / l["muestra"]) if l.get("muestra") else str(muestra),
+            exaggeration=ajuste(v, l, "intensidad"), cfg_weight=ajuste(v, l, "pausa"),
+            temperature=ajuste(v, l, "temperatura"))
+        p = r.vozdir / f"l{l['n']:02d}_t{k}.wav"
+        ta.save(str(p), wav, tts.sr)
+        recortar_silencio(p)
+        igualar(p, l, v, perfil)
+        oido = " ".join(w for w, _, _ in transcribir(p))
+        # se compara con el texto y con su pronunciación ("ehtoy" también es "estoy")
+        nota = max(parecido(oido, l["dice"]), parecido(oido, lee))
+        sim = similitud(p, perfil, tts)
+        ritmo = silabas(l["dice"]) / max(duracion(p) - 0.08, 0.3)
+        candidatas.append({"toma": k, "archivo": rel(p), "oido": oido, "clonada": True,
+                           "parecido": round(nota, 2), "voz": round(sim, 3), "ritmo": round(ritmo, 1),
+                           "ritmo_ella": round(perfil["ritmo"], 1), "dur": round(duracion(p), 2)})
+        print(f"   toma {k}: texto {nota:.0%} · su voz {sim:.0%} · {ritmo:.1f} síl/s · {duracion(p):.1f} s · «{oido}»")
+    l["resultado"] = elegir(r, v, l, candidatas)
+    l["resultado"]["origen"] = "clonada"
+    l["resultado"]["habla"] = lee
+    return l["resultado"]
 
 
 def elegir(r, v, l, candidatas):
@@ -455,6 +519,7 @@ def cmd_grabacion(a):
                     mejor = (nota, (i, j))
         if not mejor[1]:
             print(f"   ⚠ [{l['n']}] no encontré «{l['dice']}» en la grabación")
+            l.pop("resultado", None)  # se clona más abajo
             continue
         i, j = mejor[1]
         # la primera palabra dicha distinta ("Quizás" por "Quizá") también es parte de la frase
@@ -477,8 +542,38 @@ def cmd_grabacion(a):
                  "parecido": round(mejor[0], 2), "dur": round(fin_t - ini, 2)}]
         print(f"[{l['n']}] {ini:.2f}→{fin_t:.2f} s · {mejor[0]:.0%} · «{cand[0]['oido']}»")
         l["resultado"] = elegir(r, v, dict(l, toma=1), cand)
+        l["resultado"]["origen"] = "grabada"
     r.guardar(v)
+
+    # Decisión de Daniela (15-12): si una frase no la dijo tal cual está en pantalla (o no está en la
+    # grabación), se clona con su voz el texto exacto, en habla chilena, sin preguntarle.
+    # Una línea "aprobada" o con "toma" fijada a mano no se toca.
+    distintas = [l for l in v["lineas"] if not l.get("aprobada") and not l.get("toma")
+                 and (not l.get("resultado") or l["resultado"].get("parecido", 0) < EXACTA)]
+    if distintas and not a.sin_clonar:
+        muestra = RAIZ / v["muestra"]
+        if not muestra.exists():  # sin muestra guardada: se toma de esta misma grabación (mismo micrófono)
+            print(f"\n· no hay muestra de voz: la saco de esta grabación → {rel(muestra)}")
+            cmd_muestra(argparse.Namespace(audio=str(limpia), destino=v["muestra"], max=20))
+        print(f"\n· {len(distintas)} frase(s) no coinciden con la pantalla: se clonan con su voz "
+              f"({', '.join(str(l['n']) for l in distintas)})")
+        for l in distintas:
+            dicho = (l.get("resultado") or {}).get("tomas", [{}])[0].get("oido", "—")
+            res = clonar_linea(r, v, l, v["ajustes"]["tomas"])
+            res["grabada_decia"] = dicho
+            igualar_volumen(RAIZ / res["archivo"])
+            r.guardar(v)
     cmd_estado(a)
+
+
+EXACTA = 0.95  # bajo esto, la frase grabada no dice lo que está en pantalla
+
+
+def igualar_volumen(wav):
+    """La línea clonada queda al mismo volumen que la grabación limpia (-18 LUFS)."""
+    tmp = wav.with_suffix(".tmp.wav")
+    ff("-i", wav, "-af", "loudnorm=I=-18:TP=-2:LRA=7", "-ar", SR, tmp)
+    tmp.replace(wav)
 
 
 # ── mezclar ────────────────────────────────────────────────────────────────
@@ -518,6 +613,8 @@ def cmd_mezclar(a):
     sf.write(str(wav), pista, SR)
     ff("-i", wav, "-b:a", "160k", r.vozdir / f"{r.nombre}_voz_escuchar.mp3")
     print(f"✓ pista de voz: {rel(wav)} ({total:.1f} s, {v['ajustes']['lufs']} LUFS)")
+    if a.solo_audio:  # Daniela escucha primero; el video se mezcla cuando aprueba
+        return
 
     for sufijo in ("1080", "720p"):
         video = Path(a.video) if (a.video and sufijo == "1080") else r.salida / f"{r.nombre}_final_{sufijo}.mp4"
@@ -664,8 +761,11 @@ def main():
     p = sub.add_parser("generar"); p.add_argument("carpeta"); p.add_argument("--solo"); p.add_argument("--tomas", type=int)
     p.add_argument("--muestra-reel", action="store_true", help="usar como muestra sus frases reales del reel unidas")
     p.set_defaults(f=cmd_generar)
-    p = sub.add_parser("grabacion"); p.add_argument("carpeta"); p.add_argument("audio"); p.set_defaults(f=cmd_grabacion)
-    p = sub.add_parser("mezclar"); p.add_argument("carpeta"); p.add_argument("--video"); p.set_defaults(f=cmd_mezclar)
+    p = sub.add_parser("grabacion"); p.add_argument("carpeta"); p.add_argument("audio")
+    p.add_argument("--sin-clonar", action="store_true", help="no clonar las frases que no dijo tal cual")
+    p.set_defaults(f=cmd_grabacion)
+    p = sub.add_parser("mezclar"); p.add_argument("carpeta"); p.add_argument("--video")
+    p.add_argument("--solo-audio", action="store_true", help="solo la pista y el MP3 de escucha, sin video"); p.set_defaults(f=cmd_mezclar)
     p = sub.add_parser("compactar"); p.add_argument("carpeta"); p.add_argument("--aplicar", action="store_true")
     p.add_argument("--hueco", type=float, default=0.35, help="pausa entre frases seguidas (s)")
     p.add_argument("--respiro", type=float, default=3.5, help="largo máximo del respiro sin texto (s)")

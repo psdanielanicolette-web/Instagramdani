@@ -1,6 +1,6 @@
 {
  "reel": "reel3_soledad",
- "modo": "clon",
+ "modo": "grabacion",
  "muestra": "assets/voz/muestra_daniela.wav",
  "ajustes": {
   "intensidad": 0.45,
@@ -43,7 +43,8 @@
       "dur": 1.96
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -61,7 +62,7 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P07-reel3-soledad/voz/l02.wav",
-    "duracion": 1.06,
+    "duracion": 1.1,
     "acelerado": 1.0,
     "parecido": 1.0,
     "tomas": [
@@ -69,64 +70,73 @@
       "toma": 1,
       "archivo": "salida/P07-reel3-soledad/voz/l02_t1.wav",
       "oido": "Me río cuando toca.",
+      "clonada": true,
       "parecido": 1.0,
-      "voz": 0.858,
-      "ritmo": 6.1,
-      "ritmo_ella": 5.9,
-      "dur": 1.06
+      "voz": 0.869,
+      "ritmo": 5.9,
+      "ritmo_ella": 5.7,
+      "dur": 1.1
      },
      {
       "toma": 2,
       "archivo": "salida/P07-reel3-soledad/voz/l02_t2.wav",
       "oido": "Me río cuando toca.",
+      "clonada": true,
       "parecido": 1.0,
-      "voz": 0.838,
+      "voz": 0.846,
       "ritmo": 3.2,
-      "ritmo_ella": 5.9,
+      "ritmo_ella": 5.7,
       "dur": 1.93
      },
      {
       "toma": 3,
       "archivo": "salida/P07-reel3-soledad/voz/l02_t3.wav",
       "oido": "Me reo cuando toca.",
+      "clonada": true,
       "parecido": 0.75,
-      "voz": 0.828,
+      "voz": 0.833,
       "ritmo": 3.5,
-      "ritmo_ella": 5.9,
+      "ritmo_ella": 5.7,
       "dur": 1.79
      },
      {
       "toma": 4,
       "archivo": "salida/P07-reel3-soledad/voz/l02_t4.wav",
       "oido": "Me vio cuando toca.",
+      "clonada": true,
       "parecido": 0.75,
-      "voz": 0.801,
+      "voz": 0.806,
       "ritmo": 3.8,
-      "ritmo_ella": 5.9,
+      "ritmo_ella": 5.7,
       "dur": 1.65
      },
      {
       "toma": 5,
       "archivo": "salida/P07-reel3-soledad/voz/l02_t5.wav",
       "oido": "Me río cuando toca.",
+      "clonada": true,
       "parecido": 1.0,
-      "voz": 0.831,
+      "voz": 0.829,
       "ritmo": 4.0,
-      "ritmo_ella": 5.9,
+      "ritmo_ella": 5.7,
       "dur": 1.59
      },
      {
       "toma": 6,
       "archivo": "salida/P07-reel3-soledad/voz/l02_t6.wav",
       "oido": "Me juyo cuando toca.",
+      "clonada": true,
       "parecido": 0.75,
-      "voz": 0.85,
+      "voz": 0.853,
       "ritmo": 3.8,
-      "ritmo_ella": 5.9,
+      "ritmo_ella": 5.7,
       "dur": 1.64
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "clonada",
+    "habla": "Me río cuando toca,",
+    "grabada_decia": "me río cuando me toca,"
    }
   },
   {
@@ -156,7 +166,8 @@
       "dur": 1.2
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -186,7 +197,8 @@
       "dur": 2.22
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -216,7 +228,8 @@
       "dur": 2.74
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -246,7 +259,8 @@
       "dur": 1.4
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -277,7 +291,8 @@
       "dur": 2.82
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   }
  ]

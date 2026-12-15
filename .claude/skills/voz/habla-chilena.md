@@ -26,5 +26,11 @@ El motor (Chatterbox Multilingual) no tiene un "español de Chile": el acento lo
 
 Referencia: sus frases reales dan entre 85 % y 92 % de parecido con su propio perfil; una toma clonada aceptable está en ese mismo rango.
 
+## Habla en el texto que lee el motor (`habla_chilena()`, 15-12)
+La voz clonada no lee el texto escrito, sino cómo se dice: "s" aspirada antes de consonante ("ehtoy", "dihtancia", "ehpacio", "dehcansar") y "-ado" → "-ao" ("apretao", "atrasao"). El texto en pantalla no cambia, y `pronuncia` por línea manda sobre la regla.
+- La primera palabra de la frase no se toca: al inicio, el motor lee "Ehtoy" como "Ato y".
+- Las palabras de dos letras no se tocan: "No eh que…" se lee como muletilla ("No, eh, que…"; "Sé que no. Hey, la reunión…").
+- Con "ehtoy" y "ehté" el motor se equivoca en ≈1 de cada 2 tomas ("dónde tuyo", "he de fallando"). Por eso se hacen 6 tomas y gana la que Whisper oye igual al texto.
+
 ## Lo que no alcanza el clon local
 El acento se copia solo en parte. Si la voz clonada todavía no suena a ella, la alternativa es un servicio de pago (ElevenLabs), que clona mejor el acento con 1-2 minutos de muestra, pero la voz pasa por sus servidores: lo decide Daniela.

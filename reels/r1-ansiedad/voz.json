@@ -3,14 +3,17 @@
  "modo": "grabacion",
  "muestra": "assets/voz/muestra_daniela.wav",
  "ajustes": {
-  "intensidad": 0.4,
-  "pausa": 0.35,
+  "intensidad": 0.45,
+  "pausa": 0.6,
   "temperatura": 0.75,
-  "tomas": 3,
+  "tomas": 6,
   "retraso": 0.15,
   "max_acelerar": 1.1,
   "lufs": -16.0,
-  "semilla": 7
+  "semilla": 7,
+  "igualar_ritmo": true,
+  "pausa_max": 0.22,
+  "igualar_timbre": false
  },
  "lineas": [
   {
@@ -40,7 +43,8 @@
       "dur": 2.02
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -70,7 +74,8 @@
       "dur": 1.2
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -100,7 +105,8 @@
       "dur": 2.14
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -130,7 +136,8 @@
       "dur": 1.86
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -160,7 +167,8 @@
       "dur": 1.54
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -176,23 +184,43 @@
    "toma": null,
    "aprobada": false,
    "resultado": {
-    "toma": 1,
+    "toma": 3,
     "archivo": "salida/P01-reel1-ansiedad/voz/l06.wav",
-    "duracion": 0.8,
-    "acelerado": 1.0,
-    "parecido": 0.8,
+    "duracion": 2.73,
+    "acelerado": 1.1,
+    "parecido": 1.0,
     "tomas": [
      {
       "toma": 1,
-      "archivo": "salida/P01-reel1-ansiedad/voz/l06_grabada.wav",
-      "oido": "algo puntual.",
-      "parecido": 0.8,
-      "dur": 0.8
+      "archivo": "salida/P01-reel1-ansiedad/voz/l06_t1.wav",
+      "oido": "mi algo puntuario",
+      "clonada": true,
+      "parecido": 0.33,
+      "dur": 2.62
+     },
+     {
+      "toma": 2,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l06_t2.wav",
+      "oido": "ni algo puntual.",
+      "clonada": true,
+      "parecido": 1.0,
+      "dur": 3.08
+     },
+     {
+      "toma": 3,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l06_t3.wav",
+      "oido": "ni algo puntual.",
+      "clonada": true,
+      "parecido": 1.0,
+      "dur": 3.02
      }
     ],
     "avisos": [
-     "dijo «algo puntual.»: escucha la toma o genera más"
-    ]
+     "no cabe: sobran 0.53 s → acorta 'dice', alarga la frase en reel.json o sube 'velocidad'"
+    ],
+    "origen": "clonada",
+    "habla": "ni algo puntual.",
+    "grabada_decia": "algo puntual."
    }
   },
   {
@@ -222,7 +250,8 @@
       "dur": 2.58
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -240,21 +269,42 @@
    "resultado": {
     "toma": 1,
     "archivo": "salida/P01-reel1-ansiedad/voz/l08.wav",
-    "duracion": 2.2,
-    "acelerado": 1.0,
+    "duracion": 2.31,
+    "acelerado": 1.1,
     "parecido": 0.75,
     "tomas": [
      {
       "toma": 1,
-      "archivo": "salida/P01-reel1-ansiedad/voz/l08_grabada.wav",
-      "oido": "Dentro algo me intranquiliza",
+      "archivo": "salida/P01-reel1-ansiedad/voz/l08_t1.wav",
+      "oido": "Adentro me indranquiliza algo.",
+      "clonada": true,
       "parecido": 0.75,
-      "dur": 2.2
+      "dur": 2.55
+     },
+     {
+      "toma": 2,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l08_t2.wav",
+      "oido": "Adentro, mientras anchiviza algo.",
+      "clonada": true,
+      "parecido": 0.5,
+      "dur": 3.13
+     },
+     {
+      "toma": 3,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l08_t3.wav",
+      "oido": "Adentro me indranquiliza algo.",
+      "clonada": true,
+      "parecido": 0.75,
+      "dur": 3.37
      }
     ],
     "avisos": [
-     "dijo «Dentro algo me intranquiliza»: escucha la toma o genera más"
-    ]
+     "dijo «Adentro me indranquiliza algo.»: escucha la toma o genera más",
+     "no cabe: sobran 0.11 s → acorta 'dice', alarga la frase en reel.json o sube 'velocidad'"
+    ],
+    "origen": "clonada",
+    "habla": "Adentro me intranquiliza algo",
+    "grabada_decia": "Dentro algo me intranquiliza"
    }
   },
   {
@@ -270,21 +320,41 @@
    "toma": null,
    "aprobada": false,
    "resultado": {
-    "toma": 1,
+    "toma": 3,
     "archivo": "salida/P01-reel1-ansiedad/voz/l09.wav",
-    "duracion": 0.84,
+    "duracion": 1.53,
     "acelerado": 1.0,
-    "parecido": 0.89,
+    "parecido": 1.0,
     "tomas": [
      {
       "toma": 1,
-      "archivo": "salida/P01-reel1-ansiedad/voz/l09_grabada.wav",
-      "oido": "no sé qué es.",
+      "archivo": "salida/P01-reel1-ansiedad/voz/l09_t1.wav",
+      "oido": "No sé que es.",
+      "clonada": true,
       "parecido": 0.89,
-      "dur": 0.84
+      "dur": 1.3
+     },
+     {
+      "toma": 2,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l09_t2.wav",
+      "oido": "que no sé qué es.",
+      "clonada": true,
+      "parecido": 1.0,
+      "dur": 1.49
+     },
+     {
+      "toma": 3,
+      "archivo": "salida/P01-reel1-ansiedad/voz/l09_t3.wav",
+      "oido": "que no sé qué es.",
+      "clonada": true,
+      "parecido": 1.0,
+      "dur": 1.53
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "clonada",
+    "habla": "que no sé qué es.",
+    "grabada_decia": "no sé qué es."
    }
   }
  ]
