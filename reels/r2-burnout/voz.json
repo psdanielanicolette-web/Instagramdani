@@ -40,7 +40,8 @@
       "dur": 2.1
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -70,7 +71,8 @@
       "dur": 0.58
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -100,7 +102,8 @@
       "dur": 2.22
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -130,7 +133,8 @@
       "dur": 1.58
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -160,7 +164,8 @@
       "dur": 1.48
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -190,7 +195,8 @@
       "dur": 1.22
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -220,7 +226,8 @@
       "dur": 1.22
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -250,7 +257,8 @@
       "dur": 1.92
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   },
   {
@@ -281,7 +289,8 @@
       "dur": 2.94
      }
     ],
-    "avisos": []
+    "avisos": [],
+    "origen": "grabada"
    }
   }
  ]
