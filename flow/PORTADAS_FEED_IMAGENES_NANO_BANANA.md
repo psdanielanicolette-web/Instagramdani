@@ -4,7 +4,7 @@ Las genera Daniela con Nano Banana. Van en las portadas **pares** del ajedrez (P
 sobre blanco, con la frase debajo. Las impares son la frase sobre rosa palo.
 
 **Cómo generarlas**
-- Formato **1:1** (cuadrada); el panel de la portada es casi cuadrado.
+- Formato **1:1** (cuadrada). **Estilo: ilustración editorial en line art** (no foto, no dibujo infantil): blanco dominante y solo 2 elementos pintados con la paleta.
 - Una imagen por portada. Guardarlas como `assets/feed/fotos/p02.png`, `p04.png`… y avisar: el script las monta solo.
 - Para que las 6 se vean de una misma serie, **pegar siempre el bloque «Estilo común»** al final de cada prompt.
 
@@ -15,10 +15,12 @@ habitando una vida**. Objetos cotidianos en los que se lee una presencia o una a
 
 ---
 
-## Estilo común (pegar al final de cada prompt)
+## Estilo común (pegar al final de cada prompt) · ILUSTRACIÓN EDITORIAL (20-12)
+
+Modelo aprobado como referencia de estilo: `assets/feed/modelo/p06_modelo.png` (adjuntarlo en Nano Banana como referencia de estilo).
 
 ```
-Editorial still-life photograph, minimal and serene, for a clinical psychologist's Instagram. Soft natural daylight, calm and stable composition, generous white space. Palette: warm white walls and surfaces, soft dusty pink (#F4D5DC) and a few muted sage green (#A9BAA0) details, light oak wood. Matte textures, soft shadows, high-end interior magazine look, 1:1. No people, no hands, no faces, no text or letters, no logos, no religious objects, nothing dramatic.
+Editorial line-art illustration, refined and adult, for a clinical psychologist's Instagram — not childish, not cartoon, not cute. Fine uniform black line of constant weight (thin, like a technical pen), precise clean geometry, no sketchy strokes, no outlines of varying thickness. Almost everything is white: white walls, white objects, white background, generous empty space, calm stable centered composition. Only TWO small elements are filled with flat color, and only from this palette: beige #EED3BB, sage green #A9BAA0, olive #3F4A3A, light oak wood #D7B18F. No other colors, no gradients, no shading, no textures, no shadows except a single thin line. No people, no hands, no faces, no text or letters, no logos. Square 1:1. Style of a high-end interior design magazine illustration.
 ```
 
 ---
@@ -39,7 +41,7 @@ A tidy white desk at dusk: the laptop is closed, yet the small desk lamp is stil
 sobre ella, la ropa del día doblada y la cartera preparada. Todo en orden; falta quien la habite.
 
 ```
-A perfectly made bed with crisp white linen in bright midday light. On the bed lie a neatly folded outfit and a small bag, prepared and waiting; a dusty pink throw folded at the foot. Everything in order and ready, and nobody inhabiting it. Quiet, still, a little too neat.
+A perfectly made bed with crisp white linen in bright midday light. On the bed lie a neatly folded outfit and a small bag, prepared and waiting; a beige throw folded at the foot. Everything in order and ready, and nobody inhabiting it. Quiet, still, a little too neat.
 ```
 
 ## P6 · Puente · Burnout — «No volver a funcionar. / Volver a estar.»
@@ -54,11 +56,11 @@ Morning light through an open window, a sheer white linen curtain gently lifted 
 ## P8 · Carrusel · Soledad — «Te quieren. / Y aun así, lejos.»
 **Sentido profundo:** presente en lo social, ausente de sí en el vínculo; la desconexión tiene contorno.
 **Idea:** la compañía está, y la distancia también: en la entrada de una casa, varios abrigos colgados juntos en
-una percha y una bufanda rosa palo colgada sola en el gancho de al lado. Nadie está solo en la escena; la distancia
+una percha y una bufanda salvia colgada sola en el gancho de al lado. Nadie está solo en la escena; la distancia
 es mínima, pero se ve.
 
 ```
-A bright entryway with a light oak coat rack: several coats hang close together, overlapping softly; on the next hook, a little apart, a single dusty pink scarf hangs on its own. Warm daylight on a white wall. Togetherness and a small, visible distance. Gentle, not sad.
+A bright entryway with a light oak coat rack: several coats hang close together, overlapping softly; on the next hook, a little apart, a single sage green scarf hangs on its own. Warm daylight on a white wall. Togetherness and a small, visible distance. Gentle, not sad.
 ```
 
 ## P10 · Reel 4 · Identidad — «Me preguntan qué quiero. / Respondo mis pendientes.»
@@ -67,7 +69,7 @@ A bright entryway with a light oak coat rack: several coats hang close together,
 y, saliendo por debajo, la esquina de un cuaderno de dibujo antiguo con una flor seca prensada. Sigue ahí.
 
 ```
-Top view of a white desk: a neat stack of work folders and a closed planner. Peeking out from underneath the stack, the corner of an old sketchbook with a pressed dried flower and a hint of a watercolor in soft pink and sage. Something personal still there, under the obligations.
+Top view of a white desk: a neat stack of work folders and a closed planner. Peeking out from underneath the stack, the corner of an old sketchbook with a pressed dried flower and a hint of a sage green watercolor. Something personal still there, under the obligations.
 ```
 
 ## P12 · Puente · Identidad — «No reinventarte. / Reconocerte.»
