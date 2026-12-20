@@ -74,6 +74,12 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
 - **Llamado a la acción:** no se agregan llamados nuevos.
 - **Paleta:** #FFFEFE, #EED3BB, #D7B18F, #3F4A3A, #000000, más el acento borgoña #7D4F6A y el rosado #F4D5DC en los fondos de portada.
 - **Tipografías:** Fraunces para títulos, Inter para cuerpo y etiquetas.
+- **Textos del feed:** `guiones/HOJA_DE_TRABAJO_FEED_MES1.md` (hoja de trabajo definitiva, consolidada por Teo). El caption y los hashtags de cada pieza quedan en `salida/<pieza>/caption.txt`.
+- **Carruseles (decisión del 20-12): diseño «hilo».**
+  - Una línea borgoña continua (5 px) cruza las 9 láminas sin cortarse; en la lámina 9 se enrolla en la espiral de la marca, con el punto al centro.
+  - Portada con la frase corta (negro y giro en itálica borgoña). Las escenas 2 a 7 alternan blanco y el tono suave del acento; las láminas 8 y 9 van en el acento (rosado en Ansiedad y Soledad, beige en Burnout e Identidad).
+  - Textos en `feed/carruseles.json`; se generan con `node tools/carrusel_hilo.js` → `salida/<id>/hilo/`. El diseño sobrio anterior (`tools/carrusel.js`) queda como respaldo.
+- **Puentes:** una portada de 1080×1350: frase corta arriba y escena en line art abajo (estilo de los fondos de los Reels, el sol como protagonista), que se disuelve en el color del tablero. Textos en `feed/puentes.json`; `node tools/puente.js`. P6 y P12 llevan a @Dani (prompts en `feed/IMAGENES_DANI_PUENTES.md`).
 
 ## Estructura del repositorio
 - `docs/`: hoja de personaje y documentos de sentido.
