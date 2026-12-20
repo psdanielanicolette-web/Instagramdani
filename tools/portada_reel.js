@@ -16,6 +16,7 @@ const { chromium } = require("playwright");
 const P = require("./puente.js");
 const { L, L2, LT, MADERA, TEXTIL, ROSA, OLIVA, PARED, FONDOS, RAIZ, W } = P;
 const H = 1920;
+const BN = P.MODO.bn; // --bn: blanco y negro con 2 objetos de color, fondo en ajedrez
 
 // ---------- P4 · Burnout · cama deshecha con luz: un espacio vivido y vacío de presencia ----------
 const escenaCama = () => {
@@ -26,14 +27,14 @@ const escenaCama = () => {
   ${P.ventana(90, 720, 290, 440)}
   ${P.cortina(372, 698, 104, 640)}
   <!-- alfombra -->
-  <path d="M 250 1500 L 900 1500 L 950 1600 L 200 1600 Z" fill="${ROSA}" ${L}/>
+  <!--C--><path d="M 250 1500 L 900 1500 L 950 1600 L 200 1600 Z" fill="${ROSA}" ${L}/><!--/C-->
   <!-- cama: respaldo a la derecha, pie a la izquierda (agrandada desde el pie del respaldo) -->
   <g transform="translate(1060 1472) scale(1.3) translate(-1060 -1472)">
-    <path d="M 1000 1470 L 1000 1080 Q 1000 1040 1040 1040 L 1060 1040 L 1060 1470" fill="${MADERA}" ${L}/>
-    <rect x="482" y="1336" width="530" height="60" rx="6" fill="${MADERA}" ${L}/>
-    <rect x="496" y="1396" width="16" height="76" rx="5" fill="${MADERA}" ${L2}/>
-    <rect x="980" y="1396" width="16" height="76" rx="5" fill="${MADERA}" ${L2}/>
-    <rect x="470" y="1230" width="34" height="240" rx="10" fill="${MADERA}" ${L}/>
+    <!--C--><path d="M 1000 1470 L 1000 1080 Q 1000 1040 1040 1040 L 1060 1040 L 1060 1470" fill="${MADERA}" ${L}/><!--/C-->
+    <!--C--><rect x="482" y="1336" width="530" height="60" rx="6" fill="${MADERA}" ${L}/><!--/C-->
+    <!--C--><rect x="496" y="1396" width="16" height="76" rx="5" fill="${MADERA}" ${L2}/><!--/C-->
+    <!--C--><rect x="980" y="1396" width="16" height="76" rx="5" fill="${MADERA}" ${L2}/><!--/C-->
+    <!--C--><rect x="470" y="1230" width="34" height="240" rx="10" fill="${MADERA}" ${L}/><!--/C-->
     <rect x="504" y="1282" width="496" height="58" rx="10" fill="#FFFEFE" ${L}/>
     <!-- almohadas: una corrida, la otra caída -->
     <path d="M 846 1226 Q 840 1196 878 1194 L 968 1196 Q 996 1200 994 1232 L 990 1286 L 852 1286 Z" fill="#FFFEFE" ${L}/>
@@ -76,7 +77,7 @@ const escenaUmbral = () => {
   <path d="M ${cx - 66} 926 L ${cx - 20} 880 L ${cx + 10} 906 L ${cx + 36} 884 L ${cx + 66} 926" fill="none" ${L2}/>
   <!-- lámpara colgante -->
   <line x1="${cx}" y1="660" x2="${cx}" y2="1010" ${L}/>
-  <path d="M ${cx - 70} 1070 L ${cx + 70} 1070 L ${cx + 34} 1010 L ${cx - 34} 1010 Z" fill="${ROSA}" ${L}/>
+  <!--C--><path d="M ${cx - 70} 1070 L ${cx + 70} 1070 L ${cx + 34} 1010 L ${cx - 34} 1010 Z" fill="${ROSA}" ${L}/><!--/C-->
   <!-- silla del fondo (solo respaldo) -->
   <rect x="${cx - 60}" y="1110" width="120" height="24" rx="8" fill="${MADERA}" ${L}/>
   <rect x="${cx - 56}" y="1110" width="12" height="150" fill="${MADERA}" ${L2}/>
@@ -98,8 +99,8 @@ const escenaUmbral = () => {
   ${P.planta(980, pisoY - 92, 0.9)}
   <!-- el umbral: marco de la puerta en primer plano -->
   <path d="M 0 600 L 96 600 L 96 ${H} L 0 ${H} Z M ${W} 600 L ${W - 96} 600 L ${W - 96} ${H} L ${W} ${H} Z" fill="#E3E1DA"/>
-  <rect x="96" y="600" width="44" height="${H - 600}" fill="${MADERA}" ${L}/>
-  <rect x="${W - 140}" y="600" width="44" height="${H - 600}" fill="${MADERA}" ${L}/>
+  <!--C--><rect x="96" y="600" width="44" height="${H - 600}" fill="${MADERA}" ${L}/><!--/C-->
+  <!--C--><rect x="${W - 140}" y="600" width="44" height="${H - 600}" fill="${MADERA}" ${L}/><!--/C-->
   <line x1="140" y1="${pisoY + 230}" x2="${W - 140}" y2="${pisoY + 230}" ${L} opacity=".6"/>`;
 };
 
@@ -117,7 +118,7 @@ const escenaAgenda = () => {
   <polygon points="620,600 1080,600 1080,1000 260,1720 -40,1720" fill="#FBEBCF" opacity=".55" filter="url(#bl)"/>
   <!-- agenda abierta -->
   <g transform="rotate(-5 470 1180)">
-    <rect x="96" y="830" width="760" height="700" rx="14" fill="${OLIVA}" ${L}/>
+    <!--C--><rect x="96" y="830" width="760" height="700" rx="14" fill="${OLIVA}" ${L}/><!--/C-->
     <rect x="110" y="842" width="364" height="676" rx="6" fill="#FFFEFE" ${L2}/>
     <rect x="478" y="842" width="364" height="676" rx="6" fill="#FFFEFE" ${L2}/>
     <line x1="476" y1="842" x2="476" y2="1518" ${L}/>
@@ -134,17 +135,20 @@ const escenaAgenda = () => {
   <g transform="rotate(32 300 1640)"><rect x="160" y="1630" width="300" height="16" rx="4" fill="${MADERA}" ${L2}/><path d="M 460 1630 l 30 8 l -30 8 z" fill="#FFFEFE" ${L2}/></g>
   <!-- teléfono boca abajo -->
   <g transform="rotate(14 880 1590)"><rect x="800" y="1450" width="150" height="290" rx="26" fill="#1A1A1A" ${L}/><circle cx="836" cy="1490" r="14" fill="none" stroke="#FFFEFE" stroke-width="2" opacity=".5"/></g>
-  <!-- taza desde arriba, ya fría -->
+  <!-- taza desde arriba, ya fría (más abajo, para no tocar el texto) -->
+  <g transform="translate(40 330) scale(.85) translate(-900 -760) translate(900 760)">
   <circle cx="900" cy="760" r="106" fill="#FFFEFE" ${L}/>
-  <circle cx="900" cy="760" r="72" fill="${TEXTIL}" ${L}/>
-  <circle cx="900" cy="760" r="56" fill="#B99272" ${L2}/>
-  <path d="M 972 744 q 40 6 34 40 q -6 22 -36 14" fill="none" ${L} stroke-width="6"/>`;
+  <!--C--><circle cx="900" cy="760" r="72" fill="${TEXTIL}" ${L}/><!--/C-->
+  <!--C--><circle cx="900" cy="760" r="56" fill="#B99272" ${L2}/><!--/C-->
+  <path d="M 972 744 q 40 6 34 40 q -6 22 -36 14" fill="none" ${L} stroke-width="6"/>
+  </g>`;
 };
 
 const ESCENAS = { cama: escenaCama, umbral: escenaUmbral, agenda: escenaAgenda };
 
 function html(p) {
-  const fondo = FONDOS[p.fondo];
+  const fondo = BN ? P.FONDOS_BN[p.fondo] : FONDOS[p.fondo];
+  P.MODO.tono = fondo;
   let base;
   if (p.foto) {
     const url = "data:image/png;base64," + fs.readFileSync(path.join(RAIZ, p.foto)).toString("base64");
@@ -154,8 +158,8 @@ function html(p) {
       <defs><linearGradient id="disuelve" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="${fondo}" stop-opacity="1"/><stop offset="1" stop-color="${fondo}" stop-opacity="0"/>
       </linearGradient></defs>
-      <rect x="0" y="600" width="${W}" height="${H - 600}" fill="${PARED}"/>
-      ${ESCENAS[p.escena]()}
+      <rect x="0" y="600" width="${W}" height="${H - 600}" fill="${BN ? fondo : PARED}"/>
+      ${BN ? P.bn(ESCENAS[p.escena]()).split('fill="#E9D3BC"').join(`fill="${fondo}"`).split('fill="#E3E1DA"').join(`fill="${fondo}"`) : ESCENAS[p.escena]()}
       <rect x="0" y="590" width="${W}" height="260" fill="url(#disuelve)"/>
     </svg>`;
   }
@@ -174,7 +178,8 @@ html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; backgro
 
 (async () => {
   const datos = JSON.parse(fs.readFileSync(path.join(RAIZ, "feed/portadas_reels.json"), "utf8"));
-  const filtro = process.argv[2];
+  const filtro = process.argv.slice(2).find((a) => !a.startsWith("--"));
+  const suf = BN ? "_bn" : "";
   const nav = await chromium.launch();
   for (const p of datos.portadas) {
     if (filtro && !p.id.startsWith(filtro)) continue;
@@ -183,8 +188,8 @@ html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; backgro
     const pg = await nav.newPage({ viewport: { width: W, height: H } });
     await pg.setContent(html(p));
     await pg.evaluate(() => document.fonts.ready);
-    await pg.screenshot({ path: path.join(dir, "portada_reel_1080x1920.png") });
-    await pg.screenshot({ path: path.join(dir, "portada_grilla_3x4.png"), clip: { x: 0, y: 240, width: W, height: 1440 } });
+    await pg.screenshot({ path: path.join(dir, `portada_reel${suf}_1080x1920.png`) });
+    await pg.screenshot({ path: path.join(dir, `portada_grilla${suf}_3x4.png`), clip: { x: 0, y: 240, width: W, height: 1440 } });
     await pg.close();
     console.log(dir);
   }

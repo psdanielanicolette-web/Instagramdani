@@ -69,7 +69,8 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
 
 ## Feed
 - **Formato:** 1080×1350.
-- **Fondos alternados en tablero:** blanco #FFFEFE con detalles, beige #EED3BB y rosado #F4D5DC.
+- **Feed en ajedrez (decisión del 20-12, no puzzle):** las publicaciones impares en blanco #FFFEFE y las pares en un tono suave (beige #F7EADF o rosado #F8E6EA). Así cada pieza funciona sola y el patrón no se rompe al publicar.
+- **Lienzo de portadas:** `python3 tools/lienzo_feed.py` → `salida/lienzo/` (las 12 portadas recortadas a 3:4, en el orden de la grilla). Puentes con `node tools/puente.js --bn` y portadas de Reels con `node tools/portada_reel.js --bn` (blanco y negro con 2 objetos de color; los Reels en sí no cambian).
 - **@Dani:** en 3 de las 12 portadas como máximo (P1, P6 y P12).
 - **Portadas:** versión corta, 8 palabras como máximo.
 - **Llamado a la acción:** no se agregan llamados nuevos.

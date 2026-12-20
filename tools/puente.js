@@ -25,7 +25,9 @@ const L2 = `stroke="${LT}" stroke-width="1.7" stroke-linecap="round" stroke-line
 
 // Modo blanco y negro (--bn, decisión de Daniela 20-12): la misma línea de la v1, pero todo en blanco
 // salvo DOS objetos con color por escena (marcados <!--C-->…<!--/C-->), como en los fondos de los Reels.
-const MODO = { bn: process.argv.includes("--bn") };
+const MODO = { bn: process.argv.includes("--bn"), tono: "#FFFEFE" };
+// Feed en ajedrez (decisión 20-12): impares en blanco, pares en un tono suave (beige o rosado tenue).
+const FONDOS_BN = { blanco: "#FFFEFE", beige: "#F7EADF", rosado: "#F8E6EA" };
 const COLORES = [MADERA, TEXTIL, ROSA, OLIVA, "#F6E4D2", "#FFFCF4", "#F7F5F0", "#FFF6E6"];
 const bn = (svg) => !MODO.bn ? svg : svg.split(/(<!--C-->[\s\S]*?<!--\/C-->)/).map((t) =>
   t.startsWith("<!--C-->") ? t : COLORES.reduce((a, c) => a.split(`fill="${c}"`).join('fill="#FFFEFE"'), t)
@@ -60,7 +62,7 @@ const planta = (x, y, s = 1) => `
   </g>`;
 
 const piso = (y, alto = H) => `
-  <rect x="0" y="${y}" width="${W}" height="${alto - y}" fill="${MODO.bn ? "#FFFEFE" : PISO}"/>
+  <rect x="0" y="${y}" width="${W}" height="${alto - y}" fill="${MODO.bn ? MODO.tono : PISO}"/>
   <line x1="0" y1="${y}" x2="${W}" y2="${y}" ${L}/>
   ${[0.2, 0.5, 0.85].map((k, i) => `<line x1="0" y1="${y + (alto - y) * k}" x2="${W}" y2="${y + (alto - y) * k + 6 * i}" stroke="${LT}" stroke-width="1.2" opacity=".3"/>`).join("")}`;
 
@@ -220,7 +222,8 @@ const escenaCortina = (p) => {
 const ESCENAS = { sillon: escenaSillon, silla: escenaSilla, "dani-reflejo": escenaReflejo, "dani-cortina": escenaCortina };
 
 function html(p) {
-  const fondo = MODO.bn ? FONDOS.blanco : FONDOS[p.fondo];
+  const fondo = MODO.bn ? FONDOS_BN[p.fondo] : FONDOS[p.fondo];
+  MODO.tono = fondo;
   const esc = bn(ESCENAS[p.escena](p)).split("<!--ENCIMA-->");
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: "F"; src: url(${fuente("Fraunces-600.woff2")}) format("woff2"); font-weight: 600; }
@@ -236,7 +239,7 @@ svg { position: absolute; inset: 0; }
   <defs><linearGradient id="disuelve" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="${fondo}" stop-opacity="1"/><stop offset="1" stop-color="${fondo}" stop-opacity="0"/>
   </linearGradient></defs>
-  <rect x="0" y="480" width="${W}" height="${H - 480}" fill="${MODO.bn ? "#FFFEFE" : PARED}"/>
+  <rect x="0" y="480" width="${W}" height="${H - 480}" fill="${MODO.bn ? fondo : PARED}"/>
   ${esc[0]}
   <rect x="0" y="470" width="${W}" height="230" fill="url(#disuelve)"/>
   ${esc[1] || ""}
@@ -245,7 +248,7 @@ svg { position: absolute; inset: 0; }
 </body></html>`;
 }
 
-module.exports = { fuente, tipo, figura, ventana, cortina, planta, piso, sol, L, L2, W, NEGRO, BORGONA, LT, MADERA, TEXTIL, ROSA, OLIVA, PARED, PISO, SOL, FONDOS, RAIZ };
+module.exports = { bn, MODO, FONDOS_BN, fuente, tipo, figura, ventana, cortina, planta, piso, sol, L, L2, W, NEGRO, BORGONA, LT, MADERA, TEXTIL, ROSA, OLIVA, PARED, PISO, SOL, FONDOS, RAIZ };
 
 if (require.main === module) (async () => {
   const datos = JSON.parse(fs.readFileSync(path.join(RAIZ, "feed/puentes.json"), "utf8"));
