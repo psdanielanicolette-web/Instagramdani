@@ -20,6 +20,8 @@ const BL = PAL.blanco, BE = PAL.beige, MA = "#D7B18F" /* solo en los dibujos de 
 const T = `stroke="${NE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
 const FONDO = { blanco: BL, beige: BE, salvia: PAL.salvia };
 const W = 1080;
+// Variantes de prueba (20-12): VARIANTE=A|B|C → fondo beige 15 % y el verde como elemento gráfico; letras siempre sólidas.
+const VAR = process.env.VARIANTE || "";
 const SIN_LETRAS = process.argv.includes("--sin-letras"); // variante: la imagen sola, sin la frase debajo
 
 // ---------- bodegones: un objeto, trazo único, centrados en una caja de 600×520 (origen arriba-izq.) ----------
@@ -91,12 +93,18 @@ const htmlPieza = (p) => {
       <div class="fa">${tipo(p.a)}</div>${p.b ? `<div class="fb">${tipo(p.b)}</div>` : ""}</div>`;
   } else {
     bg = process.env.PORTADA_FONDO || PAL.beige_medio; // ajedrez: blanco (imagen) · beige al 50 % (frase), el verde con protagonismo
+    if (VAR) bg = "#FCF8F4";
+    const cred = VAR ? `<div class="cred">Psicóloga clínica · Enfoque fenomenológico</div>` : "";
     cuerpo = `<div class="tx"><div class="rot">Psicología clínica · ${p.eje}</div><div class="raya"></div>
       <div class="ta">${tipo(p.a)}</div>${p.b ? `<div class="tb">${tipo(p.b)}</div>` : ""}</div>
-      <div class="firma">@miradainterna.cl</div>`;
+      ${VAR === "A" ? `<div class="banda">${cred}<div class="firma2">@miradainterna.cl</div></div>`
+        : VAR === "B" ? `<div class="marco"></div><div class="firma">${cred}@miradainterna.cl</div>`
+        : VAR === "C" ? `<div class="hoja"></div><div class="firma">${cred}@miradainterna.cl</div>`
+        : `<div class="firma">@miradainterna.cl</div>`}`;
   }
   const osc = bg === OL;
-  const c1 = osc ? BL : OL, c2 = osc ? BE : PAL.salvia_profundo, c3 = osc ? BE : PAL.salvia_profundo;
+  let c1 = osc ? BL : OL, c2 = osc ? BE : PAL.salvia_profundo, c3 = osc ? BE : PAL.salvia_profundo;
+  if (VAR) { c1 = NE; c2 = OL; c3 = OL; } // letras sólidas: negro y oliva
   return { H, html: `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: "F"; src: url(${fuente("Fraunces-600.woff2")}) format("woff2"); font-weight: 600; }
 @font-face { font-family: "F"; src: url(${fuente("Fraunces-500-italic.woff2")}) format("woff2"); font-style: italic; font-weight: 500; }
@@ -118,6 +126,13 @@ html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; backgro
 .ta, .tb { font-family: "F"; font-size: 82px; line-height: 1.14; text-wrap: balance; }
 .ta { font-weight: 600; color: ${c1}; letter-spacing: -0.01em; } .tb { font-style: italic; font-weight: 500; color: ${c2}; margin-top: 12px; }
 .firma { position: absolute; left: 0; right: 0; bottom: 110px; text-align: center; font-family: "I"; font-size: 24px; letter-spacing: .08em; color: ${c3}; }
+.cred { font-family: "I"; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: ${OL}; margin-bottom: 12px; }
+.banda { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: ${PAL.salvia}; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.firma2 { font-family: "I"; font-size: 26px; letter-spacing: .08em; color: ${OL}; }
+.marco { position: absolute; inset: 46px; border: 5px solid ${PAL.salvia}; }
+.hoja { display: none; }
+${VAR === "C" ? `.tx .rot { display: inline-block; background: ${PAL.salvia}; padding: 16px 30px 14px 36px; border-radius: 40px; color: ${OL}; } .tx .raya { display: none; } .tx .ta { margin-top: 56px; }` : ""}
+${VAR ? `.pie .rot { color: ${OL}; } .pie .rot::after { width: 90px; height: 5px; } .fb { color: ${OL}; } .fa { color: ${NE}; }` : ""}
 </style></head><body><div class="caja">${cuerpo}</div></body></html>` };
 };
 
@@ -131,7 +146,7 @@ html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; backgro
     const pg = await nav.newPage({ viewport: { width: W, height: H } });
     await pg.setContent(html);
     await pg.evaluate(() => document.fonts.ready);
-    const dir = path.join(RAIZ, "salida", p.id);
+    const dir = VAR ? path.join(RAIZ, "salida/pruebas", `variante_${VAR}`, p.id) : path.join(RAIZ, "salida", p.id);
     fs.mkdirSync(dir, { recursive: true });
     await pg.screenshot({ path: path.join(dir, SIN_LETRAS && p.foto ? "portada_feed_sin_letras.png" : "portada_feed.png") });
     await pg.close();
