@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+/*
+ * Puentes · versión 2, según docs/marca/identidad-visual-referencia-rapida.md (Daniela, 20-12):
+ *  - Paleta estricta: #FFFEFE · #EED3BB · #D7B18F · #3F4A3A · #000000.
+ *  - Trazo uniforme en toda la pieza (un solo grosor), negro.
+ *  - Esquemático y simple: nunca realista, nunca decorativo. Superficies en blanco.
+ *  - Composición simétrica y estable; espacio en blanco generoso.
+ *  - Cercanía: escena doméstica + halo de fondo suave y difuso (#EED3BB) que abraza sin dominar.
+ * Prueba de dirección con P3 y P9 (sin @Dani).
+ *
+ * Uso: node tools/puente_v2.js   → salida/<id>/portada_v2.png
+ */
+const fs = require("fs");
+const path = require("path");
+const { chromium } = require("playwright");
+const { fuente, tipo, RAIZ } = require("./puente.js");
+
+const W = 1080, H = 1350, BLANCO = "#FFFEFE", BEIGE = "#EED3BB", MADERA = "#D7B18F", NEGRO = "#000000";
+const T = `stroke="${NEGRO}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`; // trazo único
+const CX = W / 2;
+
+// halo cálido, suave y difuso, detrás de la escena
+const halo = (cy, rx, ry) => `
+  <defs><radialGradient id="halo"><stop offset="0" stop-color="${BEIGE}" stop-opacity=".75"/>
+  <stop offset=".6" stop-color="${BEIGE}" stop-opacity=".3"/><stop offset="1" stop-color="${BEIGE}" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="${CX}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#halo)"/>`;
+
+// ventana centrada, con cortinas simétricas (esquemáticas)
+const ventana = (y, w, h) => {
+  const x = CX - w / 2;
+  return `
+  <line x1="${x - 120}" y1="${y - 24}" x2="${x + w + 120}" y2="${y - 24}" ${T}/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${BLANCO}" ${T}/>
+  <line x1="${CX}" y1="${y}" x2="${CX}" y2="${y + h}" ${T}/>
+  <line x1="${x}" y1="${y + h * 0.5}" x2="${x + w}" y2="${y + h * 0.5}" ${T}/>
+  <line x1="${x - 16}" y1="${y + h}" x2="${x + w + 16}" y2="${y + h}" ${T}/>
+  <path d="M ${x - 100} ${y - 24} L ${x - 100} ${y + h + 90} L ${x - 30} ${y + h + 90} L ${x - 30} ${y - 24}" fill="${BLANCO}" ${T}/>
+  <path d="M ${x + w + 100} ${y - 24} L ${x + w + 100} ${y + h + 90} L ${x + w + 30} ${y + h + 90} L ${x + w + 30} ${y - 24}" fill="${BLANCO}" ${T}/>`;
+};
+const suelo = (y) => `<line x1="${CX - 380}" y1="${y}" x2="${CX + 380}" y2="${y}" ${T}/>`;
+
+// P9 · silla de frente, con un cuaderno pequeño sobre el asiento
+const escenaSilla = () => {
+  const piso = 1150;
+  return `
+  ${halo(900, 430, 360)}
+  ${ventana(600, 300, 330)}
+  ${suelo(piso)}
+  <!-- silla de frente -->
+  <line x1="${CX - 80}" y1="860" x2="${CX - 80}" y2="${piso}" ${T}/>
+  <line x1="${CX + 80}" y1="860" x2="${CX + 80}" y2="${piso}" ${T}/>
+  <rect x="${CX - 80}" y="860" width="160" height="36" fill="${BLANCO}" ${T}/>
+  <line x1="${CX - 80}" y1="930" x2="${CX + 80}" y2="930" ${T}/>
+  <path d="M ${CX - 100} 1010 L ${CX + 100} 1010 L ${CX + 112} 1040 L ${CX - 112} 1040 Z" fill="${BLANCO}" ${T}/>
+  <line x1="${CX - 104}" y1="1040" x2="${CX - 104}" y2="${piso}" ${T}/>
+  <line x1="${CX + 104}" y1="1040" x2="${CX + 104}" y2="${piso}" ${T}/>
+  <!-- cuaderno pequeño, abierto -->
+  <path d="M ${CX - 30} 1022 L ${CX} 1018 L ${CX + 30} 1022 L ${CX + 30} 1030 L ${CX} 1026 L ${CX - 30} 1030 Z" fill="${BLANCO}" ${T}/>`;
+};
+
+// P3 · sillón de frente: el reposo que sí descansa
+const escenaSillon = () => {
+  const piso = 1150;
+  return `
+  ${halo(900, 440, 360)}
+  ${ventana(600, 300, 330)}
+  ${suelo(piso)}
+  <!-- sillón de frente, esquemático -->
+  <path d="M ${CX - 130} 1040 L ${CX - 130} 900 Q ${CX - 130} 870 ${CX - 100} 870 L ${CX + 100} 870 Q ${CX + 130} 870 ${CX + 130} 900 L ${CX + 130} 1040" fill="${BLANCO}" ${T}/>
+  <rect x="${CX - 180}" y="980" width="60" height="140" rx="22" fill="${BLANCO}" ${T}/>
+  <rect x="${CX + 120}" y="980" width="60" height="140" rx="22" fill="${BLANCO}" ${T}/>
+  <rect x="${CX - 120}" y="1030" width="240" height="56" rx="10" fill="${BLANCO}" ${T}/>
+  <line x1="${CX - 120}" y1="1086" x2="${CX + 120}" y2="1086" ${T}/>
+  <line x1="${CX - 120}" y1="1120" x2="${CX + 120}" y2="1120" ${T}/>
+  <line x1="${CX - 160}" y1="1120" x2="${CX - 160}" y2="${piso}" ${T}/>
+  <line x1="${CX + 160}" y1="1120" x2="${CX + 160}" y2="${piso}" ${T}/>
+  <!-- manta doblada sobre el respaldo: el único acento -->
+  <path d="M ${CX - 60} 870 L ${CX + 60} 870 L ${CX + 54} 940 L ${CX - 54} 940 Z" fill="${BEIGE}" ${T}/>`;
+};
+
+const PIEZAS = [
+  { id: "P03-puente-ansiedad", escena: escenaSillon, a: "No es un fallo tuyo.", b: "" },
+  { id: "P09-puente-soledad", escena: escenaSilla, a: "No salir de la soledad.", b: "Encontrarte en ella." },
+];
+
+const html = (p) => `<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "F"; src: url(${fuente("Fraunces-600.woff2")}) format("woff2"); font-weight: 600; }
+@font-face { font-family: "F"; src: url(${fuente("Fraunces-500-italic.woff2")}) format("woff2"); font-style: italic; font-weight: 500; }
+html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; background: ${BLANCO}; -webkit-font-smoothing: antialiased; }
+svg { position: absolute; inset: 0; }
+.txt { position: absolute; left: 140px; right: 140px; top: 190px; text-align: center; color: ${NEGRO}; }
+.a, .b { font-family: "F"; font-size: 62px; line-height: 1.2; text-wrap: balance; }
+.a { font-weight: 600; letter-spacing: -0.01em; }
+.b { font-style: italic; font-weight: 500; margin-top: 6px; }
+</style></head><body>
+<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${p.escena()}</svg>
+<div class="txt"><div class="a">${tipo(p.a)}</div>${p.b ? `<div class="b">${tipo(p.b)}</div>` : ""}</div>
+</body></html>`;
+
+(async () => {
+  const nav = await chromium.launch();
+  for (const p of PIEZAS) {
+    const pg = await nav.newPage({ viewport: { width: W, height: H } });
+    await pg.setContent(html(p));
+    await pg.evaluate(() => document.fonts.ready);
+    const out = path.join(RAIZ, "salida", p.id, "portada_v2.png");
+    await pg.screenshot({ path: out });
+    await pg.close();
+    console.log(out);
+  }
+  await nav.close();
+})();

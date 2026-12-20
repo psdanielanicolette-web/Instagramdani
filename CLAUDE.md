@@ -5,6 +5,7 @@ Daniela es psicóloga clínica chilena, con el modelo fenomenológico de Giampie
 Responde siempre en **español**.
 
 ## Jerarquía de fuentes (quién manda)
+0. **Identidad visual de la marca:** `docs/marca/identidad-visual-referencia-rapida.md` (entregada por Daniela el 20-12). **Leerla antes de cualquier trabajo gráfico** (portadas, Puentes, carruseles, escenas). Paleta estricta #FFFEFE · #EED3BB · #D7B18F · #3F4A3A · #000000; trazo uniforme; esquemático, nunca realista ni decorativo; composición simétrica y estable; espacio en blanco generoso; halo de fondo suave. Regla de oro: nunca resolver cercanía relajando el estilo gráfico.
 1. **Sentido:** `docs/` → los 4 pilares y el significado de las portadas (Teo es el guardián fenomenológico). Ningún texto ni imagen puede contradecirlos.
 2. **Reels:** el Documento maestro de Reels (resumen abajo) y `docs/hoja_personaje_dani.md`.
 3. **Guiones validados:** `guiones/reels-2-3-4-validados.md` (los Reels 2, 3 y 4), la hoja de trabajo del Mes 1 y `feed/prompts-flow-feed.md`.
