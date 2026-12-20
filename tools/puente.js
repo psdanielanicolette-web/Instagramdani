@@ -30,7 +30,7 @@ const MODO = { bn: process.argv.includes("--bn"), tono: "#FFFEFE" };
 const FONDOS_BN = { blanco: "#FFFEFE", beige: "#F7EADF", rosado: "#F4D5DC" };
 const COLORES = [MADERA, TEXTIL, ROSA, OLIVA, "#F6E4D2", "#FFFCF4", "#F7F5F0", "#FFF6E6"];
 const bn = (svg) => !MODO.bn ? svg : svg.split(/(<!--C-->[\s\S]*?<!--\/C-->)/).map((t) =>
-  t.startsWith("<!--C-->") ? t : COLORES.reduce((a, c) => a.split(`fill="${c}"`).join('fill="#FFFEFE"'), t)
+  t.startsWith("<!--C-->") ? t.split(`fill="${ROSA}"`).join(`fill="${TEXTIL}"`) : COLORES.reduce((a, c) => a.split(`fill="${c}"`).join('fill="#FFFEFE"'), t)
     .replace(/stroke="#3F4A3A"/g, `stroke="${LT}"`)).join("");
 
 const tipo = (s) => s.replace(/ (\S+)$/, "\u00A0$1").replace(/(^|[\s.,])(\S{1,2}) /g, "$1$2\u00A0");
@@ -233,7 +233,7 @@ svg { position: absolute; inset: 0; }
 .txt { position: absolute; left: ${M}px; width: ${W - 2 * M}px; top: 150px; }
 .a, .b { text-wrap: balance; font-size: ${p.tam || 92}px; }
 .a { font-family: "F"; font-weight: 600; color: ${NEGRO}; letter-spacing: -0.015em; line-height: 1.12; }
-.b { font-family: "F"; font-style: italic; font-weight: 500; color: ${BORGONA}; line-height: 1.16; margin-top: 10px; }
+.b { font-family: "F"; font-style: italic; font-weight: 500; color: ${MODO.bn ? OLIVA : BORGONA}; line-height: 1.16; margin-top: 10px; }
 </style></head><body>
 <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs><linearGradient id="disuelve" x1="0" y1="0" x2="0" y2="1">

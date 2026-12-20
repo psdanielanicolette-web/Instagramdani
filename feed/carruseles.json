@@ -6,18 +6,45 @@
       "id": "P02-carrusel-ansiedad",
       "eje": "Ansiedad",
       "dia": "Jueves 10 jun",
-      "fondo_portada": "rosado",
-      "acento": "rosado",
-      "portada": { "a": "Apagas el computador.", "b": "La cabeza, no." },
-      "portada_original": { "a": "Apagas el computador a las 7.", "b": "La cabeza sigue encendida a las 11." },
+      "fondo_portada": "blanco",
+      "acento": "beige",
+      "portada": {
+        "a": "Apagas el computador.",
+        "b": "La cabeza, no."
+      },
+      "portada_original": {
+        "a": "Apagas el computador a las 7.",
+        "b": "La cabeza sigue encendida a las 11."
+      },
       "laminas": [
-        { "a": "Terminas una tarea y, antes de respirar,", "b": "ya estás en la siguiente." },
-        { "a": "Tomas el teléfono sin buscar nada.", "b": "Solo para tener algo entre las manos." },
-        { "a": "Una conversación que aún no ocurre", "b": "ya la tuviste entera, dos veces." },
-        { "a": "Te sientas a ver algo.", "b": "A los diez minutos estás de pie otra vez." },
-        { "a": "Llega la noche. El cuerpo cansado.", "b": "La atención, todavía de guardia." },
-        { "a": "No es un día.", "b": "Es casi todos los días — y ya casi no lo notas." },
-        { "a": "No son cosas distintas.", "b": "Es una sola tensión, repartida en los gestos del día. La misma, de la mañana a la noche." }
+        {
+          "a": "Terminas una tarea y, antes de respirar,",
+          "b": "ya estás en la siguiente."
+        },
+        {
+          "a": "Tomas el teléfono sin buscar nada.",
+          "b": "Solo para tener algo entre las manos."
+        },
+        {
+          "a": "Una conversación que aún no ocurre",
+          "b": "ya la tuviste entera, dos veces."
+        },
+        {
+          "a": "Te sientas a ver algo.",
+          "b": "A los diez minutos estás de pie otra vez."
+        },
+        {
+          "a": "Llega la noche. El cuerpo cansado.",
+          "b": "La atención, todavía de guardia."
+        },
+        {
+          "a": "No es un día.",
+          "b": "Es casi todos los días — y ya casi no lo notas."
+        },
+        {
+          "a": "No son cosas distintas.",
+          "b": "Es una sola tensión, repartida en los gestos del día. La misma, de la mañana a la noche."
+        }
       ],
       "cierre": "Esto que vives tiene una forma. Y lo que tiene forma puede empezar a nombrarse."
     },
@@ -27,16 +54,43 @@
       "dia": "Jueves 17 jun",
       "fondo_portada": "blanco",
       "acento": "beige",
-      "portada": { "a": "Llegaste a todas partes.", "b": "A ti, no." },
-      "portada_original": { "a": "Cumpliste con todo esta semana.", "b": "No recuerdas haber estado en ninguna parte." },
+      "portada": {
+        "a": "Llegaste a todas partes.",
+        "b": "A ti, no."
+      },
+      "portada_original": {
+        "a": "Cumpliste con todo esta semana.",
+        "b": "No recuerdas haber estado en ninguna parte."
+      },
       "laminas": [
-        { "a": "Hiciste el trabajo bien.", "b": "Si te preguntan cómo fue, no sabrías qué decir." },
-        { "a": "Comiste.", "b": "No recuerdas el sabor de nada." },
-        { "a": "Respondiste cada mensaje a tiempo.", "b": "Ninguno te dejó algo adentro." },
-        { "a": "Llegaste puntual a todos los lugares.", "b": "A ti, no llegaste." },
-        { "a": "Sonreíste donde tocaba.", "b": "Por dentro, no se encendió nada." },
-        { "a": "No es un día flojo.", "b": "Es vivir desde afuera de ti — y ya casi no lo notas." },
-        { "a": "No son tareas distintas mal hechas.", "b": "Es una misma ausencia: hacer la vida sin estar en ella." }
+        {
+          "a": "Hiciste el trabajo bien.",
+          "b": "Si te preguntan cómo fue, no sabrías qué decir."
+        },
+        {
+          "a": "Comiste.",
+          "b": "No recuerdas el sabor de nada."
+        },
+        {
+          "a": "Respondiste cada mensaje a tiempo.",
+          "b": "Ninguno te dejó algo adentro."
+        },
+        {
+          "a": "Llegaste puntual a todos los lugares.",
+          "b": "A ti, no llegaste."
+        },
+        {
+          "a": "Sonreíste donde tocaba.",
+          "b": "Por dentro, no se encendió nada."
+        },
+        {
+          "a": "No es un día flojo.",
+          "b": "Es vivir desde afuera de ti — y ya casi no lo notas."
+        },
+        {
+          "a": "No son tareas distintas mal hechas.",
+          "b": "Es una misma ausencia: hacer la vida sin estar en ella."
+        }
       ],
       "cierre": "Esto que vives tiene una forma. Y lo que tiene forma puede empezar a nombrarse."
     },
@@ -44,18 +98,46 @@
       "id": "P08-carrusel-soledad",
       "eje": "Soledad",
       "dia": "Jueves 24 jun",
-      "fondo_portada": "rosado",
-      "acento": "rosado",
-      "portada": { "a": "Te quieren.", "b": "Y aun así, lejos." },
-      "portada_original": { "a": "Te quieren. Te invitan.", "b": "Y aun así, te sientes lejos." },
+      "fondo_portada": "blanco",
+      "acento": "beige",
+      "portada": {
+        "a": "Te quieren.",
+        "b": "Y aun así, lejos."
+      },
+      "portada_original": {
+        "a": "Te quieren. Te invitan.",
+        "b": "Y aun así, te sientes lejos."
+      },
       "laminas": [
-        { "a": "Estás en la conversación.", "b": "Una parte de ti la mira desde la puerta." },
-        { "a": "Cuentas tu semana en titulares.", "b": "Lo que de verdad te pasa no cabe ahí." },
-        { "a": "Te preguntan cómo estás.", "b": "Dices \"bien\" antes de pensarlo." },
-        { "a": "Te despides con afecto, y es real.", "b": "Vuelves a casa con algo sin decir." },
-        { "a": "No te falta gente.", "b": "Te falta aparecer entera frente a alguien.", "_nota": "No se enfatiza (instrucción de la hoja): mismo tratamiento que las demás escenas." },
-        { "a": "No es un día retraída.", "b": "Es una distancia que cargas casi siempre — y ya casi no la nombras." },
-        { "a": "No son momentos sueltos.", "b": "Es una misma distancia: estar entre otros y no terminar de estar." }
+        {
+          "a": "Estás en la conversación.",
+          "b": "Una parte de ti la mira desde la puerta."
+        },
+        {
+          "a": "Cuentas tu semana en titulares.",
+          "b": "Lo que de verdad te pasa no cabe ahí."
+        },
+        {
+          "a": "Te preguntan cómo estás.",
+          "b": "Dices \"bien\" antes de pensarlo."
+        },
+        {
+          "a": "Te despides con afecto, y es real.",
+          "b": "Vuelves a casa con algo sin decir."
+        },
+        {
+          "a": "No te falta gente.",
+          "b": "Te falta aparecer entera frente a alguien.",
+          "_nota": "No se enfatiza (instrucción de la hoja): mismo tratamiento que las demás escenas."
+        },
+        {
+          "a": "No es un día retraída.",
+          "b": "Es una distancia que cargas casi siempre — y ya casi no la nombras."
+        },
+        {
+          "a": "No son momentos sueltos.",
+          "b": "Es una misma distancia: estar entre otros y no terminar de estar."
+        }
       ],
       "cierre": "Esto que sientes tiene una forma. Y lo que tiene forma puede empezar a nombrarse."
     },
@@ -65,16 +147,43 @@
       "dia": "Jueves 1 jul",
       "fondo_portada": "blanco",
       "acento": "beige",
-      "portada": { "a": "Sábado libre.", "b": "Y no sabes qué hacer contigo." },
-      "portada_original": { "a": "Un sábado sin pendientes.", "b": "Y no sabes qué hacer contigo." },
+      "portada": {
+        "a": "Sábado libre.",
+        "b": "Y no sabes qué hacer contigo."
+      },
+      "portada_original": {
+        "a": "Un sábado sin pendientes.",
+        "b": "Y no sabes qué hacer contigo."
+      },
       "laminas": [
-        { "a": "Sin nadie que atender,", "b": "el día se queda raro, demasiado quieto." },
-        { "a": "Piensas en hacer algo \"para ti\".", "b": "Y no sabes bien qué sería." },
-        { "a": "Te defines fácil por lo que haces.", "b": "Te cuesta decir quién eres cuando no haces nada." },
-        { "a": "Cumpliste tantos años un papel", "b": "que ya no sabes dónde terminas tú." },
-        { "a": "Enumeras sin pensar lo que eres para otros.", "b": "Lo que eres para ti, no sabes por dónde empezar." },
-        { "a": "No es un sábado aburrido.", "b": "Es no encontrarte fuera de lo que cumples — y ya casi no lo notas." },
-        { "a": "No es no tener nada que hacer.", "b": "Es no saber quién queda cuando sueltas los roles." }
+        {
+          "a": "Sin nadie que atender,",
+          "b": "el día se queda raro, demasiado quieto."
+        },
+        {
+          "a": "Piensas en hacer algo \"para ti\".",
+          "b": "Y no sabes bien qué sería."
+        },
+        {
+          "a": "Te defines fácil por lo que haces.",
+          "b": "Te cuesta decir quién eres cuando no haces nada."
+        },
+        {
+          "a": "Cumpliste tantos años un papel",
+          "b": "que ya no sabes dónde terminas tú."
+        },
+        {
+          "a": "Enumeras sin pensar lo que eres para otros.",
+          "b": "Lo que eres para ti, no sabes por dónde empezar."
+        },
+        {
+          "a": "No es un sábado aburrido.",
+          "b": "Es no encontrarte fuera de lo que cumples — y ya casi no lo notas."
+        },
+        {
+          "a": "No es no tener nada que hacer.",
+          "b": "Es no saber quién queda cuando sueltas los roles."
+        }
       ],
       "cierre": "Esto que sientes tiene una forma. Y lo que tiene forma puede empezar a nombrarse."
     }

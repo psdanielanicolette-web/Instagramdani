@@ -19,10 +19,10 @@ const { chromium } = require("playwright");
 const RAIZ = path.resolve(__dirname, "..");
 const fuente = (f) => "data:font/woff2;base64," + fs.readFileSync(path.join(RAIZ, "video/public/fonts", f)).toString("base64");
 const W = 1080, H = 1350, M = 110, N = 9;
-const NEGRO = "#1A1A1A", GRIS = "#6B645D", BORGONA = "#7D4F6A";
+// Paleta definitiva (docs/marca/paleta.md, 20-12): blanco, beige, salvia, oliva y negro; predomina el blanco.
+const NEGRO = "#000000", GRIS = "#3F4A3A", BORGONA = "#3F4A3A"; // el hilo y los acentos pasan a oliva
 const COL = {
-  blanco: "#FFFEFE", beige: "#EED3BB", rosado: "#F4D5DC",
-  rosado_suave: "#FBECEF", beige_suave: "#F7EADF",
+  blanco: "#FFFEFE", beige: "#EED3BB", beige_suave: "#F7EADF", salvia: "#A9BAA0",
 };
 
 const tipo = (s) =>
@@ -54,9 +54,8 @@ function hilo() {
 
 function pagina(c, datos) {
   const fondos = [c.fondo_portada];
-  const suave = c.acento + "_suave";
-  for (let n = 2; n <= 7; n++) fondos.push(n % 2 ? suave : "blanco");
-  fondos.push(c.acento, c.acento);
+  for (let n = 2; n <= 7; n++) fondos.push("blanco"); // predomina el blanco
+  fondos.push("beige_suave", "beige_suave");
   const { d, cx, cy } = hilo();
   const u = datos.usuario;
 
