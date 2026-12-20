@@ -1,0 +1,131 @@
+{
+ "_nota": "Portadas del feed en ajedrez (decisión de Daniela, 20-12; referencias «by Misia»). Pares = fotografía de bodegón; impares = tipográficas. Las portadas son libres: no muestran el contenido de la pieza. Fotos: python3 tools/foto_portada.py · Portadas: node tools/portada_feed.js · Lienzo: python3 tools/lienzo_feed.py",
+ "portadas": [
+  {
+   "id": "P01-reel1-ansiedad",
+   "n": 1,
+   "formato": "reel",
+   "eje": "Ansiedad",
+   "fondo": "beige",
+   "a": "Nada pendiente.",
+   "b": "Y mi pecho, apretado."
+  },
+  {
+   "id": "P02-carrusel-ansiedad",
+   "n": 2,
+   "formato": "post",
+   "eje": "Ansiedad",
+   "a": "Apagas el computador.",
+   "b": "La cabeza, no.",
+   "foto": {
+    "archivo": "assets/feed/fotos/p02.png",
+    "escena": "A closed light laptop on a clean white oak desk at dusk, a ceramic cup beside it, a soft warm lamp glow on a beige wall. Quiet end of a workday."
+   }
+  },
+  {
+   "id": "P03-puente-ansiedad",
+   "n": 3,
+   "formato": "post",
+   "eje": "Ansiedad",
+   "fondo": "beige",
+   "a": "No es un fallo tuyo.",
+   "b": ""
+  },
+  {
+   "id": "P04-reel2-burnout",
+   "n": 4,
+   "formato": "reel",
+   "eje": "Burnout",
+   "a": "Dormí dos días.",
+   "b": "Desperté igual de vacía.",
+   "foto": {
+    "archivo": "assets/feed/fotos/p04.png",
+    "escena": "The corner of an unmade bed with rumpled white and sand linen sheets in soft morning light, a light oak bedside table with a glass of water. Lived-in, still, empty of presence."
+   }
+  },
+  {
+   "id": "P05-carrusel-burnout",
+   "n": 5,
+   "formato": "post",
+   "eje": "Burnout",
+   "fondo": "oliva",
+   "a": "Llegaste a todas partes.",
+   "b": "A ti, no."
+  },
+  {
+   "id": "P06-puente-burnout",
+   "n": 6,
+   "formato": "post",
+   "eje": "Burnout",
+   "a": "No volver a funcionar.",
+   "b": "Volver a estar.",
+   "foto": {
+    "archivo": "assets/feed/fotos/p06.png",
+    "escena": "A sheer white linen curtain half drawn open with gentle morning sunlight entering, on the windowsill a small white ceramic vase with a single olive branch. Feeling of returning, presence."
+   }
+  },
+  {
+   "id": "P07-reel3-soledad",
+   "n": 7,
+   "formato": "reel",
+   "eje": "Soledad",
+   "fondo": "blanco",
+   "a": "Me río a tiempo.",
+   "b": "Y no estoy."
+  },
+  {
+   "id": "P08-carrusel-soledad",
+   "n": 8,
+   "formato": "post",
+   "eje": "Soledad",
+   "a": "Te quieren.",
+   "b": "Y aun así, lejos.",
+   "foto": {
+    "archivo": "assets/feed/fotos/p08.png",
+    "escena": "A light oak dining table with two white ceramic cups set slightly apart, two simple wooden chairs, a beige wall, warm afternoon light. Quiet company, distance between the cups."
+   }
+  },
+  {
+   "id": "P09-puente-soledad",
+   "n": 9,
+   "formato": "post",
+   "eje": "Soledad",
+   "fondo": "blanco",
+   "a": "No salir de la soledad.",
+   "b": "Encontrarte en ella."
+  },
+  {
+   "id": "P10-reel4-identidad",
+   "n": 10,
+   "formato": "reel",
+   "eje": "Identidad",
+   "a": "Me preguntan qué quiero.",
+   "b": "Respondo mis pendientes.",
+   "foto": {
+    "archivo": "assets/feed/fotos/p10.png",
+    "escena": "Top view of an open notebook with blank cream pages and a pencil on natural linen, a ceramic cup of coffee beside it. Calm, unwritten page."
+   }
+  },
+  {
+   "id": "P11-carrusel-identidad",
+   "n": 11,
+   "formato": "post",
+   "eje": "Identidad",
+   "fondo": "oliva",
+   "a": "Sábado libre.",
+   "b": "Y no sabes qué hacer contigo."
+  },
+  {
+   "id": "P12-puente-identidad",
+   "n": 12,
+   "formato": "post",
+   "eje": "Identidad",
+   "a": "No reinventarte.",
+   "b": "Reconocerte.",
+   "foto": {
+    "archivo": "assets/feed/fotos/p12.png",
+    "escena": "A sculptural white ceramic vase with dried pampas grass on a light oak shelf next to a small stack of linen-bound books, against a warm beige wall. Serene, grounded, familiar."
+   }
+  }
+ ]
+}

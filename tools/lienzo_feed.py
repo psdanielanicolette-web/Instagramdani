@@ -14,26 +14,18 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
 S = RAIZ / "salida"
-PIEZAS = {  # número de la publicación → portada que va a la grilla
-    1: S / "P01-reel1-ansiedad/portada_grilla_3x4.png",
-    2: S / "P02-carrusel-ansiedad/hilo/lamina_01.png",
-    3: S / "P03-puente-ansiedad/portada_bn.png",
-    4: S / "P04-reel2-burnout/portada_grilla_bn_3x4.png",
-    5: S / "P05-carrusel-burnout/hilo/lamina_01.png",
-    6: S / "P06-puente-burnout/portada_bn.png",
-    7: S / "P07-reel3-soledad/portada_grilla_bn_3x4.png",
-    8: S / "P08-carrusel-soledad/hilo/lamina_01.png",
-    9: S / "P09-puente-soledad/portada_bn.png",
-    10: S / "P10-reel4-identidad/portada_grilla_bn_3x4.png",
-    11: S / "P11-carrusel-identidad/hilo/lamina_01.png",
-    12: S / "P12-puente-identidad/portada_bn.png",
-}
+PIEZAS = {n: S / d / "portada_feed.png" for n, d in enumerate([
+    "P01-reel1-ansiedad", "P02-carrusel-ansiedad", "P03-puente-ansiedad", "P04-reel2-burnout",
+    "P05-carrusel-burnout", "P06-puente-burnout", "P07-reel3-soledad", "P08-carrusel-soledad",
+    "P09-puente-soledad", "P10-reel4-identidad", "P11-carrusel-identidad", "P12-puente-identidad"], start=1)}
 CW, CH = 1080, 1440
 
 
 def a_3x4(im):
     w, h = im.size
-    if abs(w / h - 3 / 4) > 0.01:  # 4:5 → recorte central a 3:4 (como la grilla)
+    if h > w * 1.6:  # reel 9:16 → la franja 3:4 de la grilla (y 240–1680)
+        im = im.crop((0, 240, w, 1680))
+    elif abs(w / h - 3 / 4) > 0.01:  # 4:5 → recorte central a 3:4 (como la grilla)
         nw = round(h * 3 / 4)
         x = (w - nw) // 2
         im = im.crop((x, 0, x + nw, h))
