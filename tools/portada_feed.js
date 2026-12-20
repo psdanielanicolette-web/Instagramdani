@@ -78,37 +78,41 @@ const htmlPieza = (p) => {
   const reel = p.formato === "reel";
   const H = reel ? 1920 : 1350, top = reel ? 240 : 0, alto = reel ? 1440 : 1350;
   let cuerpo, bg;
-  if (p.foto || OBJ[p.n]) {
+  if (p.foto) {
     bg = BL;
-    const foto = p.foto && fs.existsSync(path.join(RAIZ, p.foto.archivo))
+    // la foto la genera Daniela con Nano Banana (ideas en flow/PORTADAS_FEED_IMAGENES_NANO_BANANA.md);
+    // mientras no exista, queda un marcador neutro en su lugar
+    const foto = fs.existsSync(path.join(RAIZ, p.foto.archivo))
       ? `<img src="data:image/png;base64,${fs.readFileSync(path.join(RAIZ, p.foto.archivo)).toString("base64")}" style="width:100%;height:100%;object-fit:cover">`
-      : `<svg viewBox="0 0 600 520" style="width:66%;"><g>${OBJ[p.n]()}</g></svg>`;
+      : `<div class="hueco">Imagen ${p.id.slice(0, 3)}<br>(Nano Banana)</div>`;
     cuerpo = `<div class="panel">${foto}</div>
       <div class="pie"><div class="rot">${p.eje}</div>
       <div class="fa">${tipo(p.a)}</div>${p.b ? `<div class="fb">${tipo(p.b)}</div>` : ""}</div>`;
   } else {
-    bg = FONDO[p.fondo];
+    bg = FONDO.rosa; // ajedrez: blanco (imagen) · rosa palo (frase), con detalles en verde
     cuerpo = `<div class="tx"><div class="rot">Psicología clínica · ${p.eje}</div><div class="raya"></div>
       <div class="ta">${tipo(p.a)}</div>${p.b ? `<div class="tb">${tipo(p.b)}</div>` : ""}</div>
       <div class="firma">@miradainterna.cl</div>`;
   }
   const osc = bg === OL;
-  const c1 = osc ? BL : NE, c2 = osc ? BE : OL, c3 = osc ? BE : "#3F4A3A";
+  const c1 = osc ? BL : NE, c2 = osc ? BE : OL, c3 = osc ? BE : OL;
   return { H, html: `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: "F"; src: url(${fuente("Fraunces-600.woff2")}) format("woff2"); font-weight: 600; }
 @font-face { font-family: "F"; src: url(${fuente("Fraunces-500-italic.woff2")}) format("woff2"); font-style: italic; font-weight: 500; }
 @font-face { font-family: "I"; src: url(${fuente("Inter-500.woff2")}) format("woff2"); font-weight: 500; }
 html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; background: ${bg}; -webkit-font-smoothing: antialiased; }
 .caja { position: absolute; left: 0; top: ${top}px; width: ${W}px; height: ${alto}px; }
-.panel { position: absolute; left: 110px; right: 110px; top: 110px; height: ${alto - 520}px; background: ${BE}66;
+.panel { position: absolute; left: 110px; right: 110px; top: 110px; height: ${alto - 520}px; background: #F5F3F0;
   display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .pie { position: absolute; left: 110px; right: 110px; top: ${alto - 370}px; text-align: center; }
 .rot { font-family: "I"; font-size: 22px; letter-spacing: .32em; text-transform: uppercase; color: ${c3}; }
 .pie .rot { margin-bottom: 26px; }
+.pie .rot::after { content: ""; display: block; width: 48px; height: 3px; border-radius: 2px; background: ${PAL.salvia}; margin: 16px auto 0; }
 .fa, .fb { font-family: "F"; font-size: 50px; line-height: 1.2; text-wrap: balance; color: ${NE}; }
 .fa { font-weight: 600; } .fb { font-style: italic; font-weight: 500; color: ${OL}; }
 .tx { position: absolute; left: 130px; right: 130px; top: 50%; transform: translateY(-50%); text-align: center; }
-.raya { width: 64px; height: 2px; background: ${c3}; margin: 34px auto 46px; }
+.raya { width: 72px; height: 4px; border-radius: 2px; background: ${PAL.salvia}; margin: 34px auto 46px; }
+.hueco { font-family: "I"; font-size: 30px; letter-spacing: .1em; color: #B9B4AD; text-align: center; line-height: 1.6; }
 .ta, .tb { font-family: "F"; font-size: 82px; line-height: 1.14; text-wrap: balance; }
 .ta { font-weight: 600; color: ${c1}; letter-spacing: -0.01em; } .tb { font-style: italic; font-weight: 500; color: ${c2}; margin-top: 12px; }
 .firma { position: absolute; left: 0; right: 0; bottom: 110px; text-align: center; font-family: "I"; font-size: 24px; letter-spacing: .08em; color: ${c3}; }

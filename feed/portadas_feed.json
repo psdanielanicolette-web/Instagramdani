@@ -1,12 +1,11 @@
 {
- "_nota": "Portadas del feed en ajedrez (decisión de Daniela, 20-12; referencias «by Misia»). Pares = fotografía de bodegón; impares = tipográficas. Las portadas son libres: no muestran el contenido de la pieza. Fotos: python3 tools/foto_portada.py · Portadas: node tools/portada_feed.js · Lienzo: python3 tools/lienzo_feed.py",
+ "_nota": "Portadas del feed en ajedrez (decisión de Daniela, 20-12; referencias «by Misia»). Ajedrez blanco · rosa palo con detalles verdes (Daniela, 20-12): pares = imagen sobre blanco (la genera Daniela con Nano Banana; ideas en flow/PORTADAS_FEED_IMAGENES_NANO_BANANA.md); impares = frase sobre rosa palo. Las portadas son libres: no muestran el contenido de la pieza. Fotos: python3 tools/foto_portada.py · Portadas: node tools/portada_feed.js · Lienzo: python3 tools/lienzo_feed.py",
  "portadas": [
   {
    "id": "P01-reel1-ansiedad",
    "n": 1,
    "formato": "reel",
    "eje": "Ansiedad",
-   "fondo": "rosa",
    "a": "Nada pendiente.",
    "b": "Y mi pecho, apretado."
   },
@@ -27,7 +26,6 @@
    "n": 3,
    "formato": "post",
    "eje": "Ansiedad",
-   "fondo": "salvia",
    "a": "No es un fallo tuyo.",
    "b": ""
   },
@@ -48,7 +46,6 @@
    "n": 5,
    "formato": "post",
    "eje": "Burnout",
-   "fondo": "salvia",
    "a": "Llegaste a todas partes.",
    "b": "A ti, no."
   },
@@ -69,7 +66,6 @@
    "n": 7,
    "formato": "reel",
    "eje": "Soledad",
-   "fondo": "blanco",
    "a": "Me río a tiempo.",
    "b": "Y no estoy."
   },
@@ -90,7 +86,6 @@
    "n": 9,
    "formato": "post",
    "eje": "Soledad",
-   "fondo": "beige",
    "a": "No salir de la soledad.",
    "b": "Encontrarte en ella."
   },
@@ -111,7 +106,6 @@
    "n": 11,
    "formato": "post",
    "eje": "Identidad",
-   "fondo": "rosa",
    "a": "Sábado libre.",
    "b": "Y no sabes qué hacer contigo."
   },
