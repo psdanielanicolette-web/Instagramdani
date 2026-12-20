@@ -1,17 +1,55 @@
 {
   "_nota": "Puentes del Mes 1 (guiones/HOJA_DE_TRABAJO_FEED_MES1.md). Portada en versión corta (feed/prompts-flow-feed.md §3); el texto largo va en el caption. Generar: node tools/puente.js",
   "puentes": [
-    { "id": "P03-puente-ansiedad", "eje": "Ansiedad", "dia": "Sábado 12 jun", "fondo": "blanco", "escena": "sillon",
-      "portada": { "a": "No es un fallo tuyo.", "b": "" }, "tam": 104,
-      "portada_original": "Esa tensión que cargas / no es un fallo tuyo." },
-    { "id": "P06-puente-burnout", "eje": "Burnout", "dia": "Sábado 19 jun", "fondo": "beige", "escena": "dani-cortina",
-      "portada": { "a": "No volver a funcionar.", "b": "Volver a estar." },
-      "portada_original": "No para que vuelvas a funcionar. / Para que vuelvas a estar." },
-    { "id": "P09-puente-soledad", "eje": "Soledad", "dia": "Sábado 26 jun", "fondo": "blanco", "escena": "silla",
-      "portada": { "a": "No salir de la soledad.", "b": "Encontrarte en ella." },
-      "portada_original": "No una salida de la soledad. / Un encuentro contigo." },
-    { "id": "P12-puente-identidad", "eje": "Identidad", "dia": "Sábado 3 jul", "fondo": "beige", "escena": "dani-reflejo",
-      "portada": { "a": "No reinventarte.", "b": "Reconocerte." },
-      "portada_original": "No un nuevo yo. / Un reencuentro con el que ya eres." }
+    {
+      "id": "P03-puente-ansiedad",
+      "eje": "Ansiedad",
+      "dia": "Sábado 12 jun",
+      "fondo": "blanco",
+      "escena": "sillon",
+      "portada": {
+        "a": "No es un fallo tuyo.",
+        "b": ""
+      },
+      "tam": 104,
+      "portada_original": "Esa tensión que cargas / no es un fallo tuyo."
+    },
+    {
+      "id": "P06-puente-burnout",
+      "eje": "Burnout",
+      "dia": "Sábado 19 jun",
+      "fondo": "beige",
+      "escena": "dani-cortina",
+      "portada": {
+        "a": "No volver a funcionar.",
+        "b": "Volver a estar."
+      },
+      "portada_original": "No para que vuelvas a funcionar. / Para que vuelvas a estar."
+    },
+    {
+      "id": "P09-puente-soledad",
+      "eje": "Soledad",
+      "dia": "Sábado 26 jun",
+      "fondo": "blanco",
+      "escena": "silla",
+      "portada": {
+        "a": "No salir de la soledad.",
+        "b": "Encontrarte en ella."
+      },
+      "portada_original": "No una salida de la soledad. / Un encuentro contigo."
+    },
+    {
+      "id": "P12-puente-identidad",
+      "eje": "Identidad",
+      "dia": "Sábado 3 jul",
+      "fondo": "beige",
+      "escena": "dani-reflejo",
+      "portada": {
+        "a": "No reinventarte.",
+        "b": "Reconocerte."
+      },
+      "portada_original": "No un nuevo yo. / Un reencuentro con el que ya eres.",
+      "figura": "assets/dani/feed/p12_reflejo_figura.png"
+    }
   ]
 }

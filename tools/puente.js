@@ -144,7 +144,38 @@ const escenaSilla = () => {
   ${planta(960, 1062, 1)}`;
 };
 
-const ESCENAS = { sillon: escenaSillon, silla: escenaSilla };
+// P12 · Identidad · reencuentro con quien ya es: Dani entera frente a una ventana grande y su
+// reflejo, entero y sereno, en el vidrio (nunca espejo roto). La figura viene de Flow/Canva.
+const figura = (archivo) => {
+  const f = path.join(RAIZ, archivo);
+  const { execSync } = require("child_process");
+  const [w, h] = execSync(`python3 -c "from PIL import Image; print(*Image.open('${f}').size)"`).toString().trim().split(" ").map(Number);
+  return { url: "data:image/png;base64," + fs.readFileSync(f).toString("base64"), w, h };
+};
+const escenaReflejo = (p) => {
+  const pisoY = 1250, fig = figura(p.figura);
+  const alto = 670, ancho = alto * fig.w / fig.h, fx = 300, fy = pisoY + 14 - alto;
+  const vx = 640, vy = 540, vw = 330, vh = 620, gx = vx + 16, gy = vy + 16, gw = vw - 32, gh = vh - 32;
+  const ra = 430, rw = ra * fig.w / fig.h; // reflejo: más pequeño, como si estuviera más lejos en el vidrio
+  return `
+  ${piso(pisoY)}
+  ${sol(vx, vy, vw, vh, pisoY, 420)}
+  <defs><clipPath id="vidrio"><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}"/></clipPath></defs>
+  <rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="${MADERA}" ${L}/>
+  <rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="#FFFCF4" ${L}/>
+  <g clip-path="url(#vidrio)" opacity=".34">
+    <image href="${fig.url}" x="${-(gx + gw * 0.52 + rw / 2)}" y="${gy + gh - ra - 10}" width="${rw}" height="${ra}" transform="scale(-1,1)"/>
+  </g>
+  <rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="#FFF6E6" opacity=".18"/>
+  <rect x="${gx}" y="${gy + gh * 0.16 - 5}" width="${gw}" height="10" fill="${MADERA}" ${L2}/>
+  <line x1="${gx + gw * 0.12}" y1="${gy + gh * 0.24}" x2="${gx + gw * 0.28}" y2="${gy + gh * 0.34}" ${L2} opacity=".4"/>
+  <rect x="${vx - 22}" y="${vy + vh}" width="${vw + 44}" height="18" fill="${MADERA}" ${L}/>
+  ${cortina(vx + vw - 10, vy - 22, 90, 640)}
+  ${planta(130, pisoY - 88, 0.95)}
+  <image href="${fig.url}" x="${fx}" y="${fy}" width="${ancho}" height="${alto}"/>`;
+};
+
+const ESCENAS = { sillon: escenaSillon, silla: escenaSilla, "dani-reflejo": escenaReflejo };
 
 function html(p) {
   const fondo = FONDOS[p.fondo];
@@ -163,7 +194,7 @@ svg { position: absolute; inset: 0; }
     <stop offset="0" stop-color="${fondo}" stop-opacity="1"/><stop offset="1" stop-color="${fondo}" stop-opacity="0"/>
   </linearGradient></defs>
   <rect x="0" y="480" width="${W}" height="${H - 480}" fill="${PARED}"/>
-  ${ESCENAS[p.escena]()}
+  ${ESCENAS[p.escena](p)}
   <rect x="0" y="470" width="${W}" height="230" fill="url(#disuelve)"/>
 </svg>
 <div class="txt"><div class="a">${tipo(p.portada.a)}</div>${p.portada.b ? `<div class="b">${tipo(p.portada.b)}</div>` : ""}</div>
