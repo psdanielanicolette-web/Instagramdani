@@ -23,7 +23,7 @@ Si un pedido contradice esto, avisa antes de producir. Las frases de cierre siem
 - Lenguaje: psicología pop, tips o pasos, TCC, mindfulness genérico ("conecta contigo"), coaching, wellness.
 - Imágenes: iconografía de salud mental (cerebros, nudos, nubes negras, espejos rotos, máscaras, personas ovilladas), dramatismo o pose de víctima.
 
-Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la mujer del nicho, no a Daniela.
+Daniela no aparece en las piezas (**salvo la 4.ª categoría: sus videos con su cara, decisión del 20-12**). **@Dani** es un personaje que representa a la mujer del nicho, no a Daniela.
 
 ## Reels animados (Remotion · carpeta `video/`)
 - **Estructura:**
@@ -66,6 +66,14 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
 - Diseño (tarjeta fija, para feed e historias): fondo rosado #F4D5DC; frase en Fraunces Itálica 500 (84 px en 9:16 y 76 px en 4:5), centrada; línea fina; @miradainterna.cl en Inter 500, 52 px; todo en borgoña #7D4F6A.
 - **Cierre de marca animado (decisión del 14-12, definitivo):** es el **final de los 4 Reels**, después de la frase de cierre en borgoña. La escena se funde (0,6 s) a un **rosado claro #F8E6EA**; la **espiral del Reel 1** (al 60 %, tomada del video original) se dibuja de afuera hacia adentro en 2 s, aparece el punto que late y la frase se escribe encima palabra por palabra mientras la espiral gira cada vez más lento; después la línea y @miradainterna.cl. Dura 6,8 s (con el fundido). Está pre-renderizado en `assets/firma/cierre_firma_espiral.mp4` (`tools/cierre_espiral.py`, opción B) y se pega con `python3 tools/agregar_cierre.py <reel.mp4> <corte_s> <salida.mp4> [<720p.mp4>]`. En el proceso automatizado es la firma por defecto (`"firma": {"modo": "espiral", "desde": <corte>}`; el reel dura corte + 6,8 s).
 - Generador: `node tools/tarjeta_firma.js "<frase>" "@miradainterna.cl" salida/firma` (1080×1920 y 1080×1350).
+
+## Reestructuración del feed (decisión de Daniela, 20-12) — manda sobre lo anterior donde choque
+- **Motivo:** el contenido no está siendo viral. Se mantiene la estética del feed en ajedrez que ya aprobó.
+- **1. Imágenes reales:** se incorporan fotografías reales y elementos asociados a los perfiles de psicología que venden. **Excepción explícita** a «nunca realista» del documento de marca. Lo dibujado sigue en line art (blanco y negro + 2 elementos pintados).
+- **2. Cuarta categoría: videos de Daniela con su cara.** Cada 3 publicaciones, la 4.ª es un video hecho por ella. **Excepción explícita** a «Daniela no aparece en las piezas» (sigue valiendo para las demás categorías; @Dani sigue siendo el personaje).
+- **3. El contenido de esa categoría se trabaja en un proyecto aparte** (no en este repositorio por ahora).
+- **Ritmo de la grilla:** ciclos de 4 (3 piezas + 1 video). Si cada video cae en una posición par, siempre queda en una casilla «imagen» del ajedrez (sobre blanco); las frases siguen en las impares.
+- **Pendiente:** rehacer el plan del Mes 1 con este ritmo; elegir la variante de verde de las portadas de frase (A/B/C, `salida/pruebas/`) y el nombre y título que firman las portadas.
 
 ## Feed
 - **Formato:** 1080×1350.
