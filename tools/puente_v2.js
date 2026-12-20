@@ -43,19 +43,20 @@ const suelo = (y) => `<line x1="${CX - 380}" y1="${y}" x2="${CX + 380}" y2="${y}
 const escenaSilla = () => {
   const piso = 1150;
   return `
-  ${halo(900, 430, 360)}
-  ${ventana(600, 300, 330)}
+  ${halo(880, 430, 380)}
+  ${ventana(540, 300, 300)}
   ${suelo(piso)}
-  <!-- silla de frente -->
-  <line x1="${CX - 80}" y1="860" x2="${CX - 80}" y2="${piso}" ${T}/>
-  <line x1="${CX + 80}" y1="860" x2="${CX + 80}" y2="${piso}" ${T}/>
-  <rect x="${CX - 80}" y="860" width="160" height="36" fill="${BLANCO}" ${T}/>
-  <line x1="${CX - 80}" y1="930" x2="${CX + 80}" y2="930" ${T}/>
-  <path d="M ${CX - 100} 1010 L ${CX + 100} 1010 L ${CX + 112} 1040 L ${CX - 112} 1040 Z" fill="${BLANCO}" ${T}/>
-  <line x1="${CX - 104}" y1="1040" x2="${CX - 104}" y2="${piso}" ${T}/>
-  <line x1="${CX + 104}" y1="1040" x2="${CX + 104}" y2="${piso}" ${T}/>
+  <!-- silla de frente: respaldo alto con barrotes, asiento delgado -->
+  <line x1="${CX - 86}" y1="870" x2="${CX - 86}" y2="${piso}" ${T}/>
+  <line x1="${CX + 86}" y1="870" x2="${CX + 86}" y2="${piso}" ${T}/>
+  <rect x="${CX - 96}" y="870" width="192" height="30" rx="6" fill="${BLANCO}" ${T}/>
+  ${[-43, 0, 43].map((d) => `<line x1="${CX + d}" y1="900" x2="${CX + d}" y2="1030" ${T}/>`).join("")}
+  <rect x="${CX - 112}" y="1030" width="224" height="22" fill="${BLANCO}" ${T}/>
+  <line x1="${CX - 100}" y1="1052" x2="${CX - 100}" y2="${piso}" ${T}/>
+  <line x1="${CX + 100}" y1="1052" x2="${CX + 100}" y2="${piso}" ${T}/>
+  <line x1="${CX - 100}" y1="1105" x2="${CX + 100}" y2="1105" ${T}/>
   <!-- cuaderno pequeño, abierto -->
-  <path d="M ${CX - 30} 1022 L ${CX} 1018 L ${CX + 30} 1022 L ${CX + 30} 1030 L ${CX} 1026 L ${CX - 30} 1030 Z" fill="${BLANCO}" ${T}/>`;
+  <path d="M ${CX - 30} 1022 L ${CX} 1018 L ${CX + 30} 1022 L ${CX + 30} 1030 L ${CX} 1026 L ${CX - 30} 1030 Z" transform="translate(0 2)" fill="${BLANCO}" ${T}/>`;
 };
 
 // P3 · sillón de frente: el reposo que sí descansa
@@ -63,7 +64,7 @@ const escenaSillon = () => {
   const piso = 1150;
   return `
   ${halo(900, 440, 360)}
-  ${ventana(600, 300, 330)}
+  ${ventana(540, 300, 300)}
   ${suelo(piso)}
   <!-- sillón de frente, esquemático -->
   <path d="M ${CX - 130} 1040 L ${CX - 130} 900 Q ${CX - 130} 870 ${CX - 100} 870 L ${CX + 100} 870 Q ${CX + 130} 870 ${CX + 130} 900 L ${CX + 130} 1040" fill="${BLANCO}" ${T}/>
