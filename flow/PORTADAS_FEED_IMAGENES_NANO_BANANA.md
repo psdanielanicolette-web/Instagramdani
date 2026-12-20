@@ -1,7 +1,7 @@
 # Imágenes de las portadas del feed · Mes 1 (Nano Banana)
 
 Las genera Daniela con Nano Banana. Van en las portadas **pares** del ajedrez (P2, P4, P6, P8, P10, P12),
-sobre blanco, con la frase debajo. Las impares son la frase sobre rosa palo.
+sobre blanco, con la frase debajo. Las impares son la frase sobre beige, con detalles en verde.
 
 **Cómo generarlas**
 - Formato **1:1** (cuadrada). **Estilo: ilustración editorial en line art** (no foto, no dibujo infantil): blanco dominante y solo 2 elementos pintados con la paleta.
