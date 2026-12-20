@@ -6,7 +6,7 @@
    "n": 1,
    "formato": "reel",
    "eje": "Ansiedad",
-   "fondo": "beige",
+   "fondo": "rosa",
    "a": "Nada pendiente.",
    "b": "Y mi pecho, apretado."
   },
@@ -27,7 +27,7 @@
    "n": 3,
    "formato": "post",
    "eje": "Ansiedad",
-   "fondo": "beige",
+   "fondo": "salvia",
    "a": "No es un fallo tuyo.",
    "b": ""
   },
@@ -48,7 +48,7 @@
    "n": 5,
    "formato": "post",
    "eje": "Burnout",
-   "fondo": "oliva",
+   "fondo": "salvia",
    "a": "Llegaste a todas partes.",
    "b": "A ti, no."
   },
@@ -90,7 +90,7 @@
    "n": 9,
    "formato": "post",
    "eje": "Soledad",
-   "fondo": "blanco",
+   "fondo": "beige",
    "a": "No salir de la soledad.",
    "b": "Encontrarte en ella."
   },
@@ -111,7 +111,7 @@
    "n": 11,
    "formato": "post",
    "eje": "Identidad",
-   "fondo": "oliva",
+   "fondo": "rosa",
    "a": "Sábado libre.",
    "b": "Y no sabes qué hacer contigo."
   },

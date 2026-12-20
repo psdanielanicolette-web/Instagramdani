@@ -27,7 +27,7 @@ const L2 = `stroke="${LT}" stroke-width="1.7" stroke-linecap="round" stroke-line
 // salvo DOS objetos con color por escena (marcados <!--C-->…<!--/C-->), como en los fondos de los Reels.
 const MODO = { bn: process.argv.includes("--bn"), tono: "#FFFEFE" };
 // Feed en ajedrez (decisión 20-12): impares en blanco, pares en un tono suave (beige o rosado tenue).
-const FONDOS_BN = { blanco: "#FFFEFE", beige: "#F7EADF", rosado: "#F8E6EA" };
+const FONDOS_BN = { blanco: "#FFFEFE", beige: "#F7EADF", rosado: "#F4D5DC" };
 const COLORES = [MADERA, TEXTIL, ROSA, OLIVA, "#F6E4D2", "#FFFCF4", "#F7F5F0", "#FFF6E6"];
 const bn = (svg) => !MODO.bn ? svg : svg.split(/(<!--C-->[\s\S]*?<!--\/C-->)/).map((t) =>
   t.startsWith("<!--C-->") ? t : COLORES.reduce((a, c) => a.split(`fill="${c}"`).join('fill="#FFFEFE"'), t)

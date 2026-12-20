@@ -21,8 +21,8 @@ const fuente = (f) => "data:font/woff2;base64," + fs.readFileSync(path.join(RAIZ
 const W = 1080, H = 1350, M = 110, N = 9;
 const NEGRO = "#1A1A1A", GRIS = "#6B645D", BORGONA = "#7D4F6A";
 const COL = {
-  blanco: "#FFFEFE", beige: "#EED3BB", rosado: "#F8E6EA",
-  rosado_suave: "#FDF5F7", beige_suave: "#F7EADF",
+  blanco: "#FFFEFE", beige: "#EED3BB", rosado: "#F4D5DC",
+  rosado_suave: "#FBECEF", beige_suave: "#F7EADF",
 };
 
 const tipo = (s) =>

@@ -4,7 +4,7 @@
  *  - Pares: «bodegón» (un solo objeto sereno en un panel suave + la frase pequeña debajo).
  *    Si existe la foto en feed/portadas_feed.json (foto.archivo), se usa la foto en vez del dibujo.
  *  - Impares: tipográficas (rótulo «Psicología clínica · eje», frase, @miradainterna.cl).
- *  - Identidad visual (docs/marca): #FFFEFE · #EED3BB · #D7B18F · #3F4A3A · #000000; trazo único;
+ *  - Identidad visual (docs/marca) con la paleta actualizada (docs/marca/paleta.md, tools/paleta.js); trazo único;
  *    composición simétrica; blanco generoso. Fraunces (títulos) + Inter (rótulos).
  * Las portadas son libres: no muestran el contenido de la pieza.
  *
@@ -15,9 +15,10 @@ const path = require("path");
 const { chromium } = require("playwright");
 const { fuente, tipo, RAIZ } = require("./puente.js");
 
-const BL = "#FFFEFE", BE = "#EED3BB", MA = "#D7B18F", OL = "#3F4A3A", NE = "#000000";
+const PAL = require("./paleta.js");
+const BL = PAL.blanco, BE = PAL.beige, MA = PAL.madera, OL = PAL.oliva, NE = PAL.negro;
 const T = `stroke="${NE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
-const FONDO = { blanco: BL, beige: BE, oliva: OL };
+const FONDO = { blanco: BL, beige: BE, salvia: PAL.salvia, rosa: PAL.rosa_palo };
 const W = 1080;
 
 // ---------- bodegones: un objeto, trazo único, centrados en una caja de 600×520 (origen arriba-izq.) ----------
