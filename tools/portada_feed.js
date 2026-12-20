@@ -90,13 +90,13 @@ const htmlPieza = (p) => {
       <div class="pie"><div class="rot">${p.eje}</div>
       <div class="fa">${tipo(p.a)}</div>${p.b ? `<div class="fb">${tipo(p.b)}</div>` : ""}</div>`;
   } else {
-    bg = process.env.PORTADA_FONDO || FONDO.beige; // ajedrez: blanco (imagen) · rosa palo (frase), con detalles en verde
+    bg = process.env.PORTADA_FONDO || PAL.beige_medio; // ajedrez: blanco (imagen) · beige al 50 % (frase), el verde con protagonismo
     cuerpo = `<div class="tx"><div class="rot">Psicología clínica · ${p.eje}</div><div class="raya"></div>
       <div class="ta">${tipo(p.a)}</div>${p.b ? `<div class="tb">${tipo(p.b)}</div>` : ""}</div>
       <div class="firma">@miradainterna.cl</div>`;
   }
   const osc = bg === OL;
-  const c1 = osc ? BL : NE, c2 = osc ? BE : OL, c3 = osc ? BE : OL;
+  const c1 = osc ? BL : OL, c2 = osc ? BE : PAL.salvia_profundo, c3 = osc ? BE : PAL.salvia_profundo;
   return { H, html: `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: "F"; src: url(${fuente("Fraunces-600.woff2")}) format("woff2"); font-weight: 600; }
 @font-face { font-family: "F"; src: url(${fuente("Fraunces-500-italic.woff2")}) format("woff2"); font-style: italic; font-weight: 500; }
@@ -112,7 +112,7 @@ html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; backgro
 .fa, .fb { font-family: "F"; font-size: 50px; line-height: 1.2; text-wrap: balance; color: ${NE}; }
 .fa { font-weight: 600; } .fb { font-style: italic; font-weight: 500; color: ${OL}; }
 .tx { position: absolute; left: 130px; right: 130px; top: 50%; transform: translateY(-50%); text-align: center; }
-.raya { width: 72px; height: 4px; border-radius: 2px; background: ${PAL.salvia}; margin: 34px auto 46px; }
+.raya { width: 120px; height: 5px; border-radius: 3px; background: ${PAL.salvia}; margin: 34px auto 46px; }
 .sola { position: absolute; left: 60px; right: 60px; top: ${(alto - 960) / 2}px; height: 960px; display: flex; align-items: center; justify-content: center; }
 .hueco { font-family: "I"; font-size: 30px; letter-spacing: .1em; color: #B9B4AD; text-align: center; line-height: 1.6; }
 .ta, .tb { font-family: "F"; font-size: 82px; line-height: 1.14; text-wrap: balance; }

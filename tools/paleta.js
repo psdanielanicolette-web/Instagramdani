@@ -6,4 +6,7 @@ module.exports = {
   salvia: "#A9BAA0", // el verde de la marca en pastel
   oliva: "#3F4A3A",
   negro: "#000000",
+  // variaciones dentro de la esencia de la paleta (permitidas por Daniela, 20-12)
+  beige_medio: "#F7E9DD",   // beige al 50 % sobre blanco: fondo de las portadas de frase
+  salvia_profundo: "#6F8564", // salvia más intenso para texto y detalles verdes legibles
 };
