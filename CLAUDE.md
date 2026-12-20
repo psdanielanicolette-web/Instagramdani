@@ -78,7 +78,7 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
 - **@Dani:** en 3 de las 12 portadas como máximo (P1, P6 y P12).
 - **Portadas:** versión corta, 8 palabras como máximo.
 - **Llamado a la acción:** no se agregan llamados nuevos.
-- **Paleta DEFINITIVA (20-12, `docs/marca/paleta.md`):** solo blanco #FFFEFE, beige #EED3BB, salvia #A9BAA0, oliva #3F4A3A y negro #000000. Ninguno más en el feed (fuera rosados y borgoña). Predomina el blanco (sin porcentajes estrictos). Escenas en blanco y negro con 2 elementos pintados en tonos de la paleta; la madera #D7B18F se permite dentro de las escenas; se pueden variar los tonos sin salir de su esencia. Carruseles: hilo y acentos en oliva, láminas en blanco y cierre en beige suave.
+- **Paleta DEFINITIVA (20-12, `docs/marca/paleta.md`):** solo blanco #FFFEFE, beige #EED3BB, salvia #A9BAA0, oliva #3F4A3A y negro #000000. Ninguno más en el feed (fuera rosados y borgoña). Predomina el blanco (sin porcentajes estrictos). Escenas en blanco y negro con 2 elementos pintados en tonos de la paleta; la madera #D7B18F se permite dentro de las escenas; se pueden variar los tonos sin salir de su esencia. Carruseles: hilo y acentos en oliva, láminas en blanco y cierre en beige suave. **Aprobado por Daniela (20-12)**, también los Puentes con la paleta definitiva.
 - **Tipografías:** Fraunces para títulos, Inter para cuerpo y etiquetas.
 - **Textos del feed:** `guiones/HOJA_DE_TRABAJO_FEED_MES1.md` (hoja de trabajo definitiva, consolidada por Teo). El caption y los hashtags de cada pieza quedan en `salida/<pieza>/caption.txt`.
 - **Carruseles (decisión del 20-12): diseño «hilo».**
