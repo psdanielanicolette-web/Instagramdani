@@ -172,10 +172,42 @@ const escenaReflejo = (p) => {
   <rect x="${vx - 22}" y="${vy + vh}" width="${vw + 44}" height="18" fill="${MADERA}" ${L}/>
   ${cortina(vx + vw - 10, vy - 22, 90, 640)}
   ${planta(130, pisoY - 88, 0.95)}
+  <!--ENCIMA-->
   <image href="${fig.url}" x="${fx}" y="${fy}" width="${ancho}" height="${alto}"/>`;
 };
 
-const ESCENAS = { sillon: escenaSillon, silla: escenaSilla, "dani-reflejo": escenaReflejo };
+// P6 · Burnout · volver a estar: Dani corre la cortina por la mañana y la luz entra hasta ella.
+// La cortina cuelga de la barra y su borde queda recogido en el puño de Dani (p.mano: punto del
+// puño en la figura recortada, en píxeles).
+const escenaCortina = (p) => {
+  const pisoY = 1250, fig = figura(p.figura);
+  const alto = 720, s = alto / fig.h, ancho = fig.w * s, fx = 150, fy = pisoY + 14 - alto;
+  const hx = fx + p.mano[0] * s, hy = fy + p.mano[1] * s;
+  const vx = hx + 110, vy = 560, vw = 330, vh = 560, rodY = 536;
+  const izq = hx - 170, der = hx + 150;
+  const cortinaAbierta = `
+  <line x1="${izq - 30}" y1="${rodY}" x2="${vx + vw + 120}" y2="${rodY}" ${L}/>
+  <circle cx="${izq - 34}" cy="${rodY}" r="6" fill="#fff" ${L}/>
+  <path d="M ${izq} ${rodY} L ${der} ${rodY}
+    C ${der - 10} ${rodY + 70}, ${hx + 40} ${hy - 70}, ${hx} ${hy}
+    C ${hx - 20} ${hy + 160}, ${hx + 20} ${pisoY - 200}, ${hx + 4} ${pisoY - 16}
+    Q ${hx - 40} ${pisoY - 4}, ${hx - 80} ${pisoY - 14} Q ${izq + 30} ${pisoY - 2}, ${izq} ${pisoY - 14} Z"
+    fill="#F7F5F0" fill-opacity=".95" ${L}/>
+  ${[0.25, 0.5, 0.75].map((k) => `<path d="M ${izq + (der - izq) * k} ${rodY + 6} Q ${hx - 20 + 30 * k} ${hy - 80}, ${hx - 6} ${hy - 4}" fill="none" ${L2}/>`).join("")}
+  ${[0.3, 0.65].map((k) => `<path d="M ${hx - 6} ${hy + 10} Q ${hx - 30 - 60 * k} ${hy + 260}, ${hx - 20 - (hx - izq - 20) * k} ${pisoY - 18}" fill="none" ${L2}/>`).join("")}`;
+  return `
+  ${piso(pisoY)}
+  ${sol(vx, vy, vw, vh, pisoY, 640)}
+  ${ventana(vx, vy, vw, vh)}
+  ${planta(vx + vw * 0.72, vy + vh - 90 * 0.42, 0.42)}
+  ${cortina(vx + vw + 10, rodY, 80, 700).replace(/<line[^>]*\/>\s*<circle[^>]*\/>/, "")}
+  ${cortinaAbierta}
+  ${planta(vx + vw + 70, pisoY - 88, 0.9)}
+  <!--ENCIMA-->
+  <image href="${fig.url}" x="${fx}" y="${fy}" width="${ancho}" height="${alto}"/>`;
+};
+
+const ESCENAS = { sillon: escenaSillon, silla: escenaSilla, "dani-reflejo": escenaReflejo, "dani-cortina": escenaCortina };
 
 function html(p) {
   const fondo = FONDOS[p.fondo];
@@ -194,8 +226,9 @@ svg { position: absolute; inset: 0; }
     <stop offset="0" stop-color="${fondo}" stop-opacity="1"/><stop offset="1" stop-color="${fondo}" stop-opacity="0"/>
   </linearGradient></defs>
   <rect x="0" y="480" width="${W}" height="${H - 480}" fill="${PARED}"/>
-  ${ESCENAS[p.escena](p)}
+  ${ESCENAS[p.escena](p).split("<!--ENCIMA-->")[0]}
   <rect x="0" y="470" width="${W}" height="230" fill="url(#disuelve)"/>
+  ${ESCENAS[p.escena](p).split("<!--ENCIMA-->")[1] || ""}
 </svg>
 <div class="txt"><div class="a">${tipo(p.portada.a)}</div>${p.portada.b ? `<div class="b">${tipo(p.portada.b)}</div>` : ""}</div>
 </body></html>`;

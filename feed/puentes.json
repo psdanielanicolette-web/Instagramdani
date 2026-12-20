@@ -24,7 +24,12 @@
         "a": "No volver a funcionar.",
         "b": "Volver a estar."
       },
-      "portada_original": "No para que vuelvas a funcionar. / Para que vuelvas a estar."
+      "portada_original": "No para que vuelvas a funcionar. / Para que vuelvas a estar.",
+      "figura": "assets/dani/feed/p6_cortina_figura.png",
+      "mano": [
+        392,
+        208
+      ]
     },
     {
       "id": "P09-puente-soledad",
