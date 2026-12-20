@@ -5,7 +5,7 @@ Daniela es psicóloga clínica chilena, con el modelo fenomenológico de Giampie
 Responde siempre en **español**.
 
 ## Jerarquía de fuentes (quién manda)
-0. **Identidad visual de la marca:** `docs/marca/identidad-visual-referencia-rapida.md` + **paleta actualizada del 20-12: `docs/marca/paleta.md`** (manda en el feed: salvia #A9BAA0 en vez del oliva como fondo, rosa palo #F4D5DC; fuera el rosado claro #F8E6EA) (entregada por Daniela el 20-12). **Leerla antes de cualquier trabajo gráfico** (portadas, Puentes, carruseles, escenas). Paleta estricta #FFFEFE · #EED3BB · #D7B18F · #3F4A3A · #000000; trazo uniforme; esquemático, nunca realista ni decorativo; composición simétrica y estable; espacio en blanco generoso; halo de fondo suave. Regla de oro: nunca resolver cercanía relajando el estilo gráfico.
+0. **Identidad visual de la marca:** `docs/marca/identidad-visual-referencia-rapida.md` + **paleta actualizada del 20-12: `docs/marca/paleta.md`** (manda en el feed: salvia #A9BAA0 en vez del oliva como fondo; fuera #F8E6EA, #F4D5DC y madera #D7B18F; rosa palo por elegir) (entregada por Daniela el 20-12). **Leerla antes de cualquier trabajo gráfico** (portadas, Puentes, carruseles, escenas). Paleta estricta #FFFEFE · #EED3BB · #D7B18F · #3F4A3A · #000000; trazo uniforme; esquemático, nunca realista ni decorativo; composición simétrica y estable; espacio en blanco generoso; halo de fondo suave. Regla de oro: nunca resolver cercanía relajando el estilo gráfico.
 1. **Sentido:** `docs/` → los 4 pilares y el significado de las portadas (Teo es el guardián fenomenológico). Ningún texto ni imagen puede contradecirlos.
 2. **Reels:** el Documento maestro de Reels (resumen abajo) y `docs/hoja_personaje_dani.md`.
 3. **Guiones validados:** `guiones/reels-2-3-4-validados.md` (los Reels 2, 3 y 4), la hoja de trabajo del Mes 1 y `feed/prompts-flow-feed.md`.
@@ -77,7 +77,7 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
 - **@Dani:** en 3 de las 12 portadas como máximo (P1, P6 y P12).
 - **Portadas:** versión corta, 8 palabras como máximo.
 - **Llamado a la acción:** no se agregan llamados nuevos.
-- **Paleta (actualizada el 20-12, `docs/marca/paleta.md`):** blanco #FFFEFE, beige #EED3BB, madera #D7B18F, salvia #A9BAA0 (el verde de la marca en pastel; el oliva #3F4A3A queda solo para texto y detalles), rosa palo #F4D5DC y negro #000000. El borgoña #7D4F6A sigue en los Reels y en el hilo de los carruseles.
+- **Paleta (actualizada el 20-12, `docs/marca/paleta.md`):** blanco #FFFEFE, beige #EED3BB, salvia #A9BAA0 (el verde de la marca en pastel; el oliva #3F4A3A queda solo para texto y detalles), un rosa palo por elegir y negro #000000. Fuera: #F4D5DC y madera #D7B18F. El borgoña #7D4F6A sigue en los Reels y en el hilo de los carruseles.
 - **Tipografías:** Fraunces para títulos, Inter para cuerpo y etiquetas.
 - **Textos del feed:** `guiones/HOJA_DE_TRABAJO_FEED_MES1.md` (hoja de trabajo definitiva, consolidada por Teo). El caption y los hashtags de cada pieza quedan en `salida/<pieza>/caption.txt`.
 - **Carruseles (decisión del 20-12): diseño «hilo».**
