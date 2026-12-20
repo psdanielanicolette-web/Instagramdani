@@ -20,6 +20,7 @@ const BL = PAL.blanco, BE = PAL.beige, MA = "#D7B18F" /* solo en los dibujos de 
 const T = `stroke="${NE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
 const FONDO = { blanco: BL, beige: BE, salvia: PAL.salvia };
 const W = 1080;
+const SIN_LETRAS = process.argv.includes("--sin-letras"); // variante: la imagen sola, sin la frase debajo
 
 // ---------- bodegones: un objeto, trazo único, centrados en una caja de 600×520 (origen arriba-izq.) ----------
 const mesa = (y) => `<line x1="40" y1="${y}" x2="560" y2="${y}" ${T}/>`;
@@ -85,7 +86,7 @@ const htmlPieza = (p) => {
     const foto = fs.existsSync(path.join(RAIZ, p.foto.archivo))
       ? `<img src="data:image/png;base64,${fs.readFileSync(path.join(RAIZ, p.foto.archivo)).toString("base64")}" style="width:100%;height:100%;object-fit:cover">`
       : `<div class="hueco">Imagen ${p.id.slice(0, 3)}<br>(Nano Banana)</div>`;
-    cuerpo = `<div class="panel">${foto}</div>
+    cuerpo = SIN_LETRAS ? `<div class="sola">${foto}</div>` : `<div class="panel">${foto}</div>
       <div class="pie"><div class="rot">${p.eje}</div>
       <div class="fa">${tipo(p.a)}</div>${p.b ? `<div class="fb">${tipo(p.b)}</div>` : ""}</div>`;
   } else {
@@ -102,7 +103,7 @@ const htmlPieza = (p) => {
 @font-face { font-family: "I"; src: url(${fuente("Inter-500.woff2")}) format("woff2"); font-weight: 500; }
 html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; background: ${bg}; -webkit-font-smoothing: antialiased; }
 .caja { position: absolute; left: 0; top: ${top}px; width: ${W}px; height: ${alto}px; }
-.panel { position: absolute; left: 110px; right: 110px; top: 110px; height: ${alto - 520}px; background: #F5F3F0;
+.panel { position: absolute; left: 110px; right: 110px; top: 110px; height: ${alto - 520}px; background: ${BL};
   display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .pie { position: absolute; left: 110px; right: 110px; top: ${alto - 370}px; text-align: center; }
 .rot { font-family: "I"; font-size: 22px; letter-spacing: .32em; text-transform: uppercase; color: ${c3}; }
@@ -112,6 +113,7 @@ html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; backgro
 .fa { font-weight: 600; } .fb { font-style: italic; font-weight: 500; color: ${OL}; }
 .tx { position: absolute; left: 130px; right: 130px; top: 50%; transform: translateY(-50%); text-align: center; }
 .raya { width: 72px; height: 4px; border-radius: 2px; background: ${PAL.salvia}; margin: 34px auto 46px; }
+.sola { position: absolute; left: 60px; right: 60px; top: ${(alto - 960) / 2}px; height: 960px; display: flex; align-items: center; justify-content: center; }
 .hueco { font-family: "I"; font-size: 30px; letter-spacing: .1em; color: #B9B4AD; text-align: center; line-height: 1.6; }
 .ta, .tb { font-family: "F"; font-size: 82px; line-height: 1.14; text-wrap: balance; }
 .ta { font-weight: 600; color: ${c1}; letter-spacing: -0.01em; } .tb { font-style: italic; font-weight: 500; color: ${c2}; margin-top: 12px; }
@@ -131,9 +133,9 @@ html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; backgro
     await pg.evaluate(() => document.fonts.ready);
     const dir = path.join(RAIZ, "salida", p.id);
     fs.mkdirSync(dir, { recursive: true });
-    await pg.screenshot({ path: path.join(dir, "portada_feed.png") });
+    await pg.screenshot({ path: path.join(dir, SIN_LETRAS && p.foto ? "portada_feed_sin_letras.png" : "portada_feed.png") });
     await pg.close();
-    console.log(path.join(dir, "portada_feed.png"));
+    console.log(path.join(dir, SIN_LETRAS && p.foto ? "portada_feed_sin_letras.png" : "portada_feed.png"));
   }
   await nav.close();
 })();

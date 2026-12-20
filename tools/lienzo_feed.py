@@ -14,7 +14,9 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
 S = RAIZ / "salida"
-PIEZAS = {n: S / d / "portada_feed.png" for n, d in enumerate([
+import sys
+SIN_LETRAS = "--sin-letras" in sys.argv
+PIEZAS = {n: S / d / ("portada_feed_sin_letras.png" if SIN_LETRAS and n % 2 == 0 else "portada_feed.png") for n, d in enumerate([
     "P01-reel1-ansiedad", "P02-carrusel-ansiedad", "P03-puente-ansiedad", "P04-reel2-burnout",
     "P05-carrusel-burnout", "P06-puente-burnout", "P07-reel3-soledad", "P08-carrusel-soledad",
     "P09-puente-soledad", "P10-reel4-identidad", "P11-carrusel-identidad", "P12-puente-identidad"], start=1)}
@@ -36,7 +38,7 @@ def main():
     orden = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
     lienzo = Image.new("RGB", (3 * CW, 4 * CH), "white")
     g = 12
-    vista = Image.new("RGB", (3 * 540 + 2 * g, 4 * 720 + 3 * g), "#FFFFFF")
+    vista = Image.new("RGB", (3 * 540 + 2 * g, 4 * 720 + 3 * g), "#E6E6E6")
     for i, n in enumerate(orden):
         f, c = divmod(i, 3)
         im = a_3x4(Image.open(PIEZAS[n]).convert("RGB"))
@@ -44,8 +46,9 @@ def main():
         vista.paste(im.resize((540, 720), Image.LANCZOS), (c * (540 + g), f * (720 + g)))
     out = S / "lienzo"
     out.mkdir(exist_ok=True)
-    lienzo.save(out / "lienzo_feed_mes1.png")
-    vista.save(out / "lienzo_feed_mes1_vista.jpg", quality=90)
+    suf = "_sin_letras" if SIN_LETRAS else ""
+    lienzo.save(out / f"lienzo_feed_mes1{suf}.png")
+    vista.save(out / f"lienzo_feed_mes1{suf}_vista.jpg", quality=90)
     print(out / "lienzo_feed_mes1.png")
 
 
