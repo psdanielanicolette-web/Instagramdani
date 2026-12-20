@@ -18,7 +18,7 @@ const { fuente, tipo, RAIZ } = require("./puente.js");
 const PAL = require("./paleta.js");
 const BL = PAL.blanco, BE = PAL.beige, MA = "#D7B18F" /* solo en los dibujos de respaldo, fuera de la paleta */, OL = PAL.oliva, NE = PAL.negro;
 const T = `stroke="${NE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
-const FONDO = { blanco: BL, beige: BE, salvia: PAL.salvia, rosa: PAL.rosa_palo };
+const FONDO = { blanco: BL, beige: BE, salvia: PAL.salvia };
 const W = 1080;
 
 // ---------- bodegones: un objeto, trazo único, centrados en una caja de 600×520 (origen arriba-izq.) ----------
@@ -89,7 +89,7 @@ const htmlPieza = (p) => {
       <div class="pie"><div class="rot">${p.eje}</div>
       <div class="fa">${tipo(p.a)}</div>${p.b ? `<div class="fb">${tipo(p.b)}</div>` : ""}</div>`;
   } else {
-    bg = process.env.PORTADA_FONDO || FONDO.rosa; // ajedrez: blanco (imagen) · rosa palo (frase), con detalles en verde
+    bg = process.env.PORTADA_FONDO || FONDO.beige; // ajedrez: blanco (imagen) · rosa palo (frase), con detalles en verde
     cuerpo = `<div class="tx"><div class="rot">Psicología clínica · ${p.eje}</div><div class="raya"></div>
       <div class="ta">${tipo(p.a)}</div>${p.b ? `<div class="tb">${tipo(p.b)}</div>` : ""}</div>
       <div class="firma">@miradainterna.cl</div>`;
