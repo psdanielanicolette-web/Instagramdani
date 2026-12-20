@@ -79,7 +79,8 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
   - Una línea borgoña continua (5 px) cruza las 9 láminas sin cortarse; en la lámina 9 se enrolla en la espiral de la marca, con el punto al centro.
   - Portada con la frase corta (negro y giro en itálica borgoña). Las escenas 2 a 7 alternan blanco y el tono suave del acento; las láminas 8 y 9 van en el acento (rosado en Ansiedad y Soledad, beige en Burnout e Identidad).
   - Textos en `feed/carruseles.json`; se generan con `node tools/carrusel_hilo.js` → `salida/<id>/hilo/`. El diseño sobrio anterior (`tools/carrusel.js`) queda como respaldo.
-- **Puentes:** una portada de 1080×1350: frase corta arriba y escena en line art abajo (estilo de los fondos de los Reels, el sol como protagonista), que se disuelve en el color del tablero. Textos en `feed/puentes.json`; `node tools/puente.js`. P6 y P12 llevan a @Dani (prompts en `feed/IMAGENES_DANI_PUENTES.md`).
+- **Puentes:** una portada de 1080×1350: frase corta arriba y escena en line art abajo (estilo de los fondos de los Reels, el sol como protagonista), que se disuelve en el color del tablero. Textos en `feed/puentes.json`; `node tools/puente.js`. P6 y P12 llevan a @Dani (prompts en `flow/PUENTES_P6_P12_COPIAR_Y_PEGAR.md`). **Aprobados los 4 (20-12).**
+- **Portadas de los Reels (P1, P4, P7, P10):** 1080×1920, con todo lo importante dentro del recorte 3:4 de la grilla (y 240–1680) y la frase arriba (top 300). P1 es un cuadro del Reel 1 (9,0 s); P4, P7 y P10 llevan line art sin Dani (cama deshecha, mesa vista desde el umbral, agenda y taza). Textos en `feed/portadas_reels.json`; `node tools/portada_reel.js`. Vista de la grilla completa: `salida/grilla_feed_mes1.jpg`.
 
 ## Estructura del repositorio
 - `docs/`: hoja de personaje y documentos de sentido.

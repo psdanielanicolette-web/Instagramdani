@@ -51,10 +51,10 @@ const planta = (x, y, s = 1) => `
     <line x1="-52" y1="4" x2="52" y2="4" ${L2}/>
   </g>`;
 
-const piso = (y) => `
-  <rect x="0" y="${y}" width="${W}" height="${H - y}" fill="${PISO}"/>
+const piso = (y, alto = H) => `
+  <rect x="0" y="${y}" width="${W}" height="${alto - y}" fill="${PISO}"/>
   <line x1="0" y1="${y}" x2="${W}" y2="${y}" ${L}/>
-  ${[0.2, 0.5, 0.85].map((k, i) => `<line x1="0" y1="${y + (H - y) * k}" x2="${W}" y2="${y + (H - y) * k + 6 * i}" stroke="${LT}" stroke-width="1.2" opacity=".3"/>`).join("")}`;
+  ${[0.2, 0.5, 0.85].map((k, i) => `<line x1="0" y1="${y + (alto - y) * k}" x2="${W}" y2="${y + (alto - y) * k + 6 * i}" stroke="${LT}" stroke-width="1.2" opacity=".3"/>`).join("")}`;
 
 // haz de sol en diagonal desde la ventana (baja hacia la izquierda) + manchas en el piso
 const sol = (vx, vy, vw, vh, pisoY, largo) => `
@@ -234,7 +234,9 @@ svg { position: absolute; inset: 0; }
 </body></html>`;
 }
 
-(async () => {
+module.exports = { fuente, tipo, figura, ventana, cortina, planta, piso, sol, L, L2, W, NEGRO, BORGONA, LT, MADERA, TEXTIL, ROSA, OLIVA, PARED, PISO, SOL, FONDOS, RAIZ };
+
+if (require.main === module) (async () => {
   const datos = JSON.parse(fs.readFileSync(path.join(RAIZ, "feed/puentes.json"), "utf8"));
   const filtro = process.argv[2];
   const nav = await chromium.launch();

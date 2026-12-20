@@ -1,0 +1,47 @@
+{
+  "_nota": "Portadas de los Reels para la grilla (feed/prompts-flow-feed.md §2 y §3). Frase corta; @Dani solo en P1. Generar: node tools/portada_reel.js",
+  "portadas": [
+    {
+      "id": "P01-reel1-ansiedad",
+      "eje": "Ansiedad",
+      "fondo": "blanco",
+      "foto": "assets/dani/feed/p1_reel1_cuadro_9s.png",
+      "portada": {
+        "a": "Nada pendiente.",
+        "b": "Y mi pecho, apretado."
+      },
+      "tam": 76,
+      "top": 270
+    },
+    {
+      "id": "P04-reel2-burnout",
+      "eje": "Burnout",
+      "fondo": "beige",
+      "escena": "cama",
+      "portada": {
+        "a": "Dormí dos días.",
+        "b": "Desperté igual de vacía."
+      }
+    },
+    {
+      "id": "P07-reel3-soledad",
+      "eje": "Soledad",
+      "fondo": "blanco",
+      "escena": "umbral",
+      "portada": {
+        "a": "Me río a tiempo.",
+        "b": "Y no estoy."
+      }
+    },
+    {
+      "id": "P10-reel4-identidad",
+      "eje": "Identidad",
+      "fondo": "rosado",
+      "escena": "agenda",
+      "portada": {
+        "a": "Me preguntan qué quiero.",
+        "b": "Respondo mis pendientes."
+      }
+    }
+  ]
+}
