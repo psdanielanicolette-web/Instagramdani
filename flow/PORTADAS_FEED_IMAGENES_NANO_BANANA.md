@@ -6,7 +6,7 @@ sobre blanco, con la frase debajo. Las impares son la frase sobre beige, con det
 **Cómo generarlas**
 - Formato **1:1** (cuadrada). **Estilo: ilustración editorial en line art** (no foto, no dibujo infantil): blanco dominante y solo 2 elementos pintados con la paleta.
 - Una imagen por portada. Guardarlas como `assets/feed/fotos/p02.png`, `p04.png`… y avisar: el script las monta solo.
-- Para que las 6 se vean de una misma serie, **pegar siempre el bloque «Estilo común»** al final de cada prompt.
+- **Cada prompt ya trae el estilo incluido al principio** (actualizado el 20-12, porque salían imágenes realistas): se copia el bloque completo tal cual. Si igual sale realista, adjuntar como referencia de estilo la primera imagen que quedó bien.
 
 **Criterio de sentido (fenomenológico).** La imagen no ilustra la frase ni el síntoma: muestra **la huella de cómo se está
 habitando una vida**. Objetos cotidianos en los que se lee una presencia o una ausencia, con la luz como lo que revela
@@ -15,7 +15,7 @@ habitando una vida**. Objetos cotidianos en los que se lee una presencia o una a
 
 ---
 
-## Estilo común (pegar al final de cada prompt) · ILUSTRACIÓN EDITORIAL (20-12)
+## Estilo común · ILUSTRACIÓN EDITORIAL (20-12) — ya va incluido en cada prompt; este bloque queda de referencia
 
 Modelo aprobado como referencia de estilo: `assets/feed/modelo/p06_modelo.png` (adjuntarlo en Nano Banana como referencia de estilo).
 
@@ -32,7 +32,7 @@ del escritorio todavía prendida al anochecer, la taza a medio tomar, la silla g
 Lo terminado que no termina.
 
 ```
-A tidy white desk at dusk: the laptop is closed, yet the small desk lamp is still switched on, casting a warm circle of light. A half-finished cup of tea beside it, a sage-green notebook squared to the edge, the chair turned slightly away as if just left. The day is over but the light stays on.
+Flat editorial LINE-ART ILLUSTRATION (vector style), NOT a photograph, NOT realistic, NOT a 3D render, not childish, not cartoon. Fine uniform black line of constant thin weight, like a technical pen; clean precise geometry. Almost everything is pure white with only black outlines; white background, generous empty space, calm centered composition. Scene: a tidy white desk drawn in outline; the laptop is closed; a small desk lamp still switched on, shown only by a few short thin lines around the shade; a half-finished cup beside it; the chair turned slightly away as if just left. The day is over but the lamp stays on. ONLY TWO elements filled with flat color: the cup in beige #EED3BB and a closed notebook in sage green #A9BAA0. No other colors anywhere. Flat fills only: no gradients, no shading, no light effects, no textures, no realistic shadows. No people, no hands, no faces, no text, no letters, no logos. Square 1:1. Style of a high-end interior design magazine illustration.
 ```
 
 ## P4 · Reel 2 · Burnout — «Dormí dos días. / Desperté igual de vacía.»
@@ -41,7 +41,7 @@ A tidy white desk at dusk: the laptop is closed, yet the small desk lamp is stil
 sobre ella, la ropa del día doblada y la cartera preparada. Todo en orden; falta quien la habite.
 
 ```
-A perfectly made bed with crisp white linen in bright midday light. On the bed lie a neatly folded outfit and a small bag, prepared and waiting; a beige throw folded at the foot. Everything in order and ready, and nobody inhabiting it. Quiet, still, a little too neat.
+Flat editorial LINE-ART ILLUSTRATION (vector style), NOT a photograph, NOT realistic, NOT a 3D render, not childish, not cartoon. Fine uniform black line of constant thin weight, like a technical pen; clean precise geometry. Almost everything is pure white with only black outlines; white background, generous empty space, calm centered composition. Scene: a perfectly made bed drawn in outline, white linen; on the bed a neatly folded outfit and a small bag, prepared and waiting. Everything in order and nobody inhabiting it. Quiet, still, a little too neat. ONLY TWO elements filled with flat color: the folded throw at the foot of the bed in beige #EED3BB and the small bag in sage green #A9BAA0. No other colors anywhere. Flat fills only: no gradients, no shading, no light effects, no textures, no realistic shadows. No people, no hands, no faces, no text, no letters, no logos. Square 1:1. Style of a high-end interior design magazine illustration.
 ```
 
 ## P6 · Puente · Burnout — «No volver a funcionar. / Volver a estar.»
@@ -50,7 +50,7 @@ A perfectly made bed with crisp white linen in bright midday light. On the bed l
 una taza humeante en el alféizar y una silla vuelta hacia la luz. No es productividad: es estar.
 
 ```
-Morning light through an open window, a sheer white linen curtain gently lifted by the breeze. On the windowsill, a steaming ceramic cup and a small sprig of sage-green leaves in a glass. A simple wooden chair turned toward the light, waiting. Unhurried, present, alive.
+Flat editorial LINE-ART ILLUSTRATION (vector style), NOT a photograph, NOT realistic, NOT a 3D render, not childish, not cartoon. Fine uniform black line of constant thin weight, like a technical pen; clean precise geometry. Almost everything is pure white with only black outlines; white background, generous empty space, calm centered composition. Scene: an open window drawn in outline with a sheer white curtain gently lifted by the breeze; on the windowsill a cup with two thin lines of steam and a small glass with a sprig of leaves. Unhurried, present. ONLY TWO elements filled with flat color: the cup in beige #EED3BB and the leaves in sage green #A9BAA0 with olive #3F4A3A veins. No other colors anywhere. Flat fills only: no gradients, no shading, no light effects, no textures, no realistic shadows. No people, no hands, no faces, no text, no letters, no logos. Square 1:1. Style of a high-end interior design magazine illustration.
 ```
 
 ## P8 · Carrusel · Soledad — «Te quieren. / Y aun así, lejos.»
@@ -60,7 +60,7 @@ una percha y una bufanda salvia colgada sola en el gancho de al lado. Nadie est�
 es mínima, pero se ve.
 
 ```
-A bright entryway with a light oak coat rack: several coats hang close together, overlapping softly; on the next hook, a little apart, a single sage green scarf hangs on its own. Warm daylight on a white wall. Togetherness and a small, visible distance. Gentle, not sad.
+Flat editorial LINE-ART ILLUSTRATION (vector style), NOT a photograph, NOT realistic, NOT a 3D render, not childish, not cartoon. Fine uniform black line of constant thin weight, like a technical pen; clean precise geometry. Almost everything is pure white with only black outlines; white background, generous empty space, calm centered composition. Scene: a coat rack in an entryway drawn in outline; several white coats hang close together, overlapping softly; on the next hook, a little apart, a single scarf hangs on its own. Togetherness and a small, visible distance. Gentle, not sad. ONLY TWO elements filled with flat color: the coat rack in light oak wood #D7B18F and the lone scarf in sage green #A9BAA0. No other colors anywhere. Flat fills only: no gradients, no shading, no light effects, no textures, no realistic shadows. No people, no hands, no faces, no text, no letters, no logos. Square 1:1. Style of a high-end interior design magazine illustration.
 ```
 
 ## P10 · Reel 4 · Identidad — «Me preguntan qué quiero. / Respondo mis pendientes.»
@@ -69,7 +69,7 @@ A bright entryway with a light oak coat rack: several coats hang close together,
 y, saliendo por debajo, la esquina de un cuaderno de dibujo antiguo con una flor seca prensada. Sigue ahí.
 
 ```
-Top view of a white desk: a neat stack of work folders and a closed planner. Peeking out from underneath the stack, the corner of an old sketchbook with a pressed dried flower and a hint of a sage green watercolor. Something personal still there, under the obligations.
+Flat editorial LINE-ART ILLUSTRATION (vector style), NOT a photograph, NOT realistic, NOT a 3D render, not childish, not cartoon. Fine uniform black line of constant thin weight, like a technical pen; clean precise geometry. Almost everything is pure white with only black outlines; white background, generous empty space, calm centered composition. Scene: top view of a desk drawn in outline: a neat stack of white work folders and a closed planner; peeking out from underneath the stack, the corner of an old sketchbook with a pressed dried flower. Something personal still there, under the obligations. ONLY TWO elements filled with flat color: the planner cover in olive #3F4A3A and the pressed flower in beige #EED3BB. No other colors anywhere. Flat fills only: no gradients, no shading, no light effects, no textures, no realistic shadows. No people, no hands, no faces, no text, no letters, no logos. Square 1:1. Style of a high-end interior design magazine illustration.
 ```
 
 ## P12 · Puente · Identidad — «No reinventarte. / Reconocerte.»
@@ -78,5 +78,5 @@ Top view of a white desk: a neat stack of work folders and a closed planner. Pee
 leerlo, con la cinta marcando una página, junto a una taza de cerámica de toda la vida. No es nuevo: por fin se mira.
 
 ```
-Morning sunlight falling across a simple light oak shelf, landing on a well-worn, much-read book with a ribbon bookmark and a handmade ceramic cup that has clearly been used for years, beside a small sage-green plant. Nothing new, just familiar things finally seen in the light. Calm recognition.
+Flat editorial LINE-ART ILLUSTRATION (vector style), NOT a photograph, NOT realistic, NOT a 3D render, not childish, not cartoon. Fine uniform black line of constant thin weight, like a technical pen; clean precise geometry. Almost everything is pure white with only black outlines; white background, generous empty space, calm centered composition. Scene: a simple shelf drawn in outline with a well-worn book with a ribbon bookmark and a handmade cup that has been used for years, beside a small plant. Nothing new, just familiar things finally seen. Calm recognition. ONLY TWO elements filled with flat color: the plant pot in light oak wood #D7B18F and the plant leaves in olive #3F4A3A. No other colors anywhere. Flat fills only: no gradients, no shading, no light effects, no textures, no realistic shadows. No people, no hands, no faces, no text, no letters, no logos. Square 1:1. Style of a high-end interior design magazine illustration.
 ```
