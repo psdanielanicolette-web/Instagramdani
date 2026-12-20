@@ -5,7 +5,7 @@
  * color de marca por objeto y el sol como protagonista). Arriba la ilustración se disuelve
  * en el color del tablero del feed. El Puente es distinto del Carrusel: más luz, apertura.
  *
- * Uso:  node tools/puente.js [P03]
+ * Uso:  node tools/puente.js [P03] [--bn]   (--bn: blanco y negro con 2 objetos de color → portada_bn.png)
  * Salida: salida/<id>/portada.png
  * Textos: feed/puentes.json
  */
@@ -22,6 +22,14 @@ const PARED = "#ECEBE6", PISO = "#E4E2DC", SOL = "#FBEBCF";
 const FONDOS = { blanco: "#FFFEFE", beige: "#EED3BB", rosado: "#F4D5DC" };
 const L = `stroke="${LT}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"`;
 const L2 = `stroke="${LT}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"`;
+
+// Modo blanco y negro (--bn, decisión de Daniela 20-12): la misma línea de la v1, pero todo en blanco
+// salvo DOS objetos con color por escena (marcados <!--C-->…<!--/C-->), como en los fondos de los Reels.
+const MODO = { bn: process.argv.includes("--bn") };
+const COLORES = [MADERA, TEXTIL, ROSA, OLIVA, "#F6E4D2", "#FFFCF4", "#F7F5F0", "#FFF6E6"];
+const bn = (svg) => !MODO.bn ? svg : svg.split(/(<!--C-->[\s\S]*?<!--\/C-->)/).map((t) =>
+  t.startsWith("<!--C-->") ? t : COLORES.reduce((a, c) => a.split(`fill="${c}"`).join('fill="#FFFEFE"'), t)
+    .replace(/stroke="#3F4A3A"/g, `stroke="${LT}"`)).join("");
 
 const tipo = (s) => s.replace(/ (\S+)$/, "\u00A0$1").replace(/(^|[\s.,])(\S{1,2}) /g, "$1$2\u00A0");
 
@@ -52,7 +60,7 @@ const planta = (x, y, s = 1) => `
   </g>`;
 
 const piso = (y, alto = H) => `
-  <rect x="0" y="${y}" width="${W}" height="${alto - y}" fill="${PISO}"/>
+  <rect x="0" y="${y}" width="${W}" height="${alto - y}" fill="${MODO.bn ? "#FFFEFE" : PISO}"/>
   <line x1="0" y1="${y}" x2="${W}" y2="${y}" ${L}/>
   ${[0.2, 0.5, 0.85].map((k, i) => `<line x1="0" y1="${y + (alto - y) * k}" x2="${W}" y2="${y + (alto - y) * k + 6 * i}" stroke="${LT}" stroke-width="1.2" opacity=".3"/>`).join("")}`;
 
@@ -91,7 +99,7 @@ const escenaSillon = () => {
     <path d="M 334 1004 Q 427 994 520 1004" fill="none" ${L2} opacity=".6"/>
     <rect x="258" y="930" width="78" height="170" rx="34" fill="${TEXTIL}" ${L}/>
     <rect x="518" y="930" width="78" height="170" rx="34" fill="${TEXTIL}" ${L}/>
-    <path d="M 352 905 Q 350 862 392 858 L 452 866 Q 486 874 478 918 L 470 978 Q 420 990 366 978 Z" fill="${ROSA}" ${L}/>
+    <!--C--><path d="M 352 905 Q 350 862 392 858 L 452 866 Q 486 874 478 918 L 470 978 Q 420 990 366 978 Z" fill="${ROSA}" ${L}/><!--/C-->
     <!-- manta doblada sobre el brazo -->
     <path d="M 518 950 Q 556 938 596 950 L 596 1000 Q 556 990 518 1002 Z" fill="#FFFEFE" ${L2}/>
   </g>
@@ -105,7 +113,7 @@ const escenaSillon = () => {
     <path d="M 686 940 L 690 970 Q 702 976 714 970 L 718 940 Z" fill="${TEXTIL}" ${L2}/>
     <path d="M 718 946 q 14 3 0 18" fill="none" ${L2}/>
   </g>
-  ${planta(150, 1062, 1.05)}`;
+  <!--C-->${planta(150, 1062, 1.05)}<!--/C-->`;
 };
 
 // P9 · Soledad · un lugar íntimo de presencia propia: silla junto a la ventana con cuaderno (recogimiento, no aislamiento)
@@ -118,7 +126,7 @@ const escenaSilla = () => {
   ${ventana(110, 600, 280, 420)}
   ${cortina(350, 578, 110, 560)}
   <!-- silla de madera, de tres cuartos, con un cuaderno abierto y un lápiz -->
-  <g>
+  <g><!--C-->
     <!-- patas traseras: siguen de los parantes del respaldo -->
     <rect x="590" y="800" width="18" height="335" rx="6" fill="${MADERA}" ${L}/>
     <rect x="740" y="800" width="18" height="335" rx="6" fill="${MADERA}" ${L}/>
@@ -127,21 +135,23 @@ const escenaSilla = () => {
     <!-- asiento en perspectiva, con cojín -->
     <path d="M 576 1004 L 772 1004 L 806 1044 L 542 1044 Z" fill="${MADERA}" ${L}/>
     <path d="M 542 1044 L 806 1044 L 806 1060 L 542 1060 Z" fill="${MADERA}" ${L}/>
-    <path d="M 586 1010 L 764 1010 L 788 1038 L 562 1038 Z" fill="${ROSA}" ${L2}/>
+    <!--/C--><path d="M 586 1010 L 764 1010 L 788 1038 L 562 1038 Z" fill="${ROSA}" ${L2}/><!--C-->
     <!-- patas delanteras -->
     <rect x="548" y="1060" width="18" height="102" rx="6" fill="${MADERA}" ${L}/>
     <rect x="782" y="1060" width="18" height="102" rx="6" fill="${MADERA}" ${L}/>
     <line x1="566" y1="1120" x2="782" y2="1120" ${L2}/>
-    <!-- cuaderno abierto sobre el asiento -->
+    <!--/C--><!-- cuaderno abierto sobre el asiento -->
+    <g transform="translate(676 1026) scale(${MODO.bn ? 0.55 : 1}) translate(-676 -1026)">
     <path d="M 604 1028 Q 640 1010 676 1020 Q 712 1010 748 1028 L 744 1036 Q 710 1022 676 1030 Q 642 1022 608 1036 Z" fill="#FFFEFE" ${L2}/>
     <line x1="676" y1="1020" x2="676" y2="1030" ${L2}/>
     <path d="M 618 1024 q 24 -8 48 -2 M 688 1022 q 24 -8 48 -2" fill="none" ${L2} opacity=".5"/>
     <line x1="706" y1="1018" x2="752" y2="1004" stroke="${OLIVA}" stroke-width="4" stroke-linecap="round"/>
+    </g>
   </g>
   <!-- taza en el suelo junto a la silla -->
   <path d="M 838 1128 L 842 1160 Q 856 1166 870 1160 L 874 1128 Z" fill="${TEXTIL}" ${L2}/>
   <path d="M 874 1134 q 14 3 0 18" fill="none" ${L2}/>
-  ${planta(960, 1062, 1)}`;
+  <!--C-->${planta(960, 1062, 1)}<!--/C-->`;
 };
 
 // P12 · Identidad · reencuentro con quien ya es: Dani entera frente a una ventana grande y su
@@ -161,17 +171,17 @@ const escenaReflejo = (p) => {
   ${piso(pisoY)}
   ${sol(vx, vy, vw, vh, pisoY, 420)}
   <defs><clipPath id="vidrio"><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}"/></clipPath></defs>
-  <rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="${MADERA}" ${L}/>
+  <!--C--><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="${MADERA}" ${L}/><!--/C-->
   <rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="#FFFCF4" ${L}/>
   <g clip-path="url(#vidrio)" opacity=".34">
     <image href="${fig.url}" x="${-(gx + gw * 0.52 + rw / 2)}" y="${gy + gh - ra - 10}" width="${rw}" height="${ra}" transform="scale(-1,1)"/>
   </g>
   <rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="#FFF6E6" opacity=".18"/>
-  <rect x="${gx}" y="${gy + gh * 0.16 - 5}" width="${gw}" height="10" fill="${MADERA}" ${L2}/>
+  <!--C--><rect x="${gx}" y="${gy + gh * 0.16 - 5}" width="${gw}" height="10" fill="${MADERA}" ${L2}/><!--/C-->
   <line x1="${gx + gw * 0.12}" y1="${gy + gh * 0.24}" x2="${gx + gw * 0.28}" y2="${gy + gh * 0.34}" ${L2} opacity=".4"/>
-  <rect x="${vx - 22}" y="${vy + vh}" width="${vw + 44}" height="18" fill="${MADERA}" ${L}/>
+  <!--C--><rect x="${vx - 22}" y="${vy + vh}" width="${vw + 44}" height="18" fill="${MADERA}" ${L}/><!--/C-->
   ${cortina(vx + vw - 10, vy - 22, 90, 640)}
-  ${planta(130, pisoY - 88, 0.95)}
+  <!--C-->${planta(130, pisoY - 88, 0.95)}<!--/C-->
   <!--ENCIMA-->
   <image href="${fig.url}" x="${fx}" y="${fy}" width="${ancho}" height="${alto}"/>`;
 };
@@ -198,11 +208,11 @@ const escenaCortina = (p) => {
   return `
   ${piso(pisoY)}
   ${sol(vx, vy, vw, vh, pisoY, 640)}
-  ${ventana(vx, vy, vw, vh)}
+  <!--C-->${ventana(vx, vy, vw, vh)}<!--/C-->
   ${planta(vx + vw * 0.72, vy + vh - 90 * 0.42, 0.42)}
   ${cortina(vx + vw + 10, rodY, 80, 700).replace(/<line[^>]*\/>\s*<circle[^>]*\/>/, "")}
   ${cortinaAbierta}
-  ${planta(vx + vw + 70, pisoY - 88, 0.9)}
+  <!--C-->${planta(vx + vw + 70, pisoY - 88, 0.9)}<!--/C-->
   <!--ENCIMA-->
   <image href="${fig.url}" x="${fx}" y="${fy}" width="${ancho}" height="${alto}"/>`;
 };
@@ -210,7 +220,8 @@ const escenaCortina = (p) => {
 const ESCENAS = { sillon: escenaSillon, silla: escenaSilla, "dani-reflejo": escenaReflejo, "dani-cortina": escenaCortina };
 
 function html(p) {
-  const fondo = FONDOS[p.fondo];
+  const fondo = MODO.bn ? FONDOS.blanco : FONDOS[p.fondo];
+  const esc = bn(ESCENAS[p.escena](p)).split("<!--ENCIMA-->");
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: "F"; src: url(${fuente("Fraunces-600.woff2")}) format("woff2"); font-weight: 600; }
 @font-face { font-family: "F"; src: url(${fuente("Fraunces-500-italic.woff2")}) format("woff2"); font-style: italic; font-weight: 500; }
@@ -225,10 +236,10 @@ svg { position: absolute; inset: 0; }
   <defs><linearGradient id="disuelve" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="${fondo}" stop-opacity="1"/><stop offset="1" stop-color="${fondo}" stop-opacity="0"/>
   </linearGradient></defs>
-  <rect x="0" y="480" width="${W}" height="${H - 480}" fill="${PARED}"/>
-  ${ESCENAS[p.escena](p).split("<!--ENCIMA-->")[0]}
+  <rect x="0" y="480" width="${W}" height="${H - 480}" fill="${MODO.bn ? "#FFFEFE" : PARED}"/>
+  ${esc[0]}
   <rect x="0" y="470" width="${W}" height="230" fill="url(#disuelve)"/>
-  ${ESCENAS[p.escena](p).split("<!--ENCIMA-->")[1] || ""}
+  ${esc[1] || ""}
 </svg>
 <div class="txt"><div class="a">${tipo(p.portada.a)}</div>${p.portada.b ? `<div class="b">${tipo(p.portada.b)}</div>` : ""}</div>
 </body></html>`;
@@ -238,7 +249,8 @@ module.exports = { fuente, tipo, figura, ventana, cortina, planta, piso, sol, L,
 
 if (require.main === module) (async () => {
   const datos = JSON.parse(fs.readFileSync(path.join(RAIZ, "feed/puentes.json"), "utf8"));
-  const filtro = process.argv[2];
+  const filtro = process.argv.slice(2).find((a) => !a.startsWith("--"));
+  const nombre = MODO.bn ? "portada_bn.png" : "portada.png";
   const nav = await chromium.launch();
   for (const p of datos.puentes) {
     if (filtro && !p.id.startsWith(filtro)) continue;
@@ -248,9 +260,9 @@ if (require.main === module) (async () => {
     const pg = await nav.newPage({ viewport: { width: W, height: H } });
     await pg.setContent(html(p));
     await pg.evaluate(() => document.fonts.ready);
-    await pg.screenshot({ path: path.join(dir, "portada.png") });
+    await pg.screenshot({ path: path.join(dir, nombre) });
     await pg.close();
-    console.log(path.join(dir, "portada.png"));
+    console.log(path.join(dir, nombre));
   }
   await nav.close();
 })();
