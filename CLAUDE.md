@@ -70,7 +70,8 @@ Daniela no aparece en las piezas. **@Dani** es un personaje que representa a la 
 ## Feed
 - **Formato:** 1080×1350.
 - **Feed en ajedrez (decisión del 20-12, no puzzle):** las publicaciones impares en blanco #FFFEFE y las pares en un tono suave (beige #F7EADF o rosado #F8E6EA). Así cada pieza funciona sola y el patrón no se rompe al publicar.
-- **Lienzo de portadas:** `python3 tools/lienzo_feed.py` → `salida/lienzo/` (las 12 portadas recortadas a 3:4, en el orden de la grilla). Puentes con `node tools/puente.js --bn` y portadas de Reels con `node tools/portada_reel.js --bn` (blanco y negro con 2 objetos de color; los Reels en sí no cambian).
+- **Portadas libres (Daniela, 20-12):** las portadas del feed se diseñan aparte y con total libertad; no tienen que mostrar imágenes del contenido de la publicación. El primer lienzo (ilustraciones de los Puentes y Reels como portadas) fue **rechazado**: no se lee como la cuenta de una psicóloga (parece de parvularia o de un diario personal). El ajedrez que le gusta es el de la referencia «Created by Misia»: sobrio, editorial y profesional. Esperar su segunda referencia antes de rediseñar.
+- **Lienzo de portadas:** (versión rechazada, queda como herramienta) `python3 tools/lienzo_feed.py` → `salida/lienzo/` (las 12 portadas recortadas a 3:4, en el orden de la grilla). Puentes con `node tools/puente.js --bn` y portadas de Reels con `node tools/portada_reel.js --bn` (blanco y negro con 2 objetos de color; los Reels en sí no cambian).
 - **@Dani:** en 3 de las 12 portadas como máximo (P1, P6 y P12).
 - **Portadas:** versión corta, 8 palabras como máximo.
 - **Llamado a la acción:** no se agregan llamados nuevos.
